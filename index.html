@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Química Analítica I</title>
-<meta name="claude:search" content="Página del curso anual Química Analítica I del Tecnólogo Químico, Plan 2024, segundo año. Muestra el año en una banda de 32 semanas con fechas de marzo a octubre con prácticas individuales y grupales, recuperaciones, revisiones prácticas y trabajo especial, el cronograma semana a semana, los contenidos teóricos y prácticos, y el régimen de aprobación. Incluye una calculadora de nota final y de aprobación del práctico. Es como un programa de curso o syllabus en forma de sitio web.">
+<meta name="claude:search" content="Página del curso anual Química Analítica I del Tecnólogo Químico, Plan 2024, segundo año. Muestra el año en una banda de 32 semanas con fechas de marzo a octubre con prácticas individuales y grupales, recuperaciones, revisiones prácticas y trabajo especial, el cronograma semana a semana, los contenidos teóricos y prácticos, y el régimen de aprobación. Incluye una calculadora de nota final y de aprobación del práctico, y un enlace a una aplicación de estadística. Es como un programa de curso o syllabus en forma de sitio web.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -91,7 +91,7 @@ nav a:hover,nav a:focus-visible{border-bottom-color:var(--pink);outline:none}
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#curso">El curso</a><a href="#contenidos">Contenidos</a><a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#pautas">Pautas de laboratorio</a><a href="#practico">Aprobación del práctico</a><a href="#calculadora">Calculadora</a>
+  <a href="#curso">El curso</a><a href="#contenidos">Contenidos</a><a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#pautas">Pautas de laboratorio</a><a href="#practico">Aprobación del práctico</a><a href="#calculadora">Calculadora</a><a href="#herramientas">Herramientas</a>
 </div></nav>
 
 <style>.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}.foot p{max-width:68ch}footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}@media(max-width:800px){.foot{grid-template-columns:1fr}}</style>
@@ -241,6 +241,38 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
       <div class="btns"><button type="button" id="ex">Cargar ejemplo</button><button type="button" id="clr">Borrar todo</button></div>
     </div>
   </div>
+</div></section>
+
+<style>
+#herramientas{background:var(--lab)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:clamp(18px,3vw,32px);margin-top:18px;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.tool:hover,.tool:focus-visible{transform:translateY(-2px);box-shadow:6px 6px 0 var(--ink);outline:none}
+.tool h3{font-size:clamp(28px,3.6vw,40px);margin:0 0 8px}
+.tool p{margin:0 0 16px;color:var(--mute)}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--pink);color:#fff;font-weight:600}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.tl li{border-left:4px solid var(--c-gru);background:var(--lab);border-radius:4px;padding:10px 12px;font-size:15px}
+.tl b{display:block}
+@media(max-width:760px){.tool{grid-template-columns:1fr}.tl{grid-template-columns:1fr}}
+</style>
+<section class="band" id="herramientas"><div class="wrap">
+  <h2>Herramientas</h2>
+  <p class="lead">Aplicaciones de apoyo para el tratamiento de datos en el laboratorio y los informes.</p>
+  <a class="tool" href="https://pablobuccino-create.github.io/Estadisticapp/index.html" target="_blank" rel="noopener">
+    <div>
+      <h3>Estadisticapp</h3>
+      <p>Análisis estadístico para química analítica. Los cálculos se hacen en el navegador y los datos no se envían a ningún servidor.</p>
+      <span class="go">Abrir Estadisticapp →</span>
+    </div>
+    <ul class="tl">
+      <li><b>Estadística descriptiva</b>Media, desviación, RSD, intervalos de confianza y atípicos</li>
+      <li><b>Test t</b>Contra un valor de referencia o entre dos grupos</li>
+      <li><b>ANOVA con Tukey</b>Comparación de hasta 10 grupos</li>
+      <li><b>Regresión lineal</b>Curvas de calibración, LOD y LOQ</li>
+      <li><b>Exactitud analítica</b>Materiales de referencia y recuperaciones</li>
+      <li><b>Incertidumbre</b>Presupuesto según Eurachem/CITAC y GUM</li>
+    </ul>
+  </a>
 </div></section>
 
 <footer class="band"><div class="wrap">Química Analítica I · Tecnólogo Químico, Plan 2024 · Sede LATU · Programa vigente y cronograma tipo 2027</div></footer>
