@@ -60,7 +60,7 @@ nav .wrap{display:flex;align-items:center;gap:8px;padding:0 max(5vw,16px)}
 nav a{flex:none;color:var(--ink);text-decoration:none;padding:14px 12px;font-weight:500;font-size:15px;border-bottom:3px solid transparent}
 nav a:hover,nav a:focus-visible{border-bottom-color:var(--pink);outline:none}
 @media(max-width:900px){nav{position:static}}
-.ctl{display:flex;gap:8px;align-items:center;flex:none}
+.ctl{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:-8px 0 14px}
 .tg{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .tg:hover{background:var(--ink);color:var(--bg)}.tg[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
@@ -70,10 +70,14 @@ html.proj .wrap{max-width:1500px}
 html.proj .lead{max-width:none}
 html.proj #tcron th,html.proj #tcron td{border-color:var(--lab2)}
 html.proj .fer{color:var(--pink);font-weight:600}
-@media(max-width:700px){.tg .lb{display:none}html.proj body{zoom:1}}
+@media(max-width:700px){html.proj body{zoom:1}}
 @media(max-width:600px){.ttl{grid-template-columns:1fr}.facts{justify-content:flex-start;text-align:left}.yr{grid-template-columns:repeat(8,minmax(0,1fr))}.vac{grid-column:1/-1;height:26px;writing-mode:horizontal-tb;transform:none;border:0;border-block:1px dashed var(--mute)}.ylab{display:none}.wk{height:52px}}
 </style>
 <header class="band top"><div class="wrap">
+  <div class="ctl" aria-label="Opciones de visualización">
+    <button type="button" class="tg" id="bproj" aria-pressed="false" title="Letra grande y más contraste para proyectar en clase"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg><span class="lb">Proyector</span></button>
+    <button type="button" class="tg" id="bdark" aria-pressed="false" title="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="lb">Modo oscuro</span></button>
+  </div>
   <div class="ttl">
     <div>
       <h1>Química Analítica I</h1>
@@ -104,10 +108,6 @@ html.proj .fer{color:var(--pink);font-weight:600}
 
 <nav><div class="wrap">
   <div class="lk"><a href="#curso">El curso</a><a href="#contenidos">Contenidos</a><a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#pautas">Pautas de laboratorio</a><a href="#practico">Aprobación del práctico</a><a href="#calculadora">Calculadora</a><a href="#herramientas">Herramientas</a></div>
-  <div class="ctl">
-    <button type="button" class="tg" id="bproj" aria-pressed="false" title="Letra grande y más contraste para proyectar en clase"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg><span class="lb">Proyector</span></button>
-    <button type="button" class="tg" id="bdark" aria-pressed="false" title="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="lb">Modo oscuro</span></button>
-  </div>
 </div></nav>
 
 <style>.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}.foot p{max-width:68ch}footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}@media(max-width:800px){.foot{grid-template-columns:1fr}}</style>
