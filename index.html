@@ -236,10 +236,12 @@ html.proj .fer{color:var(--pink);font-weight:600}
 .res.s-prac{background:#f6d143;color:#2b2300}
 .res.s-ok{background:#2e7d32;color:#fff}
 .res.s-top{background:#6a1fb5;color:#fff}
-.res.s-top .ok,.res.s-top .no,.res.s-no .ok,.res.s-no .no,.res.s-prac .ok,.res.s-prac .no,.res.s-ok .ok,.res.s-ok .no{color:inherit}
-.res.s-top .chk li,.res.s-no .chk li,.res.s-prac .chk li,.res.s-ok .chk li{border-top-color:color-mix(in srgb,currentColor 30%,transparent)}
-.res.s-top button,.res.s-no button,.res.s-prac button,.res.s-ok button{border-color:currentColor;color:inherit}
-.res.s-top button:hover,.res.s-no button:hover,.res.s-ok button:hover{background:#fff;color:#1a1a1a}.res.s-prac button:hover{background:#2b2300;color:#f6d143}
+.res.s-oro{background:#000;color:#fff;box-shadow:inset 0 0 0 3px #d4af37}
+.res.s-oro .big{color:#f2c94c}
+.res.s-oro .ok,.res.s-oro .no,.res.s-top .ok,.res.s-top .no,.res.s-no .ok,.res.s-no .no,.res.s-prac .ok,.res.s-prac .no,.res.s-ok .ok,.res.s-ok .no{color:inherit}
+.res.s-oro .chk li,.res.s-top .chk li,.res.s-no .chk li,.res.s-prac .chk li,.res.s-ok .chk li{border-top-color:color-mix(in srgb,currentColor 30%,transparent)}
+.res.s-oro button,.res.s-top button,.res.s-no button,.res.s-prac button,.res.s-ok button{border-color:currentColor;color:inherit}
+.res.s-oro button:hover,.res.s-top button:hover,.res.s-no button:hover,.res.s-ok button:hover{background:#fff;color:#1a1a1a}.res.s-prac button:hover{background:#2b2300;color:#f6d143}
 .res .emo{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
 .btns{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
@@ -408,10 +410,10 @@ const calc=()=>{
   const okC=all&&NF>=7-1e-9&&NT>=5&&NL>=6&&TE>=6;
   const pE=NL!==null&&TE!==null?.67*NL+.33*TE:null;
   const okP=!okC&&pE!==null&&pE>=7-1e-9&&NL>=6&&TE>=6&&NT!==null&&NT>=3;
-  const est=!all?'pend':okC?(NF>=10-1e-9?'top':'ok'):okP?'prac':'no';
-  const res=$('nf').closest('.res');res.classList.remove('s-no','s-prac','s-ok','s-top');if(est!='pend')res.classList.add('s-'+est);
-  const em={top:'🤩',ok:'😄',prac:'🙂',no:'😭',pend:''}[est];if($('emo').textContent!==em){$('emo').textContent=em;const e=$('emo');e.style.animation='none';void e.offsetWidth;e.style.animation=''}
-  $('verd').textContent=!all?'Faltan notas para calcular la nota final':okC?(NF>=10-1e-9?'Aprobás el curso con 10 o más':'Aprobás el curso'):okP?'No aprobás el curso, pero podés aprobar la parte experimental':(pE!==null&&pE>=7-1e-9&&NL>=6&&TE>=6&&NT<3)?'No aprobás el curso ni la parte experimental: el promedio de parciales es menor a 3':'No aprobás el curso ni la parte experimental';
+  const est=!all?'pend':okC?(NF>=12-1e-9?'oro':NF>=10-1e-9?'top':'ok'):okP?'prac':'no';
+  const res=$('nf').closest('.res');res.classList.remove('s-no','s-prac','s-ok','s-top','s-oro');if(est!='pend')res.classList.add('s-'+est);
+  const em={oro:'🥇',top:'🤩',ok:'😄',prac:'🙂',no:'😭',pend:''}[est];if($('emo').textContent!==em){$('emo').textContent=em;const e=$('emo');e.style.animation='none';void e.offsetWidth;e.style.animation=''}
+  $('verd').textContent=!all?'Faltan notas para calcular la nota final':okC?(NF>=12-1e-9?'¡Nota máxima! Aprobás el curso con 12':NF>=10-1e-9?'Aprobás el curso con 10 o más':'Aprobás el curso'):okP?'No aprobás el curso, pero podés aprobar la parte experimental':(pE!==null&&pE>=7-1e-9&&NL>=6&&TE>=6&&NT<3)?'No aprobás el curso ni la parte experimental: el promedio de parciales es menor a 3':'No aprobás el curso ni la parte experimental';
   $('chk').innerHTML=row('NT (promedio parciales)',f1(NT),ge(NT,5))+row('NL (laboratorio)',f1(NL),ge(NL,6))+row('NTE (trabajo especial)',f1(TE),ge(TE,6))+row('NF ≥ 7',f1(NF),ge(NF,7))+row('0,67·NL + 0,33·NTE ≥ 7',f1(pE),ge(pE,7));
   try{localStorage.setItem('qa1-notas',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}
 };
