@@ -94,10 +94,26 @@ nav a:hover,nav a:focus-visible{border-bottom-color:var(--pink);outline:none}
   <a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#calculadora">Calculadora</a><a href="#practico">Aprobación del práctico</a><a href="#contenidos">Contenidos</a><a href="#pautas">Pautas de laboratorio</a><a href="#curso">El curso</a>
 </div></nav>
 
+<style>
+.cr{border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin-top:20px}
+#tcron{border-collapse:separate;border-spacing:0;font-size:15px}
+#tcron th,#tcron td{border-bottom:1px solid var(--lab2);border-right:1px solid var(--lab2);padding:10px 12px}
+#tcron th:last-child,#tcron td:last-child{border-right:0}
+#tcron thead th{background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding-block:12px}
+#tcron tbody tr:nth-child(even of :not(.mes,.rc)) td{background:color-mix(in srgb,var(--lab) 70%,var(--bg))}
+#tcron .sem{width:4.2em;text-align:center;font-family:Archivo,sans-serif;font-size:20px;font-weight:800;border-left:6px solid var(--k,var(--lab2))}
+#tcron .fch{width:9.5em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+#tcron tbody tr.mes td{background:var(--lab);font-family:Archivo,sans-serif;font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--ink);padding-block:6px;border-left:0}
+#tcron tbody tr.rc td{background:var(--c-rec);color:#3a3000;font-weight:600;text-align:center}
+#tcron tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--k);color:var(--kc,#fff)}
+.t-e{--k:var(--c-e);--kc:light-dark(#1e3b17,#dff3d6)}.t-ind{--k:var(--c-ind)}.t-gru{--k:var(--c-gru)}.t-rec{--k:var(--c-rec);--kc:#3a3000}.t-rp{--k:var(--c-rp)}.t-te{--k:var(--c-te)}
+@media(max-width:600px){.cr{border-width:1.5px}#tcron{font-size:14px}#tcron tr:not(.mes):not(.rc){border-left:6px solid var(--k);border-bottom:1px solid var(--lab2);padding:8px 10px}#tcron td,#tcron .sem,#tcron .fch{border:0;padding:3px 0;width:auto;text-align:right;white-space:normal;background:none!important}#tcron .sem{font-size:17px}#tcron .mes,#tcron .rc{display:block}#tcron .mes td,#tcron .rc td{display:block;padding:8px 10px;text-align:left}#tcron .mes td::before,#tcron .rc td::before{content:none}#tcron tbody tr.rc td{background:var(--c-rec)!important}#tcron tbody tr.mes td{background:var(--lab)!important}}
+</style>
 <section class="band" id="cronograma"><div class="wrap">
-  <h2>Cronograma: 32 semanas en cuatro bloques de 8</h2>
+  <h2>Cronograma: 32 semanas, del 1 de marzo al 15 de octubre</h2>
   <p class="lead">El curso va del 1 de marzo al 15 de octubre de 2027, con la Semana de Turismo libre. Las prácticas individuales van en las semanas 5 a 14 y las grupales en las 17 a 27. Las revisiones prácticas son en las semanas 16 y 24, después de cada semana de recuperación. El trabajo especial ocupa las semanas 28 a 32.</p>
-  <div class="scroll"><table class="stack" id="tcron"><thead><tr><th>Semana</th><th>Fechas</th><th>Teórico</th><th>Práctico</th><th>Evaluación</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll cr"><table class="stack" id="tcron"><thead><tr><th>Semana</th><th>Fechas</th><th>Teórico</th><th>Práctico</th><th>Modalidad</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <style>
@@ -278,7 +294,12 @@ $('yr').innerHTML=W.slice(0,3).map(cell).join('')+'<div class="vac">Turismo</div
 const show=e=>{const t=e.target.closest('.wk');if(!t)return;const w=W[t.dataset.w-1];$('wkinfo').innerHTML=`<b>Semana ${w[0]} (${rango(w[0])}).</b>${FER[w[0]]?' Feriado: '+FER[w[0]]+'.':''} Teórico: ${esc(w[1])}. Práctico: ${esc(w[2])}.${w[3]?' <b>'+esc(w[3])+'</b>.':''}`};
 ['mouseover','focusin','click'].forEach(ev=>$('yr').addEventListener(ev,show));
 const tb=$('tcron').tBodies[0];
-tb.innerHTML=W.map((w,i)=>(i==3?'<tr class="rc"><td>—</td><td class="n">22 mar – 26 mar</td><td>Semana de Turismo</td><td>Sin clases</td><td></td></tr>':'')+`<tr><td class="n">${w[0]}</td><td class="n">${rango(w[0])}${FER[w[0]]?'<span class="fer">'+FER[w[0]]+'</span>':''}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td>${esc(w[3])}</td></tr>`).join('');
+const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Setiembre','Octubre','Noviembre','Diciembre'];
+const TL={e:'Ejercicios',ind:'Práctica individual',gru:'Práctica grupal',rec:'Recuperación',rp:'Revisión práctica',te:'Trabajo especial'};
+let mm=-1;
+tb.innerHTML=W.map((w,i)=>{let h='';const m=lun(w[0]).getMonth();if(m!=mm){mm=m;h+=`<tr class="mes"><td colspan="5">${MESL[m]} 2027</td></tr>`}
+if(i==3)h='<tr class="rc"><td colspan="5">22 al 26 de marzo · Semana de Turismo, sin clases</td></tr>'+h;
+return h+`<tr class="t-${w[4]}"><td class="sem">${w[0]}</td><td class="fch">${rango(w[0])}${FER[w[0]]?'<span class="fer">'+FER[w[0]]+'</span>':''}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td><span class="pill">${esc(w[3]&&w[4]=='rp'?w[3]:TL[w[4]])}</span></td></tr>`}).join('');
 $('uni').innerHTML=U.map(u=>`<li>${esc(u)}</li>`).join('');
 $('tprac').tBodies[0].innerHTML=P.map((p,i)=>{const m=mod(i);return `<tr><td class="n">${i+1}</td><td>${esc(p)}</td><td><span class="tag ${m[0]}">${m[1]}</span></td></tr>`}).join('');
 const ids=['p1','p2','p3','p4','pr','r1','r2','te'];
