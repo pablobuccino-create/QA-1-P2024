@@ -91,8 +91,34 @@ nav a:hover,nav a:focus-visible{border-bottom-color:var(--pink);outline:none}
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#calculadora">Calculadora</a><a href="#practico">Aprobación del práctico</a><a href="#contenidos">Contenidos</a><a href="#pautas">Pautas de laboratorio</a><a href="#curso">El curso</a>
+  <a href="#curso">El curso</a><a href="#contenidos">Contenidos</a><a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#pautas">Pautas de laboratorio</a><a href="#practico">Aprobación del práctico</a><a href="#calculadora">Calculadora</a>
 </div></nav>
+
+<style>.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}.foot p{max-width:68ch}footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}@media(max-width:800px){.foot{grid-template-columns:1fr}}</style>
+<section class="band" id="curso"><div class="wrap foot">
+  <div>
+    <h2>El curso</h2>
+    <p>El curso trata los conceptos fundamentales del proceso analítico: las operaciones básicas, las propiedades analíticas y la expresión de los resultados. Incluye una introducción a la preparación de muestras.</p>
+    <p>El núcleo son las técnicas de análisis clásico basadas en reacciones en disolución: el análisis volumétrico y el gravimétrico. También introduce al estudiante en el análisis instrumental.</p>
+    <p>Las clases teóricas exponen los fundamentos físicos y químicos de los métodos. Las clases prácticas son de trabajo experimental en el laboratorio.</p>
+  </div>
+  <div><table><tbody>
+    <tr><th>Instituciones</th><td>UdelaR – DGETP-UTU – UTEC</td></tr>
+    <tr><th>Sedes</th><td>Buceo, LATU, UTEC</td></tr>
+    <tr><th>Teórico</th><td class="n">2 h 15 min semanales</td></tr>
+    <tr><th>Práctico</th><td class="n">4 h 30 min semanales</td></tr>
+    <tr><th>Docentes y horarios</th><td>A confirmar</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<style>#contenidos{background:var(--lab)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px}.uni{padding-left:22px;margin:0}.uni li{padding:3px 0}.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;white-space:nowrap}.tag.i{background:var(--lab2)}.tag.g{background:var(--teabg);color:var(--tea)}.tag.e{background:var(--cobbg);color:var(--cob)}@media(max-width:900px){.two{grid-template-columns:1fr}}</style>
+<section class="band" id="contenidos"><div class="wrap">
+  <h2>Contenidos: 19 unidades teóricas y 20 actividades prácticas</h2>
+  <div class="two">
+    <div><h3>Curso teórico</h3><ol class="uni" id="uni"></ol></div>
+    <div><h3>Curso práctico</h3><div class="scroll"><table class="stack" id="tprac"><thead><tr><th class="n">N.º</th><th>Actividad</th><th>Modalidad</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+</div></section>
 
 <style>
 .cr{border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin-top:20px}
@@ -147,6 +173,32 @@ nav a:hover,nav a:focus-visible{border-bottom-color:var(--pink);outline:none}
   <div class="mins"><div><b>7</b><span>Nota final (NF)</span></div><div><b>5</b><span>Teórico (NT)</span></div><div><b>6</b><span>Laboratorio (NL)</span></div><div><b>6</b><span>Trabajo especial (NTE)</span></div></div>
 </div></section>
 
+<style>.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;padding:0;list-style:none;margin:16px 0 0}.pl li{border-top:2px solid var(--ink);padding-top:10px}.pl b{display:block;margin-bottom:2px}@media(max-width:700px){.pl{grid-template-columns:1fr}}</style>
+<section class="band" id="pautas"><div class="wrap">
+  <h2>Pautas de laboratorio: llegar con la práctica estudiada</h2>
+  <p class="lead">Las preguntas previas valen 5 de 12 puntos en las prácticas individuales y 7 de 12 en las grupales.</p>
+  <ul class="pl">
+    <li><b>Antes de la práctica</b>Leer la guía, responder las preguntas previas y llevar el procedimiento diagramado.</li>
+    <li><b>En el laboratorio</b>Túnica, lentes de seguridad, calzado cerrado y las normas presentadas en la práctica 1.</li>
+    <li><b>Registro</b>Todos los datos crudos (masas, volúmenes, lecturas) en el cuaderno, con unidades y sin borrar.</li>
+    <li><b>Informe</b>Datos, cálculos, resultado con su incertidumbre o desviación, cifras significativas correctas y una discusión breve.</li>
+    <li><b>Grupos</b>Hasta 3 personas para las prácticas grupales y el trabajo especial.</li>
+    <li><b>Revisiones prácticas</b>Individuales: diagramación inicial 5, ejecución 5 e informe 2.</li>
+  </ul>
+</div></section>
+
+<style>#practico{background:var(--teabg)}.cond{counter-reset:c;list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cond li{background:var(--bg);border-radius:8px;padding:16px;font-size:16px}.cond b{font-family:Archivo,sans-serif;font-size:22px;display:block;margin-bottom:4px}@media(max-width:820px){.cond{grid-template-columns:1fr}}</style>
+<section class="band" id="practico"><div class="wrap">
+  <h2>Aprobación del práctico sin llegar a NF 7</h2>
+  <p class="lead">Si no llegás a NF 7, podés aprobar la parte experimental (laboratorio y trabajo especial) cumpliendo las tres condiciones. Lo aprobó la Comisión Honoraria de la Carrera en abril de 2025.</p>
+  <ol class="cond">
+    <li><b>0,67·NL + 0,33·NTE ≥ 7</b>Laboratorio y trabajo especial ponderados.</li>
+    <li><b>NL ≥ 6 y NTE ≥ 6</b>Ninguna de las dos notas por debajo de 6.</li>
+    <li><b>NT ≥ 3</b>Promedio de los parciales del teórico.</li>
+  </ol>
+  <p>Conservás las notas de laboratorio y de trabajo especial durante un año, y al año siguiente solo rendís el teórico. Si ese año no llegás a NF 7 con la fórmula general, recursás toda la materia. Si cumplís las condiciones, podés elegir aprobar la parte experimental o cursar todo de nuevo.</p>
+</div></section>
+
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 .inp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -191,57 +243,6 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
   </div>
 </div></section>
 
-<style>#practico{background:var(--teabg)}.cond{counter-reset:c;list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cond li{background:var(--bg);border-radius:8px;padding:16px;font-size:16px}.cond b{font-family:Archivo,sans-serif;font-size:22px;display:block;margin-bottom:4px}@media(max-width:820px){.cond{grid-template-columns:1fr}}</style>
-<section class="band" id="practico"><div class="wrap">
-  <h2>Aprobación del práctico sin llegar a NF 7</h2>
-  <p class="lead">Si no llegás a NF 7, podés aprobar la parte experimental (laboratorio y trabajo especial) cumpliendo las tres condiciones. Lo aprobó la Comisión Honoraria de la Carrera en abril de 2025.</p>
-  <ol class="cond">
-    <li><b>0,67·NL + 0,33·NTE ≥ 7</b>Laboratorio y trabajo especial ponderados.</li>
-    <li><b>NL ≥ 6 y NTE ≥ 6</b>Ninguna de las dos notas por debajo de 6.</li>
-    <li><b>NT ≥ 3</b>Promedio de los parciales del teórico.</li>
-  </ol>
-  <p>Conservás las notas de laboratorio y de trabajo especial durante un año, y al año siguiente solo rendís el teórico. Si ese año no llegás a NF 7 con la fórmula general, recursás toda la materia. Si cumplís las condiciones, podés elegir aprobar la parte experimental o cursar todo de nuevo.</p>
-</div></section>
-
-<style>.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px}.uni{padding-left:22px;margin:0}.uni li{padding:3px 0}.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;white-space:nowrap}.tag.i{background:var(--lab2)}.tag.g{background:var(--teabg);color:var(--tea)}.tag.e{background:var(--cobbg);color:var(--cob)}@media(max-width:900px){.two{grid-template-columns:1fr}}</style>
-<section class="band" id="contenidos"><div class="wrap">
-  <h2>Contenidos: 19 unidades teóricas y 20 actividades prácticas</h2>
-  <div class="two">
-    <div><h3>Curso teórico</h3><ol class="uni" id="uni"></ol></div>
-    <div><h3>Curso práctico</h3><div class="scroll"><table class="stack" id="tprac"><thead><tr><th class="n">N.º</th><th>Actividad</th><th>Modalidad</th></tr></thead><tbody></tbody></table></div></div>
-  </div>
-</div></section>
-
-<style>#pautas{background:var(--lab)}.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;padding:0;list-style:none;margin:16px 0 0}.pl li{border-top:2px solid var(--ink);padding-top:10px}.pl b{display:block;margin-bottom:2px}@media(max-width:700px){.pl{grid-template-columns:1fr}}</style>
-<section class="band" id="pautas"><div class="wrap">
-  <h2>Pautas de laboratorio: llegar con la práctica estudiada</h2>
-  <p class="lead">Las preguntas previas valen 5 de 12 puntos en las prácticas individuales y 7 de 12 en las grupales.</p>
-  <ul class="pl">
-    <li><b>Antes de la práctica</b>Leer la guía, responder las preguntas previas y llevar el procedimiento diagramado.</li>
-    <li><b>En el laboratorio</b>Túnica, lentes de seguridad, calzado cerrado y las normas presentadas en la práctica 1.</li>
-    <li><b>Registro</b>Todos los datos crudos (masas, volúmenes, lecturas) en el cuaderno, con unidades y sin borrar.</li>
-    <li><b>Informe</b>Datos, cálculos, resultado con su incertidumbre o desviación, cifras significativas correctas y una discusión breve.</li>
-    <li><b>Grupos</b>Hasta 3 personas para las prácticas grupales y el trabajo especial.</li>
-    <li><b>Revisiones prácticas</b>Individuales: diagramación inicial 5, ejecución 5 e informe 2.</li>
-  </ul>
-</div></section>
-
-<style>.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}.foot p{max-width:68ch}footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}@media(max-width:800px){.foot{grid-template-columns:1fr}}</style>
-<section class="band" id="curso"><div class="wrap foot">
-  <div>
-    <h2>El curso</h2>
-    <p>El curso trata los conceptos fundamentales del proceso analítico: las operaciones básicas, las propiedades analíticas y la expresión de los resultados. Incluye una introducción a la preparación de muestras.</p>
-    <p>El núcleo son las técnicas de análisis clásico basadas en reacciones en disolución: el análisis volumétrico y el gravimétrico. También introduce al estudiante en el análisis instrumental.</p>
-    <p>Las clases teóricas exponen los fundamentos físicos y químicos de los métodos. Las clases prácticas son de trabajo experimental en el laboratorio.</p>
-  </div>
-  <div><table><tbody>
-    <tr><th>Instituciones</th><td>UdelaR – DGETP-UTU – UTEC</td></tr>
-    <tr><th>Sedes</th><td>Buceo, LATU, UTEC</td></tr>
-    <tr><th>Teórico</th><td class="n">2 h 15 min semanales</td></tr>
-    <tr><th>Práctico</th><td class="n">4 h 30 min semanales</td></tr>
-    <tr><th>Docentes y horarios</th><td>A confirmar</td></tr>
-  </tbody></table></div>
-</div></section>
 <footer class="band"><div class="wrap">Química Analítica I · Tecnólogo Químico, Plan 2024 · Sede LATU · Programa vigente y cronograma tipo 2027</div></footer>
 
 <script>
