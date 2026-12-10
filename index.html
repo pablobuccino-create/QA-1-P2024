@@ -408,10 +408,10 @@ const calc=()=>{
   const okC=all&&NF>=7-1e-9&&NT>=5&&NL>=6&&TE>=6;
   const pE=NL!==null&&TE!==null?.67*NL+.33*TE:null;
   const okP=!okC&&pE!==null&&pE>=7-1e-9&&NL>=6&&TE>=6&&NT!==null&&NT>=3;
-  const est=!all?'pend':okC?(NF>10?'top':'ok'):okP?'prac':'no';
+  const est=!all?'pend':okC?(NF>=10-1e-9?'top':'ok'):okP?'prac':'no';
   const res=$('nf').closest('.res');res.classList.remove('s-no','s-prac','s-ok','s-top');if(est!='pend')res.classList.add('s-'+est);
   const em={top:'🤩',ok:'😄',prac:'🙂',no:'😭',pend:''}[est];if($('emo').textContent!==em){$('emo').textContent=em;const e=$('emo');e.style.animation='none';void e.offsetWidth;e.style.animation=''}
-  $('verd').textContent=!all?'Faltan notas para calcular la nota final':okC?(NF>10?'Aprobás el curso con más de 10':'Aprobás el curso'):okP?'No aprobás el curso, pero podés aprobar la parte experimental':(pE!==null&&pE>=7-1e-9&&NL>=6&&TE>=6&&NT<3)?'No aprobás el curso ni la parte experimental: el promedio de parciales es menor a 3':'No aprobás el curso ni la parte experimental';
+  $('verd').textContent=!all?'Faltan notas para calcular la nota final':okC?(NF>=10-1e-9?'Aprobás el curso con 10 o más':'Aprobás el curso'):okP?'No aprobás el curso, pero podés aprobar la parte experimental':(pE!==null&&pE>=7-1e-9&&NL>=6&&TE>=6&&NT<3)?'No aprobás el curso ni la parte experimental: el promedio de parciales es menor a 3':'No aprobás el curso ni la parte experimental';
   $('chk').innerHTML=row('NT (promedio parciales)',f1(NT),ge(NT,5))+row('NL (laboratorio)',f1(NL),ge(NL,6))+row('NTE (trabajo especial)',f1(TE),ge(TE,6))+row('NF ≥ 7',f1(NF),ge(NF,7))+row('0,67·NL + 0,33·NTE ≥ 7',f1(pE),ge(pE,7));
   try{localStorage.setItem('qa1-notas',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}
 };
