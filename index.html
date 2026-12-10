@@ -250,7 +250,7 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
 </style>
 <section class="band" id="calculadora"><div class="wrap">
   <h2>Calculadora de nota final</h2>
-  <p class="lead">Ingresá tus notas de 0 a 12. Los campos vacíos no se cuentan en los promedios, así que podés usarla durante el año. Los valores cargados son un ejemplo.</p>
+  <p class="lead">Ingresá tus notas de 0 a 12. Los campos vacíos no se cuentan en los promedios, así que podés usarla durante el año. Los valores cargados son un ejemplo; el botón «Ejemplo al azar» genera otros casos.</p>
   <div class="calc">
     <form class="inp" id="f" autocomplete="off">
       <div class="grp">Parciales del teórico</div>
@@ -270,7 +270,7 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
       <div class="top-r"><div class="big" id="nf">–</div><div class="emo" id="emo" aria-hidden="true"></div></div>
       <div class="verd" id="verd">Nota final</div>
       <ul class="chk" id="chk"></ul>
-      <div class="btns"><button type="button" id="ex">Cargar ejemplo</button><button type="button" id="clr">Borrar todo</button></div>
+      <div class="btns"><button type="button" id="ex">Ejemplo al azar</button><button type="button" id="clr">Borrar todo</button></div>
     </div>
   </div>
 </div></section>
@@ -422,7 +422,17 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('qa1-notas'))}catch(e){
 fill(saved&&ids.some(i=>saved[i]!=='' && saved[i]!=null)?saved:EX);
 $('f').addEventListener('input',calc);
 $('f').addEventListener('submit',e=>e.preventDefault());
-$('ex').addEventListener('click',()=>fill(EX));
+const estado=o=>{const a=(...k)=>k.reduce((t,x)=>t+o[x],0)/k.length;const NT=a('p1','p2','p3','p4'),NL=.5*a('r1','r2')+.5*o.pr,TE=o.te,NF=.4*NT+.4*NL+.2*TE;
+  if(NF>=7-1e-9&&NT>=5&&NL>=6&&TE>=6)return NF>=12-1e-9?'oro':NF>=10-1e-9?'top':'ok';return(.67*NL+.33*TE>=7-1e-9&&NL>=6&&TE>=6&&NT>=3)?'prac':'no'};
+const RANGO={top:[[9,12],[9.5,12]],ok:[[5,10],[6,10]],prac:[[1,6.5],[7,12]],no:[[0,8],[2,9]]};
+const al=([a,b])=>Math.round((a+Math.random()*(b-a))*2)/2;
+let ult='';
+const azar=()=>{const ops=['oro','top','top','ok','ok','prac','prac','no','no'].filter(x=>x!==ult);const t=ops[Math.floor(Math.random()*ops.length)];ult=t;
+  if(t=='oro')return Object.fromEntries(ids.map(i=>[i,12]));
+  const [rt,rl]=RANGO[t];
+  for(let k=0;k<2000;k++){const o={p1:al(rt),p2:al(rt),p3:al(rt),p4:al(rt),pr:al(rl),r1:al(rl),r2:al(rl),te:al(rl)};if(estado(o)==t)return o}
+  return EX};
+$('ex').addEventListener('click',()=>fill(azar()));
 $('clr').addEventListener('click',()=>fill({}));
 }
 </script>
