@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Química Analítica I</title>
+<meta name="claude:search" content="Página del curso anual Química Analítica I del Tecnólogo Químico, Plan 2024, segundo año. Muestra el año en una banda de 32 semanas con fechas de marzo a octubre con prácticas individuales y grupales, recuperaciones, revisiones prácticas y trabajo especial, el cronograma semana a semana, los contenidos teóricos y prácticos, y el régimen de aprobación. Incluye una calculadora de nota final y de aprobación del práctico. Es como un programa de curso o syllabus en forma de sitio web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, para estudiantes: claro, ordenado, de laboratorio
+   IDEA la hoja de ruta del año pegada en la puerta del laboratorio, con el viraje rosa de la fenolftaleína
+   PICTURE el año en una banda de 32 semanas con fechas de marzo a octubre, cada semana una celda coloreada por tipo de instancia
+   COLOUR blanco, tinta casi negra, rosa fenolftaleína para las evaluaciones, cobalto para revisiones, verde azulado para el trabajo especial
+   TYPE Archivo 800 títulos + Inter texto
+   LAYOUT título arriba, banda del año a todo el ancho debajo, navegación; en el teléfono la banda pasa a 2 filas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#15161c,#eceef3);--mute:light-dark(#5b5e6b,#a3a7b5);--line:light-dark(#e3e4ea,#2b2d36);--pink:light-dark(#c2185b,#ff6fa5);--pinkbg:light-dark(#fde7f0,#3a1726);--cob:light-dark(#1f4fd1,#7d9bff);--cobbg:light-dark(#e6ecff,#18213f);--tea:light-dark(#0f766e,#4fd1c5);--teabg:light-dark(#e0f4f1,#10302d);--lab:light-dark(#f3f4f7,#1c1e25);--lab2:light-dark(#dfe2ea,#2a2d38);--c-e:light-dark(#d4ecc9,#2c4a25);--c-ind:light-dark(#e0703a,#c95f2c);--c-gru:light-dark(#2f6fc2,#4d86d6);--c-rec:light-dark(#f6d55c,#d9b93c);--c-rp:light-dark(#2e8b3e,#3fa152);--c-te:light-dark(#5a6b82,#71839c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}h3{font-size:19px;margin:22px 0 8px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;max-width:68ch;color:var(--ink)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:14px;color:var(--mute)}
+.rc td{color:var(--mute);background:var(--lab)}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none;max-width:45%}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line)}
+.ttl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.ttl h1{font-size:clamp(36px,5vw,52px);font-weight:800}
+.sub{color:var(--mute);margin-top:10px;font-size:16px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:flex-end;text-align:right}
+.facts b{display:block;font-family:Archivo,sans-serif;font-size:26px;line-height:1.1;white-space:nowrap}
+.facts span{font-size:13px;color:var(--mute)}
+.year{margin-top:28px}
+.yr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 22px repeat(29,minmax(0,1fr));gap:3px}
+.wk{height:clamp(64px,9vw,104px);border-radius:3px;background:var(--lab);position:relative;cursor:default;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums;transition:transform .15s}
+.wk:hover,.wk:focus-visible{transform:translateY(-3px);outline:none}
+.wk.e{background:var(--c-e)}.wk.ind{background:var(--c-ind);color:#fff}.wk.gru{background:var(--c-gru);color:#fff}.wk.rec{background:var(--c-rec);color:#3a3000}.wk.rp{background:var(--c-rp);color:#fff}.wk.te{background:var(--c-te);color:#fff}
+.vac{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;color:var(--mute);border-left:1px dashed var(--mute);border-right:1px dashed var(--mute)}
+.ylab{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;color:var(--mute)}
+.fer{display:block;font-size:13px;color:var(--pink);white-space:normal;text-align:left;max-width:16em}
+.wk.hf::before{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px var(--bg)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+#wkinfo{min-height:24px;margin-top:10px;font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:14px 12px;font-weight:500;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-bottom-color:var(--pink);outline:none}
+@media(max-width:900px){nav{position:static}}
+@media(max-width:600px){.ttl{grid-template-columns:1fr}.facts{justify-content:flex-start;text-align:left}.yr{grid-template-columns:repeat(8,minmax(0,1fr))}.vac{grid-column:1/-1;height:26px;writing-mode:horizontal-tb;transform:none;border:0;border-block:1px dashed var(--mute)}.ylab{display:none}.wk{height:52px}}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="ttl">
+    <div>
+      <h1>Química Analítica I</h1>
+      <p class="sub">Tecnólogo Químico · Plan 2024 · Segundo año, régimen anual · Sede LATU · UdelaR – DGETP-UTU – UTEC</p>
+    </div>
+    <div class="facts">
+      <div><b>6 h 45</b><span>por semana</span></div>
+      <div><b>4</b><span>parciales</span></div>
+      <div><b>16</b><span>prácticas evaluadas</span></div>
+    </div>
+  </div>
+  <div class="year">
+    <div class="yr" id="yr" aria-label="Las 32 semanas del curso"></div>
+    <div class="ylab"><span>Lunes 1 de marzo de 2027</span><span>Junio: primera revisión práctica</span><span>Viernes 15 de octubre</span></div>
+    <div class="key">
+      <span><i style="background:var(--c-e)"></i>Ejercicios</span>
+      <span><i style="background:var(--c-ind)"></i>Práctica individual</span>
+      <span><i style="background:var(--c-gru)"></i>Práctica grupal</span>
+      <span><i style="background:var(--c-rec)"></i>Recuperación</span>
+      <span><i style="background:var(--c-rp)"></i>Revisión práctica</span>
+      <span><i style="background:var(--c-te)"></i>Trabajo especial</span>
+      <span><i style="background:var(--pink);border-radius:50%;width:8px;height:8px;vertical-align:1px"></i>Semana con feriado</span>
+    </div>
+    <p id="wkinfo" aria-live="polite">Tocá una semana para ver qué se hace.</p>
+    <p class="note">Calendario supuesto: comienzo el lunes 1 de marzo de 2027, sin clases en la Semana de Turismo (22 al 26 de marzo). No incluye vacaciones de julio ni de setiembre. Las fechas de los parciales quedan a definir.</p>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#calculadora">Calculadora</a><a href="#practico">Aprobación del práctico</a><a href="#contenidos">Contenidos</a><a href="#pautas">Pautas de laboratorio</a><a href="#curso">El curso</a>
+</div></nav>
+
+<section class="band" id="cronograma"><div class="wrap">
+  <h2>Cronograma: 32 semanas en cuatro bloques de 8</h2>
+  <p class="lead">El curso va del 1 de marzo al 15 de octubre de 2027, con la Semana de Turismo libre. Las prácticas individuales van en las semanas 5 a 14 y las grupales en las 17 a 27. Las revisiones prácticas son en las semanas 16 y 24, después de cada semana de recuperación. El trabajo especial ocupa las semanas 28 a 32.</p>
+  <div class="scroll"><table class="stack" id="tcron"><thead><tr><th>Semana</th><th>Fechas</th><th>Teórico</th><th>Práctico</th><th>Evaluación</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+#evaluacion{background:var(--lab)}
+.formula{font-family:Archivo,sans-serif;font-size:clamp(22px,3vw,32px);font-weight:700;margin:6px 0 18px;white-space:normal}
+.formula em{font-style:normal;color:var(--pink)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px}
+.card h3{margin-top:0}.card p{margin:6px 0}
+.mins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.mins div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.mins b{display:block;font-family:Archivo,sans-serif;font-size:30px}
+.mins span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.g3{grid-template-columns:1fr}.mins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="evaluacion"><div class="wrap">
+  <h2>Evaluación: teórico 40 %, laboratorio 40 %, trabajo especial 20 %</h2>
+  <p class="formula">NF = <em>0,4</em>·NT + <em>0,4</em>·NL + <em>0,2</em>·NTE</p>
+  <div class="g3">
+    <div class="card"><h3>Teórico (NT)</h3><p>4 parciales de 12 puntos. NT es el promedio de los cuatro.</p></div>
+    <div class="card"><h3>Laboratorio (NL)</h3><p>16 prácticas (10 individuales y 6 grupales de hasta 3 personas) y 2 revisiones prácticas individuales.</p><p><b>NL = 0,5 · promedio RP + 0,5 · promedio prácticas</b></p></div>
+    <div class="card"><h3>Trabajo especial (NTE)</h3><p>Grupal, 12 puntos: propuesta 3, ejecución 4, informe 3 y presentación oral 2.</p></div>
+  </div>
+  <h3>Puntaje de cada instancia de laboratorio</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Instancia</th><th class="n">Preguntas previas o diagramación</th><th class="n">Desarrollo o ejecución</th><th class="n">Informe</th><th class="n">Total</th></tr></thead><tbody>
+    <tr><td>Práctica individual</td><td class="n">5</td><td class="n">4</td><td class="n">3</td><td class="n">12</td></tr>
+    <tr><td>Práctica grupal</td><td class="n">7</td><td class="n">3</td><td class="n">2</td><td class="n">12</td></tr>
+    <tr><td>Revisión práctica</td><td class="n">5</td><td class="n">5</td><td class="n">2</td><td class="n">12</td></tr>
+  </tbody></table></div>
+  <h3>Para aprobar el curso se cumplen los cuatro mínimos a la vez</h3>
+  <div class="mins"><div><b>7</b><span>Nota final (NF)</span></div><div><b>5</b><span>Teórico (NT)</span></div><div><b>6</b><span>Laboratorio (NL)</span></div><div><b>6</b><span>Trabajo especial (NTE)</span></div></div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.inp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.inp label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px;white-space:nowrap}
+.inp input{width:100%;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--lab2);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.inp input:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+.grp{grid-column:1/-1;font-weight:600;margin-top:8px}
+.res{position:sticky;top:70px;border-radius:10px;padding:22px;background:var(--pinkbg)}
+.res .big{font-family:Archivo,sans-serif;font-size:clamp(56px,8vw,84px);font-weight:800;line-height:1}
+.res .verd{font-size:18px;font-weight:600;margin:8px 0 14px}
+.chk{list-style:none;padding:0;margin:0;font-size:15px}.chk li{padding:5px 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);display:flex;justify-content:space-between;gap:10px}
+.ok{color:var(--tea);font-weight:600}.no{color:var(--pink);font-weight:600}
+.btns{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media(max-width:820px){.calc{grid-template-columns:1fr}.res{position:static}.inp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="calculadora"><div class="wrap">
+  <h2>Calculadora de nota final</h2>
+  <p class="lead">Ingresá tus notas de 0 a 12. Los campos vacíos no se cuentan en los promedios, así que podés usarla durante el año. Los valores cargados son un ejemplo.</p>
+  <div class="calc">
+    <form class="inp" id="f" autocomplete="off">
+      <div class="grp">Parciales del teórico</div>
+      <div><label for="p1">Parcial 1</label><input id="p1" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
+      <div><label for="p2">Parcial 2</label><input id="p2" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
+      <div><label for="p3">Parcial 3</label><input id="p3" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
+      <div><label for="p4">Parcial 4</label><input id="p4" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
+      <div class="grp">Laboratorio</div>
+      <div><label for="pr">Promedio prácticas</label><input id="pr" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
+      <div><label for="r1">Revisión 1</label><input id="r1" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
+      <div><label for="r2">Revisión 2</label><input id="r2" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
+      <div></div>
+      <div class="grp">Trabajo especial</div>
+      <div><label for="te">Nota TE</label><input id="te" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
+    </form>
+    <div class="res" aria-live="polite">
+      <div class="big" id="nf">–</div>
+      <div class="verd" id="verd">Nota final</div>
+      <ul class="chk" id="chk"></ul>
+      <div class="btns"><button type="button" id="ex">Cargar ejemplo</button><button type="button" id="clr">Borrar todo</button></div>
+    </div>
+  </div>
+</div></section>
+
+<style>#practico{background:var(--teabg)}.cond{counter-reset:c;list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cond li{background:var(--bg);border-radius:8px;padding:16px;font-size:16px}.cond b{font-family:Archivo,sans-serif;font-size:22px;display:block;margin-bottom:4px}@media(max-width:820px){.cond{grid-template-columns:1fr}}</style>
+<section class="band" id="practico"><div class="wrap">
+  <h2>Aprobación del práctico sin llegar a NF 7</h2>
+  <p class="lead">Si no llegás a NF 7, podés aprobar la parte experimental (laboratorio y trabajo especial) cumpliendo las tres condiciones. Lo aprobó la Comisión Honoraria de la Carrera en abril de 2025.</p>
+  <ol class="cond">
+    <li><b>0,67·NL + 0,33·NTE ≥ 7</b>Laboratorio y trabajo especial ponderados.</li>
+    <li><b>NL ≥ 6 y NTE ≥ 6</b>Ninguna de las dos notas por debajo de 6.</li>
+    <li><b>NT ≥ 3</b>Promedio de los parciales del teórico.</li>
+  </ol>
+  <p>Conservás las notas de laboratorio y de trabajo especial durante un año, y al año siguiente solo rendís el teórico. Si ese año no llegás a NF 7 con la fórmula general, recursás toda la materia. Si cumplís las condiciones, podés elegir aprobar la parte experimental o cursar todo de nuevo.</p>
+</div></section>
+
+<style>.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px}.uni{padding-left:22px;margin:0}.uni li{padding:3px 0}.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;white-space:nowrap}.tag.i{background:var(--lab2)}.tag.g{background:var(--teabg);color:var(--tea)}.tag.e{background:var(--cobbg);color:var(--cob)}@media(max-width:900px){.two{grid-template-columns:1fr}}</style>
+<section class="band" id="contenidos"><div class="wrap">
+  <h2>Contenidos: 19 unidades teóricas y 20 actividades prácticas</h2>
+  <div class="two">
+    <div><h3>Curso teórico</h3><ol class="uni" id="uni"></ol></div>
+    <div><h3>Curso práctico</h3><div class="scroll"><table class="stack" id="tprac"><thead><tr><th class="n">N.º</th><th>Actividad</th><th>Modalidad</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+</div></section>
+
+<style>#pautas{background:var(--lab)}.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;padding:0;list-style:none;margin:16px 0 0}.pl li{border-top:2px solid var(--ink);padding-top:10px}.pl b{display:block;margin-bottom:2px}@media(max-width:700px){.pl{grid-template-columns:1fr}}</style>
+<section class="band" id="pautas"><div class="wrap">
+  <h2>Pautas de laboratorio: llegar con la práctica estudiada</h2>
+  <p class="lead">Las preguntas previas valen 5 de 12 puntos en las prácticas individuales y 7 de 12 en las grupales.</p>
+  <ul class="pl">
+    <li><b>Antes de la práctica</b>Leer la guía, responder las preguntas previas y llevar el procedimiento diagramado.</li>
+    <li><b>En el laboratorio</b>Túnica, lentes de seguridad, calzado cerrado y las normas presentadas en la práctica 1.</li>
+    <li><b>Registro</b>Todos los datos crudos (masas, volúmenes, lecturas) en el cuaderno, con unidades y sin borrar.</li>
+    <li><b>Informe</b>Datos, cálculos, resultado con su incertidumbre o desviación, cifras significativas correctas y una discusión breve.</li>
+    <li><b>Grupos</b>Hasta 3 personas para las prácticas grupales y el trabajo especial.</li>
+    <li><b>Revisiones prácticas</b>Individuales: diagramación inicial 5, ejecución 5 e informe 2.</li>
+  </ul>
+</div></section>
+
+<style>.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}.foot p{max-width:68ch}footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}@media(max-width:800px){.foot{grid-template-columns:1fr}}</style>
+<section class="band" id="curso"><div class="wrap foot">
+  <div>
+    <h2>El curso</h2>
+    <p>El curso trata los conceptos fundamentales del proceso analítico: las operaciones básicas, las propiedades analíticas y la expresión de los resultados. Incluye una introducción a la preparación de muestras.</p>
+    <p>El núcleo son las técnicas de análisis clásico basadas en reacciones en disolución: el análisis volumétrico y el gravimétrico. También introduce al estudiante en el análisis instrumental.</p>
+    <p>Las clases teóricas exponen los fundamentos físicos y químicos de los métodos. Las clases prácticas son de trabajo experimental en el laboratorio.</p>
+  </div>
+  <div><table><tbody>
+    <tr><th>Instituciones</th><td>UdelaR – DGETP-UTU – UTEC</td></tr>
+    <tr><th>Sedes</th><td>Buceo, LATU, UTEC</td></tr>
+    <tr><th>Teórico</th><td class="n">2 h 15 min semanales</td></tr>
+    <tr><th>Práctico</th><td class="n">4 h 30 min semanales</td></tr>
+    <tr><th>Docentes y horarios</th><td>A confirmar</td></tr>
+  </tbody></table></div>
+</div></section>
+<footer class="band"><div class="wrap">Química Analítica I · Tecnólogo Químico, Plan 2024 · Sede LATU · Programa vigente y cronograma tipo 2027</div></footer>
+
+<script>
+{
+const W=[
+[1,'Introducción al curso. Principios','El laboratorio de química analítica. Ejercicios de repaso','','e'],
+[2,'Errores y tratamiento estadístico de datos','Ejercicios de repaso','','e'],
+[3,'Medidas de masa y de volumen','Ejercicios de tratamiento estadístico de datos (Excel)','','e'],
+[4,'Introducción a las volumetrías','Ejercicios de tratamiento estadístico de datos (Excel)','','e'],
+[5,'Hidrovolumetrías ácido-base I','1. Verificación de la calibración de material volumétrico','Práctica individual','ind'],
+[6,'Hidrovolumetrías ácido-base II','2. Preparación y estandarización de HCl','Práctica individual','ind'],
+[7,'Hidrovolumetrías ácido-base III','3. NaOH y ácido cítrico','Práctica individual','ind'],
+[8,'Hidrovolumetrías de formación de complejos','4. Alcalinidad con HCl','Práctica individual','ind'],
+[9,'Hidrovolumetrías redox I','5. Complejometría: retro-valoración de Ni','Práctica individual','ind'],
+[10,'Hidrovolumetrías redox II','6. KMnO4 y H2O2 (USP)','Práctica individual','ind'],
+[11,'Hidrovolumetrías de precipitación','7. I2-PVP (USP) o yodometría de NaClO','Práctica individual','ind'],
+[12,'Técnicas gravimétricas. Humedad en muestras analíticas','8. Yodimetría: tioglicolato en producto de peluquería (a confirmar)','Práctica individual','ind'],
+[13,'Técnicas potenciométricas I','9. Estandarización de AgNO3 (Fajans) y KSCN (Volhard)','Práctica individual','ind'],
+[14,'Técnicas potenciométricas II','10. KBr por retro-Volhard','Práctica individual','ind'],
+[15,'Ejercicios teóricos','Semana de recuperación','','rec'],
+[16,'Ejercicios teóricos','Primera revisión práctica','RP1 individual','rp'],
+[17,'Introducción a las técnicas instrumentales. Calibración','11. Humedad en yerba (RBN)','Práctica grupal','gru'],
+[18,'Ejercicios de aplicación de curvas de calibración','12. Potenciometría: ácido fosfórico en bebida cola (RBN)','Práctica grupal','gru'],
+[19,'Espectrometría molecular UV-Vis','13. Diseño de curvas de calibración','','e'],
+[20,'Espectrometría molecular UV-Vis','14. Paracetamol en jarabe por espectrofotometría (USP)','Práctica grupal','gru'],
+[21,'Introducción al muestreo y tratamiento de muestra','15. Fe(II) por desarrollo de color (USP)','Práctica grupal','gru'],
+[22,'Ensayos de orientación. Elementos de análisis cualitativo','16. P en leche por desarrollo de color','Práctica grupal','gru'],
+[23,'Ejercicios teóricos','Semana de recuperación','','rec'],
+[24,'Ejercicios teóricos','Segunda revisión práctica','RP2 individual','rp'],
+[25,'Métodos separativos en química analítica','17. Trabajo integrador: Al y Mg en Gelal (USP)','Práctica grupal','gru'],
+[26,'Introducción a los métodos cromatográficos','17. Trabajo integrador: Al y Mg en Gelal (USP)','Práctica grupal','gru'],
+[27,'Fuentes de información en la química analítica','17. Trabajo integrador: Al y Mg en Gelal (USP)','Práctica grupal','gru'],
+[28,'Introducción a la validación de los métodos analíticos','TE: discusión y diagramación','Trabajo especial','te'],
+[29,'Introducción al cálculo de incertidumbre analítica','TE: laboratorio','Trabajo especial','te'],
+[30,'Ejercicios teóricos','TE: laboratorio','Trabajo especial','te'],
+[31,'Ejercicios teóricos','TE: laboratorio','Trabajo especial','te'],
+[32,'Ejercicios teóricos','TE: laboratorio','Trabajo especial','te']];
+const U=['Introducción al curso. Principios','Errores y tratamiento estadístico de datos','Medidas de masa y de volumen','Introducción a las volumetrías','Hidrovolumetrías ácido-base','Hidrovolumetrías de formación de complejos','Hidrovolumetrías redox','Hidrovolumetrías de precipitación','Técnicas gravimétricas','Técnicas potenciométricas','Introducción a las técnicas instrumentales. Calibración','Espectrometría molecular UV-Vis','Introducción al muestreo y tratamiento de muestra','Ensayos de orientación. Elementos de análisis cualitativo','Métodos separativos en química analítica','Introducción a los métodos cromatográficos','Fuentes de información en la química analítica','Introducción a la validación de los métodos analíticos','Introducción al cálculo de incertidumbre analítica'];
+const P=['Introducción al laboratorio de química analítica','Ejercicios de repaso','Tratamiento estadístico de datos y planillas electrónicas','Verificación de la calibración de material volumétrico','Preparación y estandarización de HCl 0,25 M','%m-m de ácido cítrico con NaOH 0,1 M estandarizado','Alcalinidad de una muestra sólida (Na2CO3 y NaHCO3)','%m-m de una sal de Ni por retro-complejometría','Permanganimetría: valoración de H2O2 10 vol (USP)','Yodopovidona (USP) o yodimetría de tioglicolato en un cosmético','Determinación yodométrica de NaClO en un producto comercial','KSCN por argentometría (Volhard) con AgNO3 estandarizado (Fajans)','%m-m de KBr por retro-Volhard','Gravimetría de volatilización indirecta: humedad en yerba mate (RBN)','Valoración potenciométrica de H3PO4 en bebida cola (RBN)','Diseño de curvas de calibración. Aplicaciones','Paracetamol en jarabe pediátrico por espectrofotometría (USP)','Desarrollo de color: Fe2+ en medicamento antianémico (USP)','P en leche descremada por espectrofotometría','Al y Mg en suspensión antiácida (USP)'];
+const mod=i=>(i<3||i==15)?['e','Ejercicios']:(i<13?['i','Individual']:['g','Grupal']);
+const $=id=>document.getElementById(id);
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
+const FER={7:'Lunes 19/4: Desembarco de los 33 Orientales',11:'Lunes 17/5: Batalla de Las Piedras (trasladado)',25:'Miércoles 25/8: Declaración de la Independencia',32:'Lunes 11/10: Día de la Diversidad Cultural (trasladado)'};
+const lun=n=>new Date(2027,2,1+7*(n<=3?n-1:n));
+const fd=d=>d.getDate()+' '+MES[d.getMonth()];
+const rango=n=>{const a=lun(n),b=new Date(a);b.setDate(a.getDate()+4);return fd(a)+' – '+fd(b)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cell=w=>`<div class="wk ${w[4]}${FER[w[0]]?' hf':''}" tabindex="0" data-w="${w[0]}" title="Semana ${w[0]}: ${rango(w[0])}">${w[0]}</div>`;
+$('yr').innerHTML=W.slice(0,3).map(cell).join('')+'<div class="vac">Turismo</div>'+W.slice(3).map(cell).join('');
+const show=e=>{const t=e.target.closest('.wk');if(!t)return;const w=W[t.dataset.w-1];$('wkinfo').innerHTML=`<b>Semana ${w[0]} (${rango(w[0])}).</b>${FER[w[0]]?' Feriado: '+FER[w[0]]+'.':''} Teórico: ${esc(w[1])}. Práctico: ${esc(w[2])}.${w[3]?' <b>'+esc(w[3])+'</b>.':''}`};
+['mouseover','focusin','click'].forEach(ev=>$('yr').addEventListener(ev,show));
+const tb=$('tcron').tBodies[0];
+tb.innerHTML=W.map((w,i)=>(i==3?'<tr class="rc"><td>—</td><td class="n">22 mar – 26 mar</td><td>Semana de Turismo</td><td>Sin clases</td><td></td></tr>':'')+`<tr><td class="n">${w[0]}</td><td class="n">${rango(w[0])}${FER[w[0]]?'<span class="fer">'+FER[w[0]]+'</span>':''}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td>${esc(w[3])}</td></tr>`).join('');
+$('uni').innerHTML=U.map(u=>`<li>${esc(u)}</li>`).join('');
+$('tprac').tBodies[0].innerHTML=P.map((p,i)=>{const m=mod(i);return `<tr><td class="n">${i+1}</td><td>${esc(p)}</td><td><span class="tag ${m[0]}">${m[1]}</span></td></tr>`}).join('');
+const ids=['p1','p2','p3','p4','pr','r1','r2','te'];
+const EX={p1:7.5,p2:6,p3:8,p4:6.5,pr:8.4,r1:7,r2:8,te:9};
+const val=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:Math.max(0,Math.min(12,v))};
+const avg=a=>{a=a.filter(x=>x!==null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
+const f1=x=>x===null?'–':x.toFixed(2).replace('.',',');
+const row=(l,v,ok)=>`<li><span>${l}</span><span class="${ok===null?'':ok?'ok':'no'}">${v}</span></li>`;
+const calc=()=>{
+  const NT=avg(['p1','p2','p3','p4'].map(val)),rp=avg(['r1','r2'].map(val)),pr=val('pr'),TE=val('te');
+  const NL=(rp!==null&&pr!==null)?.5*rp+.5*pr:(rp??pr);
+  const all=NT!==null&&NL!==null&&TE!==null;
+  const NF=all?.4*NT+.4*NL+.2*TE:null;
+  const ge=(x,m)=>x===null?null:x>=m-1e-9;
+  $('nf').textContent=f1(NF);
+  const okC=all&&NF>=7-1e-9&&NT>=5&&NL>=6&&TE>=6;
+  const pE=NL!==null&&TE!==null?.67*NL+.33*TE:null;
+  const okP=!okC&&pE!==null&&pE>=7-1e-9&&NL>=6&&TE>=6&&NT!==null&&NT>=3;
+  $('verd').textContent=!all?'Faltan notas para calcular la nota final':okC?'Aprobás el curso':okP?'No aprobás el curso, pero podés aprobar la parte experimental':'Con estas notas no aprobás el curso';
+  $('chk').innerHTML=row('NT (promedio parciales)',f1(NT),ge(NT,5))+row('NL (laboratorio)',f1(NL),ge(NL,6))+row('NTE (trabajo especial)',f1(TE),ge(TE,6))+row('NF ≥ 7',f1(NF),ge(NF,7))+row('0,67·NL + 0,33·NTE ≥ 7',f1(pE),ge(pE,7));
+  try{localStorage.setItem('qa1-notas',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}
+};
+const fill=o=>{ids.forEach(i=>$(i).value=o[i]??'');calc()};
+let saved=null;try{saved=JSON.parse(localStorage.getItem('qa1-notas'))}catch(e){}
+fill(saved&&ids.some(i=>saved[i]!=='' && saved[i]!=null)?saved:EX);
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('ex').addEventListener('click',()=>fill(EX));
+$('clr').addEventListener('click',()=>fill({}));
+}
+</script>
+</body>
+</html>
