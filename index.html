@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Química Analítica I</title>
-<meta name="claude:search" content="Página del curso anual Química Analítica I del Tecnólogo Químico, Plan 2024, segundo año. Muestra el año en una banda de 32 semanas con fechas de marzo a octubre con prácticas individuales y grupales, recuperaciones, revisiones prácticas y trabajo especial, el cronograma semana a semana, los contenidos teóricos y prácticos, y el régimen de aprobación. Incluye una calculadora de nota final y de aprobación del práctico, y enlaces a aplicaciones de estadística y de titulaciones. Es como un programa de curso o syllabus en forma de sitio web.">
+<meta name="claude:search" content="Página del curso anual Química Analítica I del Tecnólogo Químico, Plan 2024, segundo año. Muestra el año en una banda de 32 semanas con fechas de marzo a octubre con prácticas individuales y grupales, recuperaciones, revisiones prácticas y trabajo especial, el cronograma semana a semana, los contenidos teóricos y prácticos, y el régimen de aprobación. Incluye una calculadora de nota final y de aprobación del práctico, y enlaces a aplicaciones de estadística y de titulaciones. Tiene modo proyector con letra grande y modo oscuro. Es como un programa de curso o syllabus en forma de sitio web.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -55,10 +55,22 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 #wkinfo{min-height:24px;margin-top:10px;font-size:15px}
 .note{font-size:13px;color:var(--mute);margin-top:6px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:8px;padding:0 max(5vw,16px)}
+.lk{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:thin}
 nav a{flex:none;color:var(--ink);text-decoration:none;padding:14px 12px;font-weight:500;font-size:15px;border-bottom:3px solid transparent}
 nav a:hover,nav a:focus-visible{border-bottom-color:var(--pink);outline:none}
 @media(max-width:900px){nav{position:static}}
+.ctl{display:flex;gap:8px;align-items:center;flex:none}
+.tg{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.tg:hover{background:var(--ink);color:var(--bg)}.tg[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+html.proj{--mute:light-dark(#2e313b,#d2d5de);--line:light-dark(#b9bcc8,#4a4d58);--lab2:light-dark(#b9bcc8,#4a4d58)}
+html.proj body{zoom:1.3}
+html.proj .wrap{max-width:1500px}
+html.proj .lead{max-width:none}
+html.proj #tcron th,html.proj #tcron td{border-color:var(--lab2)}
+html.proj .fer{color:var(--pink);font-weight:600}
+@media(max-width:700px){.tg .lb{display:none}html.proj body{zoom:1}}
 @media(max-width:600px){.ttl{grid-template-columns:1fr}.facts{justify-content:flex-start;text-align:left}.yr{grid-template-columns:repeat(8,minmax(0,1fr))}.vac{grid-column:1/-1;height:26px;writing-mode:horizontal-tb;transform:none;border:0;border-block:1px dashed var(--mute)}.ylab{display:none}.wk{height:52px}}
 </style>
 <header class="band top"><div class="wrap">
@@ -91,7 +103,11 @@ nav a:hover,nav a:focus-visible{border-bottom-color:var(--pink);outline:none}
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#curso">El curso</a><a href="#contenidos">Contenidos</a><a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#pautas">Pautas de laboratorio</a><a href="#practico">Aprobación del práctico</a><a href="#calculadora">Calculadora</a><a href="#herramientas">Herramientas</a>
+  <div class="lk"><a href="#curso">El curso</a><a href="#contenidos">Contenidos</a><a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#pautas">Pautas de laboratorio</a><a href="#practico">Aprobación del práctico</a><a href="#calculadora">Calculadora</a><a href="#herramientas">Herramientas</a></div>
+  <div class="ctl">
+    <button type="button" class="tg" id="bproj" aria-pressed="false" title="Letra grande y más contraste para proyectar en clase"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg><span class="lb">Proyector</span></button>
+    <button type="button" class="tg" id="bdark" aria-pressed="false" title="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="lb">Modo oscuro</span></button>
+  </div>
 </div></nav>
 
 <style>.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}.foot p{max-width:68ch}footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}@media(max-width:800px){.foot{grid-template-columns:1fr}}</style>
@@ -350,6 +366,18 @@ if(i==3)h='<tr class="rc"><td colspan="5">22 al 26 de marzo · Semana de Turismo
 return h+`<tr class="t-${w[4]}"><td class="sem">${w[0]}</td><td class="fch">${rango(w[0])}${FER[w[0]]?'<span class="fer">'+FER[w[0]]+'</span>':''}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td><span class="pill">${esc(w[3]&&w[4]=='rp'?w[3]:TL[w[4]])}</span></td></tr>`}).join('');
 $('uni').innerHTML=U.map(u=>`<li>${esc(u)}</li>`).join('');
 $('tprac').tBodies[0].innerHTML=P.map((p,i)=>{const m=mod(i);return `<tr><td class="n">${i+1}</td><td>${esc(p)}</td><td><span class="tag ${m[0]}">${m[1]}</span></td></tr>`}).join('');
+const H=document.documentElement;
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const isDark=()=>H.dataset.theme?H.dataset.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const syncBtns=()=>{$('bdark').setAttribute('aria-pressed',isDark());$('bdark').querySelector('.lb').textContent=isDark()?'Modo claro':'Modo oscuro';$('bproj').setAttribute('aria-pressed',H.classList.contains('proj'))};
+const st=get('qa1-tema');if(st)H.dataset.theme=st;
+if(get('qa1-proy')=='1')H.classList.add('proj');
+syncBtns();
+new MutationObserver(syncBtns).observe(H,{attributes:true,attributeFilter:['data-theme','class']});
+$('bdark').addEventListener('click',()=>{const t=isDark()?'light':'dark';H.dataset.theme=t;put('qa1-tema',t)});
+$('bproj').addEventListener('click',()=>{const on=H.classList.toggle('proj');put('qa1-proy',on?'1':'0');try{if(on&&!document.fullscreenElement&&H.requestFullscreen)H.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&H.classList.contains('proj')&&!document.fullscreenElement){H.classList.remove('proj');put('qa1-proy','0')}});
 const ids=['p1','p2','p3','p4','pr','r1','r2','te'];
 const EX={p1:7.5,p2:6,p3:8,p4:6.5,pr:8.4,r1:7,r2:8,te:9};
 const val=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:Math.max(0,Math.min(12,v))};
