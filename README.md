@@ -20,3 +20,8 @@ La página es `index.html`; las clases proyectables cargan sus diapositivas e im
 
 - Fechas de los parciales.
 - Vacaciones de julio y de setiembre del calendario oficial 2027.
+
+
+## Prácticas del primer semestre
+
+En la pestaña Práctico hay una tabla con las prácticas 1 a 7; cada una tiene su página (`#lab-1` … `#lab-7`) y las tablas de consulta están aparte en `#lab-tablas`. Contenido en `practicos/`.

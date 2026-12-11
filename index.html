@@ -373,12 +373,30 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
 </div></section>
 </div>
 
+<style>
+.lp{padding:28px max(5vw,16px) 56px;max-width:1240px}.lp.wrap{box-sizing:border-box}.lpback{display:inline-block;font:600 14px Inter,sans-serif;color:var(--cob);text-decoration:none;margin-bottom:14px}.lpback:hover{text-decoration:underline}
+.lpk{font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin:0}.lp h1{font:800 clamp(26px,4vw,40px)/1.12 Archivo,sans-serif;margin:6px 0 8px;text-wrap:balance}
+.lps{margin-top:30px}.lps h2{font:800 22px Archivo,sans-serif;margin:0 0 10px;display:flex;gap:12px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px}.lps h2 span{color:var(--pink);min-width:1.4em}
+.lp h3{font:700 17px Archivo,sans-serif;margin:20px 0 6px;display:flex;gap:10px;align-items:baseline}.lp h3 span{color:var(--cob);font-size:14px}.lp h4{font:700 14px Inter,sans-serif;margin:0 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}.lp h5{font:700 15px Inter,sans-serif;margin:16px 0 4px;color:var(--tea)}
+.lp ul,.lp ol{padding-left:1.4em;margin:6px 0 10px}.lp li{margin:3px 0;text-align:justify;hyphens:auto}.lp ol.abc{list-style:lower-alpha}.lp li::marker{color:var(--pink);font-weight:700}
+.lpeq{background:var(--lab);border-left:4px solid var(--cob);border-radius:0 8px 8px 0;padding:6px 14px;margin:8px 0;overflow-x:auto;text-align:center}
+.lpsrc{font-size:14px;color:var(--mute);font-style:italic}.lpf{margin:14px 0;text-align:center}.lpf img{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}.lpf figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;text-align:center}
+.lpcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px}.lpcols.lpc4{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px;margin-top:6px}.lpcols.lpc2{align-items:center}@media(max-width:700px){.lpcols,.lpcols.lpc4{grid-template-columns:1fr}}
+.lpnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}.lpnav a{font-weight:600;color:var(--cob);text-decoration:none;border:2px solid var(--cob);border-radius:24px;padding:6px 16px}.lpnav a:hover{background:var(--cobbg)}
+.lpt{overflow-x:auto;margin:8px 0 12px}.lpt table{min-width:560px}.lpt th{background:var(--cobbg);color:var(--ink)}.lpt td.n{font-weight:600}.lpidx{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.lpidx a{font:600 14px Inter,sans-serif;color:var(--cob);border:1px solid var(--cob);border-radius:20px;padding:4px 12px;text-decoration:none}.lpidx a:hover{background:var(--cobbg)}
+.pt td:first-child{font:800 18px Archivo,sans-serif;color:var(--pink);width:3.2em}.pt td a{font-weight:600;color:var(--cob);white-space:nowrap}.pt tr:hover td{background:var(--lab)}.pt td{vertical-align:middle}.pt .sub{display:block;color:var(--mute);font-size:14px}
+</style>
 <div class="pn" id="menu-practico" role="tabpanel" aria-labelledby="mt-practico" hidden>
 <style>.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;padding:0;list-style:none;margin:16px 0 0}.pl li{border-top:2px solid var(--ink);padding-top:10px}.pl b{display:block;margin-bottom:2px}@media(max-width:700px){.pl{grid-template-columns:1fr}}</style>
 <section class="band" id="material-practico"><div class="wrap">
   <h2>Material de clase</h2>
   <p class="lead">Presentaciones del curso práctico, para proyectar o repasar antes de entrar al laboratorio.</p>
   <div class="dkcard"><div><h3>El Laboratorio de Química Analítica</h3><p>Primer material del práctico: las normas de seguridad no negociables, el uso de las balanzas y del material de vidrio, cómo proteger al reactivo y protegernos de él, la calidad de los reactivos, el certificado de análisis y los pictogramas, la gestión de desechos, el cuaderno de laboratorio con la integridad de datos (ALCOA++) y la organización del trabajo. Incluye cuatro preguntas de autoevaluación.</p></div><button type="button" class="dkbtn" id="dk-open-p1">Proyectar material</button></div>
+</div></section>
+<section class="band" id="protocolos"><div class="wrap">
+  <h2>Prácticas del primer semestre</h2>
+  <p class="lead">Cada práctica tiene su propia página con el protocolo completo: objetivos, conocimientos requeridos, parte experimental, evaluación y preguntas de autocontrol. Las tablas de consulta están en una página aparte.</p>
+  <table class="pt"><thead><tr><th>N.º</th><th>Práctica</th><th>Técnica</th><th></th></tr></thead><tbody><tr><td>1</td><td><b>Verificación de la calibración de material volumétrico</b><span class="sub">Pipeta de 5,00 mL y bureta de 10 mL (tramo 0–8 mL)</span></td><td>Gravimetría · material volumétrico</td><td><a href="#lab-1">Ver protocolo →</a></td></tr><tr><td>2</td><td><b>Preparación y estandarización de HCl aprox. 0,250 M</b><span class="sub">Patrón primario: Na₂CO₃</span></td><td>Volumetría ácido-base</td><td><a href="#lab-2">Ver protocolo →</a></td></tr><tr><td>3</td><td><b>Estandarización de NaOH aprox. 0,1 M</b><span class="sub">Patrón primario: H₂C₂O₄·2H₂O</span></td><td>Volumetría ácido-base</td><td><a href="#lab-3">Ver protocolo →</a></td></tr><tr><td>4</td><td><b>Determinación del % m-m de ácido cítrico monohidrato</b><span class="sub">Valoración con NaOH 0,1 M</span></td><td>Volumetría ácido-base</td><td><a href="#lab-4">Ver protocolo →</a></td></tr><tr><td>5</td><td><b>Determinación de alcalinidad: Na₂CO₃ y NaHCO₃</b><span class="sub">Valoración con HCl; fenolftaleína y heliantina</span></td><td>Volumetría ácido-base</td><td><a href="#lab-5">Ver protocolo →</a></td></tr><tr><td>6</td><td><b>Determinación complejométrica del % m-m de NiSO₄·6H₂O</b><span class="sub">Retrovaloración con EDTA y MgSO₄·7H₂O</span></td><td>Complejometría</td><td><a href="#lab-6">Ver protocolo →</a></td></tr><tr><td>7</td><td><b>Valoración de H₂O₂ con KMnO₄</b><span class="sub">Estandarización del KMnO₄ con oxalato</span></td><td>Volumetría redox</td><td><a href="#lab-7">Ver protocolo →</a></td></tr><tr><td>·</td><td><b>Tablas de datos</b><span class="sub">Estadísticas, patrones, ácidos y bases concentrados, Ka, indicadores, potenciales y K<sub>ps</sub></span></td><td>Consulta</td><td><a href="#lab-tablas">Ver tablas →</a></td></tr></tbody></table>
 </div></section>
 <section class="band" id="pautas"><div class="wrap">
   <h2>Pautas de laboratorio: llegar con la práctica estudiada</h2>
@@ -450,6 +468,8 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
   <div class="soon"><b>Próximamente</b>Todavía no hay contenido en esta sección.</div>
 </div></section>
 </div>
+
+<div id="pv" hidden></div>
 
 <div class="dk" id="dk" hidden role="dialog" aria-modal="true" aria-label="Clase proyectada"><div class="dkw"><div class="dks" id="dks"><div class="sl" id="dksl"></div><div class="dki" id="dki" hidden></div></div></div><div class="rot">Girá el teléfono para ver la diapositiva completa.</div><div class="dkc"><button type="button" id="dk-x" aria-label="Cerrar (Esc)">✕</button><button type="button" id="dk-i" aria-label="Índice de diapositivas">☰</button><span class="sp"></span><button type="button" id="dk-p" aria-label="Anterior">←</button><span class="ct2" id="dk-n">1 / 1</span><button type="button" id="dk-nx" aria-label="Siguiente">→</button><span class="pg"><i id="dk-pg"></i></span><span class="sp"></span><button type="button" id="dk-f" aria-label="Pantalla completa (F)">⛶</button></div></div>
 <footer class="band"><div class="wrap">Química Analítica I · Tecnólogo Químico, Plan 2024 · Sede LATU · Programa vigente y cronograma tipo 2027</div></footer>
@@ -574,6 +594,9 @@ const show=(m,id)=>{
 const route=()=>{
   const h=decodeURIComponent(location.hash.slice(1));
   if(window.__dkRoute&&window.__dkRoute()){show('teorico','menu-teorico');return}
+  const lm=/^lab-([1-7]|tablas)$/.exec(h);
+  if(lm){show('practico','menu-practico');document.getElementById('menu-practico').hidden=true;window.__openLab&&window.__openLab(lm[1]);return}
+  document.getElementById('pv').hidden=true;
   if(h.startsWith('menu-')&&MS.includes(h.slice(5)))return show(h.slice(5),h);
   const el=h&&document.getElementById(h),pn=el&&el.closest('.pn');
   if(pn)return show(pn.id.slice(5),h);
@@ -582,6 +605,24 @@ const route=()=>{
 window.addEventListener('hashchange',route);
 document.querySelector('nav.mm .lk').addEventListener('keydown',e=>{const i=MS.indexOf(document.querySelector('nav.mm [aria-selected=true]').dataset.m);let n=-1;if(e.key=='ArrowRight')n=(i+1)%MS.length;else if(e.key=='ArrowLeft')n=(i+MS.length-1)%MS.length;if(n>=0){e.preventDefault();location.hash='menu-'+MS[n];document.getElementById('mt-'+MS[n]).focus()}});
 route();
+}
+
+/* Protocolos de las prácticas: una página por práctica (#lab-1 … #lab-7, #lab-tablas) */
+{
+const pv=document.getElementById('pv'),ORD=['1','2','3','4','5','6','7','tablas'];
+const FILE={tablas:'practicos/tablas.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/primer-semestre.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const tex=el=>{let t=0;const go=()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});else if(t++<60)setTimeout(go,250)};go()};
+window.__openLab=async k=>{
+  pv.hidden=false;pv.innerHTML='<div class="wrap lp"><p class="lpk">Cargando…</p></div>';
+  try{await load(k)}catch(e){pv.innerHTML='<div class="wrap lp"><a class="lpback" href="#protocolos">← Volver a prácticas</a><p>No se pudo cargar el protocolo.</p></div>';return}
+  if(location.hash.slice(1)!=='lab-'+k)return;
+  const d=window.LAB_PRACT[k],i=ORD.indexOf(k),nm=x=>x=='tablas'?'Tablas de datos':'Práctica '+x;
+  const pr=i>0?`<a href="#lab-${ORD[i-1]}">← ${nm(ORD[i-1])}</a>`:'<span></span>',nx=i<ORD.length-1?`<a href="#lab-${ORD[i+1]}">${nm(ORD[i+1])} →</a>`:'<span></span>';
+  pv.innerHTML=`<div class="wrap lp"><a class="lpback" href="#protocolos">← Volver a prácticas</a><p class="lpk">${k=='tablas'?'Material de consulta':'Práctica '+k+' · Primer semestre'}</p><h1>${d.titulo}</h1>${d.html}<div class="lpnav">${pr}<a href="#protocolos">Menú de prácticas</a>${nx}</div></div>`;
+  window.scrollTo(0,0);tex(pv);
+};
+pv.addEventListener('click',e=>{const a=e.target.closest('a[data-tb]');if(a){e.preventDefault();const t=document.getElementById('tb-'+a.dataset.tb);t&&t.scrollIntoView()}});
+if(/^#lab-/.test(location.hash))window.dispatchEvent(new Event('hashchange'));
 }
 
 /* Visor de clases */
