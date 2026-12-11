@@ -213,7 +213,7 @@ P[15] = {
         '<p>Preparar 5 soluciones y un blanco en matraces de 50,00 mL. A cada uno agregar, en este orden:</p>' + abc(['0,5 mL de hidroxilamina.', '15 mL de buffer acetato pH 4.', '5 mL de fenantrolina.']) +
         '<p>Enrasar, dejar reposar 10 min y homogeneizar. Medir por duplicado a 510 nm. Promediar y corregir por el blanco. Obtener la curva de mejor ajuste, la función A = f(c(Fe)) en ppm de Fe y en mol Fe/L, y comparar el valor de ε molar experimental con el teórico.</p>') +
       sub('3.3', 'Muestra', '<p>Realizar una dilución para que la concentración quede cerca de la mitad del rango de la curva, con la misma composición de reactivos auxiliares que los patrones. Trabajar por triplicado.</p><p>Calcular las concentraciones de Fe en la muestra (ppm y mol/L). Si el CV es menor a 10 %, las réplicas son promediables: informar la concentración promedio, la desviación estándar y la incertidumbre aleatoria. Expresar el resultado en mg de FeSO<sub>4</sub>·7H<sub>2</sub>O/mL y compararlo con lo declarado.</p><p>Según la USP, la solución oral de sulfato ferroso heptahidratado debe contener no menos de 94,0 % ni más de 106,0 % de lo declarado.</p>')) +
-    sec('4', 'Informe', ol(['Objetivo.', 'Materiales y reactivos.', 'Diagramación.', 'Datos experimentales.', 'Cálculos y resultado.', 'Discusión según las especificaciones del organismo regulador.', 'Planilla de Excel brindada por el docente.'])) +
+    sec('4', 'Informe', '<p>Planilla de Excel brindada por el docente.</p>') +
     sec('5', 'Preguntas de autocontrol', abc([
       '¿En qué consiste un desarrollo de color y en qué casos se aplica?',
       '¿Qué tipo de compuesto forma el Fe<sup>2+</sup> con la 1,10-fenantrolina?',
