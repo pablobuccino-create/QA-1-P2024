@@ -164,26 +164,6 @@ html.proj .fer{color:var(--pink);font-weight:600}
       <h1>Química Analítica I</h1>
       <p class="sub">Tecnólogo Químico · Plan 2024 · Segundo año, régimen anual · Sede LATU · UdelaR – DGETP-UTU – UTEC</p>
     </div>
-    <div class="facts">
-      <div><b>6 h 45</b><span>por semana</span></div>
-      <div><b>4</b><span>parciales</span></div>
-      <div><b>16</b><span>prácticas evaluadas</span></div>
-    </div>
-  </div>
-  <div class="year">
-    <div class="yr" id="yr" aria-label="Las 32 semanas del curso"></div>
-    <div class="ylab"><span>Lunes 1 de marzo de 2027</span><span>Junio: primera revisión práctica</span><span>Viernes 15 de octubre</span></div>
-    <div class="key">
-      <span><i style="background:var(--c-e)"></i>Ejercicios</span>
-      <span><i style="background:var(--c-ind)"></i>Práctica individual</span>
-      <span><i style="background:var(--c-gru)"></i>Práctica grupal</span>
-      <span><i style="background:var(--c-rec)"></i>Recuperación</span>
-      <span><i style="background:var(--c-rp)"></i>Revisión práctica</span>
-      <span><i style="background:var(--c-te)"></i>Trabajo especial</span>
-      <span><i style="background:var(--pink);border-radius:50%;width:8px;height:8px;vertical-align:1px"></i>Semana con feriado</span>
-    </div>
-    <p id="wkinfo" aria-live="polite">Tocá una semana para ver qué se hace.</p>
-    <p class="note">Calendario supuesto: comienzo el lunes 1 de marzo de 2027, sin clases en la Semana de Turismo (22 al 26 de marzo). No incluye vacaciones de julio ni de setiembre. Las fechas de los parciales quedan a definir.</p>
   </div>
 </div></header>
 
@@ -196,15 +176,20 @@ html.proj .fer{color:var(--pink);font-weight:600}
   </div>
 </div></nav>
 <style>
-nav.mm a{font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:17px;padding:16px 20px;border-bottom-width:4px}
-nav.mm a[aria-selected=true]{border-bottom-color:var(--pink);background:var(--pinkbg)}
+nav.mm{padding:14px 0}nav.mm .wrap{justify-content:center}nav.mm .lk{flex:0 1 auto;justify-content:center;flex-wrap:wrap;gap:10px;overflow:visible}
+nav.mm a{--bt:#f4e3a1;--bs:#f0d46a;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:17px;padding:11px 26px;border:2px solid transparent;border-radius:999px;background:var(--bt);color:#2b2a20;transition:transform .12s,box-shadow .12s}
+nav.mm a[data-m=teorico]{--bt:#c3d5f3;--bs:#9fbbea}nav.mm a[data-m=practico]{--bt:#dccdf2;--bs:#bfa6e6}nav.mm a[data-m=especiales]{--bt:#c6e8cb;--bs:#98d3a2}
+nav.mm a:hover,nav.mm a:focus-visible{border-bottom-color:transparent;border-color:var(--ink);transform:translateY(-1px)}
+nav.mm a[aria-selected=true]{background:var(--bs);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root:not([data-theme=light]) nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root:not([data-theme=light]) nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root:not([data-theme=light]) nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}}
+:root[data-theme=dark] nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root[data-theme=dark] nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root[data-theme=dark] nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root[data-theme=dark] nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}
 .sublk{border-bottom:1px solid var(--line);background:var(--bg)}
-.sublk .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:thin}
+.sublk .wrap{display:flex;justify-content:center;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:thin}
 .sublk a{flex:none;color:var(--mute);text-decoration:none;padding:10px 12px;font-size:14px;font-weight:500;border-bottom:2px solid transparent}
 .sublk a:hover,.sublk a:focus-visible{color:var(--ink);border-bottom-color:var(--pink);outline:none}
 .soon{max-width:68ch;border:2px dashed var(--lab2);border-radius:10px;padding:22px 24px;margin-top:18px;color:var(--mute)}
 .soon b{display:block;color:var(--ink);font-family:Archivo,sans-serif;font-size:20px;margin-bottom:4px}
-@media(max-width:600px){nav.mm a{padding:14px 12px;font-size:15px}}
+@media(max-width:600px){nav.mm a{padding:9px 16px;font-size:15px}}
 </style>
 <div class="sublk" id="sublk"><div class="wrap"><a href="#curso">El curso</a><a href="#contenidos">Contenidos</a><a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#practico">Aprobación del práctico</a><a href="#calculadora">Calculadora</a><a href="#herramientas">Herramientas</a></div></div>
 
@@ -255,6 +240,7 @@ nav.mm a[aria-selected=true]{border-bottom-color:var(--pink);background:var(--pi
   <h2>Cronograma: 32 semanas, del 1 de marzo al 15 de octubre</h2>
   <p class="lead">El curso va del 1 de marzo al 15 de octubre de 2027, con la Semana de Turismo libre. Las prácticas individuales van en las semanas 5 a 14 y las grupales en las 17 a 27. Las revisiones prácticas son en las semanas 16 y 24, después de cada semana de recuperación. El trabajo especial ocupa las semanas 28 a 32.</p>
   <div class="scroll cr"><table class="stack" id="tcron"><thead><tr><th>Semana</th><th>Fechas</th><th>Teórico</th><th>Práctico</th><th>Modalidad</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Calendario supuesto: comienzo el lunes 1 de marzo de 2027, sin clases en la Semana de Turismo (22 al 26 de marzo). No incluye vacaciones de julio ni de setiembre. Las fechas de los parciales quedan a definir.</p>
 </div></section>
 
 <style>
@@ -490,10 +476,6 @@ const lun=n=>new Date(2027,2,1+7*(n<=3?n-1:n));
 const fd=d=>d.getDate()+' '+MES[d.getMonth()];
 const rango=n=>{const a=lun(n),b=new Date(a);b.setDate(a.getDate()+4);return fd(a)+' – '+fd(b)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cell=w=>`<div class="wk ${w[4]}${FER[w[0]]?' hf':''}" tabindex="0" data-w="${w[0]}" title="Semana ${w[0]}: ${rango(w[0])}">${w[0]}</div>`;
-$('yr').innerHTML=W.slice(0,3).map(cell).join('')+'<div class="vac">Turismo</div>'+W.slice(3).map(cell).join('');
-const show=e=>{const t=e.target.closest('.wk');if(!t)return;const w=W[t.dataset.w-1];$('wkinfo').innerHTML=`<b>Semana ${w[0]} (${rango(w[0])}).</b>${FER[w[0]]?' Feriado: '+FER[w[0]]+'.':''} Teórico: ${esc(w[1])}. Práctico: ${esc(w[2])}.${w[3]?' <b>'+esc(w[3])+'</b>.':''}`};
-['mouseover','focusin','click'].forEach(ev=>$('yr').addEventListener(ev,show));
 const tb=$('tcron').tBodies[0];
 const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Setiembre','Octubre','Noviembre','Diciembre'];
 const TL={e:'Ejercicios',ind:'Práctica individual',gru:'Práctica grupal',rec:'Recuperación',rp:'Revisión práctica',te:'Trabajo especial'};
@@ -564,7 +546,7 @@ const show=(m,id)=>{
   MS.forEach(k=>{const on=k==m;document.getElementById('menu-'+k).hidden=!on;const t=document.getElementById('mt-'+k);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
   document.getElementById('sublk').hidden=m!='generalidades';
   const el=id&&document.getElementById(id);
-  if(el&&!el.id.startsWith('menu-'))el.scrollIntoView();else if(!id||id.startsWith('menu-'))window.scrollTo(0,document.querySelector('nav.mm').offsetTop>0?document.querySelector('nav.mm').offsetTop:0);
+  if(el&&!el.id.startsWith('menu-'))el.scrollIntoView();else if(id&&id.startsWith('menu-'))window.scrollTo(0,document.querySelector('nav.mm').offsetTop>0?document.querySelector('nav.mm').offsetTop:0);
 };
 const route=()=>{
   const h=decodeURIComponent(location.hash.slice(1));
