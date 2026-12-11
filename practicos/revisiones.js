@@ -19,20 +19,20 @@ const DG = 'Ausencia de anómalos según test de Dixon o Grubbs';
 
 /* ---------- Primera revisión ---------- */
 const crit = [
-  ['Determinación del % m-m de una muestra de ácido tartárico', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 2 %'],
-  ['Determinación del % m-m de una muestra de ZnSO₄·7H₂O', null, DG + ', CV &lt; 2 %'],
-  ['Determinación de la dureza total de una muestra de agua', null, DG + ', CV &lt; 2 %'],
+  ['Determinación del % m-m de una muestra de ácido tartárico', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %'],
+  ['Determinación del % m-m de una muestra de ZnSO₄·7H₂O', null, DG + ', CV &lt; 1 %'],
+  ['Determinación de la dureza total de una muestra de agua', null, DG + ', CV &lt; 1 %'],
   ['Determinación del % m-m de una muestra de NaHCO₃', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %'],
-  ['Valoración de una disolución problema de NH₃', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 2 %'],
-  ['Determinación del % m-m de una muestra de Na₂C₂O₄', sR + '0,000051 mol L<sup>−1</sup>', DG + ', CV &lt; 2 %'],
+  ['Valoración de una disolución problema de NH₃', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %'],
+  ['Determinación del % m-m de una muestra de Na₂C₂O₄', sR + '0,000051 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %'],
   ['Valoración de una disolución problema de H₃PO₄', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %'],
-  ['Determinación del % m-m de una muestra de ácido benzoico', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 2 %'],
-  ['Determinación del % m-m de una muestra de sal de Mohr (Fe(NH₄)₂(SO₄)₂·6H₂O)', sR + '0,000051 mol L<sup>−1</sup>', DG + ', CV &lt; 2 %'],
-  ['Determinación del % m-m de una muestra de NaH₂PO₄·H₂O', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 2 %'],
-  ['Determinación del % m-m de una muestra de Na₂HPO₄·12H₂O', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 2 %'],
-  ['Determinación del % m-m de una muestra de ácido succínico', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 2 %'],
-  ['Determinación del % m-m de una muestra de ácido malónico', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 2 %'],
-  ['Determinación del % m-m de una muestra de ácido maleico', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 2 %']
+  ['Determinación del % m-m de una muestra de ácido benzoico', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %'],
+  ['Determinación del % m-m de una muestra de sal de Mohr (Fe(NH₄)₂(SO₄)₂·6H₂O)', sR + '0,000051 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %'],
+  ['Determinación del % m-m de una muestra de NaH₂PO₄·H₂O', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %'],
+  ['Determinación del % m-m de una muestra de Na₂HPO₄·12H₂O', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %'],
+  ['Determinación del % m-m de una muestra de ácido succínico', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %'],
+  ['Determinación del % m-m de una muestra de ácido malónico', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %'],
+  ['Determinación del % m-m de una muestra de ácido maleico', sR + '0,0003 mol L<sup>−1</sup>', DG + ', CV &lt; 1 %']
 ].map(r => r[1] === null ? `<tr><td>${r[0]}</td><td colspan="2" style="text-align:center">${r[2]}</td></tr>` : tr(r));
 
 P.rev1 = {
