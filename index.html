@@ -105,6 +105,7 @@ body.dko{overflow:hidden}
 .dks .cyl.c{background:var(--fb);color:var(--ink)}.dks .cyl.t{background:var(--ft);color:var(--ink)}.dks .rs{background:var(--fp);color:var(--ink)}.dks .rw .ar,.dks .flow i{color:var(--pk)}
 .dks .f1{background:var(--fb);color:var(--ink)}.dks .f2{background:var(--a7)}.dks .f3{background:var(--a8)}.dks .f4{background:var(--a9)}
 .dks .svgfig .ct.w,.dks .svgfig .lg.on{fill:var(--ink)}
+.dks .cover{position:relative;overflow:hidden}.dks .cover>div:first-child{position:relative;z-index:1;margin-top:-10cqw}.dks .cover .geo{position:absolute;left:0;bottom:0;width:100%;height:auto;max-height:46%}
 .dks .cover{background:linear-gradient(120deg,var(--bg) 55%,var(--a9))}.dks .cover em{color:var(--pk)}
 .dki b{color:var(--pk)}
 .dks .sl{background:linear-gradient(120deg,var(--bg) 55%,var(--a9))}.dks .dki{background:linear-gradient(120deg,var(--bg) 55%,var(--a9))}
@@ -614,7 +615,7 @@ route();
 /* Protocolos de las prácticas: una página por práctica (#lab-1 … #lab-7, #lab-tablas) */
 {
 const pv=document.getElementById('pv'),ORD=['1','2','3','4','5','6','7','10','11','12','14','15','16','17','tablas'];
-const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',17:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',calibracion:'practicos/calibracion.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261212t';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',17:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',calibracion:'practicos/calibracion.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261212u';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const tex=el=>{let t=0;const go=()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});else if(t++<60)setTimeout(go,250)};go()};
 window.__openLab=async k=>{
   pv.hidden=false;pv.innerHTML='<div class="wrap lp"><p class="lpk">Cargando…</p></div>';
@@ -630,11 +631,25 @@ pv.addEventListener('click',e=>{const tb=e.target.closest('[data-ejtab]');if(tb)
 if(/^#lab-/.test(location.hash))window.dispatchEvent(new Event('hashchange'));
 }
 
+/* Portadas geométricas de los teóricos: triángulos translúcidos superpuestos con los colores del tema */
+window.__geo=function(seed){
+  let s=(seed||1)*9301+49297;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+  const C=['var(--a1)','var(--a2)','var(--fb)','var(--ft)','var(--fp)','var(--fs)','var(--a6)','var(--a4)'];
+  const N=17,P=[];
+  for(let i=0;i<=N;i++){
+    const env=Math.sin(Math.PI*(0.06+0.88*i/N)),cx=14+i*(372/N)+(r()-.5)*8,h=20+36*env*(0.7+0.3*r()),w=h*(1.05+0.35*r()),up=i%2===0,cy=32+(r()-.5)*4;
+    const pts=up?[[cx-w/2,cy+h/2],[cx+w/2,cy+h/2],[cx,cy-h/2]]:[[cx-w/2,cy-h/2],[cx+w/2,cy-h/2],[cx,cy+h/2]];
+    P.push([pts,C[Math.floor(r()*C.length)],.5+.35*r(),0]);
+    const k=h*(0.5+0.3*r()),dx=(r()-.5)*w*.6,up2=!up,pts2=up2?[[cx+dx-k*.55,cy+k/2],[cx+dx+k*.55,cy+k/2],[cx+dx,cy-k/2]]:[[cx+dx-k*.55,cy-k/2],[cx+dx+k*.55,cy-k/2],[cx+dx,cy+k/2]];
+    P.push([pts2,i%5===2?'var(--a3)':C[Math.floor(r()*C.length)],i%5===2?.78:.45+.35*r(),i%4===1?1:0]);
+  }
+  return '<svg class="geo" viewBox="0 0 400 64" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+P.map(([p,c,o,st])=>'<polygon points="'+p.map(a=>a[0].toFixed(1)+','+a[1].toFixed(1)).join(' ')+'" '+(st?'fill="none" stroke="var(--bg)" stroke-width="1.4" stroke-opacity=".9"':'fill="'+c+'" fill-opacity="'+o.toFixed(2)+'"')+'/>').join('')+'</svg>';
+};
 /* Visor de clases */
 {
 const $=id=>document.getElementById(id),dk=$('dk'),sl=$('dksl'),ix=$('dki');
 let C=null,n=0,K='t1',lastHash='menu-teorico';const CL={t1:{f:'clases/teorico1.js',l:'Teórico 1'},t2:{f:'clases/teorico2.js',l:'Teórico 2'},t4:{f:'clases/teorico4.js',l:'Teórico 4'},g1:{f:'clases/guia.js',l:'Guía de repaso'},p1:{f:'clases/lab.js',l:'El Laboratorio'}};
-const loadJS=k=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES[k])return ok();const s=document.createElement('script');s.src=CL[k].f+'?v=20261212t';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const loadJS=k=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES[k])return ok();const s=document.createElement('script');s.src=CL[k].f+'?v=20261212u';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const tex=el=>{const go=()=>window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([el]).then(()=>fit()).catch(()=>{});if(window.MathJax&&MathJax.typesetPromise)go();else{let k=0;const t=setInterval(()=>{if(window.MathJax&&MathJax.typesetPromise){clearInterval(t);go()}else if(++k>60)clearInterval(t)},250)}};
 const fit=()=>{
   if(dk.hidden||!C)return;const s=C.slides[n],sb=sl.querySelector('.sb'),bi=sl.querySelector('.sbi');if(!sb||!bi)return;
