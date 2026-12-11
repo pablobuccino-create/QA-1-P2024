@@ -72,8 +72,8 @@ s(8, '500 mL con [Na<sup>+</sup>] = 0,01 M',
 
 s(9, '25 mL de Fe<sup>2+</sup> 10 ppm desde sal de Mohr',
   `<p>10 ppm = 10 mg/L, por lo que 25 mL requieren solo 0,25 mg de Fe, y la sal equivalente (1,76 mg) no puede pesarse con exactitud. Conviene preparar primero una solución madre concentrada y diluir en dos etapas.</p>` +
-  eq(R`m_{\text{sal}}=\dfrac{m_{\mathrm{Fe}}\cdot M_{\text{sal}}}{M_{\mathrm{Fe}}}=\dfrac{0{,}100\ \mathrm{g}\times392{,}14}{55{,}84}=0{,}7022\ \mathrm{g}`) +
-  ul2([ '<b>Madre (1000 ppm):</b> pesar 0,7022 g de sal de Mohr (contienen 100,0 mg de Fe), disolver con agua acidulada con unas gotas de H<sub>2</sub>SO<sub>4</sub> (evita la oxidación e hidrólisis del Fe<sup>2+</sup>) y aforar a 100 mL.',
+  eq(R`m_{\text{sal}}=\dfrac{m_{\mathrm{Fe}}\cdot M_{\text{sal}}}{M_{\mathrm{Fe}}}=\dfrac{0{,}100\ \mathrm{g}\times392{,}14}{55{,}84}=0{,}7023\ \mathrm{g}`) +
+  ul2([ '<b>Madre (1000 ppm):</b> pesar 0,7023 g de sal de Mohr (contienen 100,0 mg de Fe), disolver con agua acidulada con unas gotas de H<sub>2</sub>SO<sub>4</sub> (evita la oxidación e hidrólisis del Fe<sup>2+</sup>) y aforar a 100 mL.',
         R`<b>Intermedia (100 ppm):</b> pipetear 5,00 mL de la madre a un matraz de 50 mL y aforar (\(1000\times5/50=100\ \mathrm{ppm}\)).`,
         R`<b>Final (10 ppm):</b> pipetear 2,50 mL de la intermedia a un matraz de 25 mL y aforar (\(100\times2{,}5/25=10\ \mathrm{ppm}\)).`])) +
 
