@@ -49,7 +49,7 @@ function procesoSVG() {
 }
 function poblacionSVG() {
   let sd = 11; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
-  const cx = 150, cy = 150, R0 = 140, cols = ['#e39a7a', '#6fbfae', '#e6c85f', '#8fa9e0', '#e68aa9'], pts = [];
+  const cx = 150, cy = 150, R0 = 140, cols = ['#e39a7a', '#e8788f', '#e6c85f', '#f2a65a', '#d96c6c'], pts = [];
   for (let t = 0; t < 6000 && pts.length < 44; t++) { const a = rnd() * 6.283, d = Math.sqrt(rnd()) * (R0 - 16), x = cx + d * Math.cos(a), y = cy + d * Math.sin(a); if (pts.every(q => Math.hypot(q[0] - x, q[1] - y) > 27)) pts.push([x, y, cols[Math.floor(rnd() * 5)]]); }
   const man = ([x, y, c]) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" fill="${c}" stroke="var(--ink)" stroke-width="1" stroke-opacity=".8"><circle cx="0" cy="-9" r="4.2"/><path d="M-4 -3H4L7 -13L9 -12L6 2L4 2V12H-4V2L-6 2L-9 -12L-7 -13Z"/></g>`;
   const mx = 205, my = 190, mr = 62;

@@ -13,7 +13,7 @@ const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v 
 const tbl = (head, rows, cls) => `<table class="tbl ${cls || ''}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr${r.cls ? ` class="${r.cls}"` : ''}>${(r.c || r).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 /* ---------- Figuras ---------- */
-const BL = '#7d93c4', PK = '#e68aa9', TE = '#6fbfae', YE = '#e6c85f', OR = '#e39a7a';
+const BL = '#6fbfae', PK = '#4f9fc4', TE = '#6fbfae', YE = '#9fd3e6', OR = '#7fc8b4';
 
 /* Recta de valores con puntos, valor de referencia y promedio */
 function tira(vals, o) {
