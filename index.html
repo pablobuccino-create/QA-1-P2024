@@ -181,16 +181,17 @@ html.proj .fer{color:var(--pink);font-weight:600}
     <a href="#menu-teorico" role="tab" id="mt-teorico" aria-controls="menu-teorico" data-m="teorico">Teórico</a>
     <a href="#menu-practico" role="tab" id="mt-practico" aria-controls="menu-practico" data-m="practico">Práctico</a>
     <a href="#menu-especiales" role="tab" id="mt-especiales" aria-controls="menu-especiales" data-m="especiales">Trabajos especiales</a>
+    <a href="#menu-herramientas" role="tab" id="mt-herramientas" aria-controls="menu-herramientas" data-m="herramientas">Herramientas</a>
   </div>
 </div></nav>
 <style>
 nav.mm{padding:14px 0}nav.mm .wrap{justify-content:center}nav.mm .lk{flex:0 1 auto;justify-content:center;flex-wrap:wrap;gap:10px;overflow:visible}
 nav.mm a{--bt:#f4e3a1;--bs:#f0d46a;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:17px;padding:11px 26px;border:2px solid transparent;border-radius:999px;background:var(--bt);color:#2b2a20;transition:transform .12s,box-shadow .12s}
-nav.mm a[data-m=teorico]{--bt:#c3d5f3;--bs:#9fbbea}nav.mm a[data-m=practico]{--bt:#dccdf2;--bs:#bfa6e6}nav.mm a[data-m=especiales]{--bt:#c6e8cb;--bs:#98d3a2}
+nav.mm a[data-m=teorico]{--bt:#c3d5f3;--bs:#9fbbea}nav.mm a[data-m=practico]{--bt:#dccdf2;--bs:#bfa6e6}nav.mm a[data-m=especiales]{--bt:#c6e8cb;--bs:#98d3a2}nav.mm a[data-m=herramientas]{--bt:#f8d5c0;--bs:#f0b08a}
 nav.mm a:hover,nav.mm a:focus-visible{border-bottom-color:transparent;border-color:var(--ink);transform:translateY(-1px)}
 nav.mm a[aria-selected=true]{background:var(--bs);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root:not([data-theme=light]) nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root:not([data-theme=light]) nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root:not([data-theme=light]) nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}}
-:root[data-theme=dark] nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root[data-theme=dark] nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root[data-theme=dark] nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root[data-theme=dark] nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root:not([data-theme=light]) nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root:not([data-theme=light]) nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root:not([data-theme=light]) nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}:root:not([data-theme=light]) nav.mm a[data-m=herramientas]{--bt:#6e4630;--bs:#a8693f}}
+:root[data-theme=dark] nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root[data-theme=dark] nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root[data-theme=dark] nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root[data-theme=dark] nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}:root[data-theme=dark] nav.mm a[data-m=herramientas]{--bt:#6e4630;--bs:#a8693f}
 .sublk{border-bottom:1px solid var(--line);background:var(--bg)}
 .sublk .wrap{display:flex;justify-content:center;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:thin}
 .sublk a{flex:none;color:var(--mute);text-decoration:none;padding:10px 12px;font-size:14px;font-weight:500;border-bottom:2px solid transparent}
@@ -199,7 +200,7 @@ nav.mm a[aria-selected=true]{background:var(--bs);border-color:var(--ink);box-sh
 .soon b{display:block;color:var(--ink);font-family:Archivo,sans-serif;font-size:20px;margin-bottom:4px}
 @media(max-width:600px){nav.mm a{padding:9px 16px;font-size:15px}}
 </style>
-<div class="sublk" id="sublk"><div class="wrap"><a href="#curso">El curso</a><a href="#contenidos">Contenidos</a><a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#practico">Aprobación del práctico</a><a href="#calculadora">Calculadora</a><a href="#herramientas">Herramientas</a></div></div>
+<div class="sublk" id="sublk"><div class="wrap"><a href="#curso">El curso</a><a href="#contenidos">Contenidos</a><a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#practico">Aprobación del práctico</a><a href="#calculadora">Calculadora</a></div></div>
 
 <div class="pn" id="menu-generalidades" role="tabpanel" aria-labelledby="mt-generalidades">
 <style>.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}.foot p{max-width:68ch}footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}@media(max-width:800px){.foot{grid-template-columns:1fr}}</style>
@@ -355,6 +356,36 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
   </div>
 </div></section>
 
+
+
+</div>
+
+<div class="pn" id="menu-teorico" role="tabpanel" aria-labelledby="mt-teorico" hidden>
+<section class="band"><div class="wrap">
+  <h2>Teórico</h2>
+  <p class="lead">Las clases teóricas del curso.</p>
+  <div class="dkcard"><div><h3>Teórico 1 · Principios de la Química Analítica</h3><p>Donde se cuenta qué es la química analítica y para qué sirve; cómo distinguir la muestra, el analito y la matriz; en qué se diferencian una técnica, un método y un protocolo; qué etapas componen el proceso analítico; y cómo se mide y se expresa una concentración, desde las magnitudes y las unidades del SI hasta la molaridad y la normalidad.</p></div><button type="button" class="dkbtn" id="dk-open-t1">Proyectar clase</button></div>
+  <div class="dkcard"><div><h3>Teórico 2 · Errores y tratamiento estadístico de datos</h3><p>Donde se cuenta por qué toda medición lleva consigo un error y cómo se distinguen los errores groseros, sistemáticos y aleatorios; qué significan la veracidad, la precisión y la exactitud y cómo se cuantifican con el sesgo, la desviación estándar y la incertidumbre; cómo se expresa un resultado con su intervalo de confianza; cuándo un dato debe considerarse anómalo y cuándo los valores pueden promediarse; y cómo se escriben los resultados finales con las cifras significativas y el redondeo correctos.</p></div><button type="button" class="dkbtn" id="dk-open-t2">Proyectar clase</button></div>
+</div></section>
+</div>
+
+<div class="pn" id="menu-practico" role="tabpanel" aria-labelledby="mt-practico" hidden>
+<style>.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;padding:0;list-style:none;margin:16px 0 0}.pl li{border-top:2px solid var(--ink);padding-top:10px}.pl b{display:block;margin-bottom:2px}@media(max-width:700px){.pl{grid-template-columns:1fr}}</style>
+<section class="band" id="pautas"><div class="wrap">
+  <h2>Pautas de laboratorio: llegar con la práctica estudiada</h2>
+  <p class="lead">Las preguntas previas valen 5 de 12 puntos en las prácticas individuales y 7 de 12 en las grupales.</p>
+  <ul class="pl">
+    <li><b>Antes de la práctica</b>Leer la guía, responder las preguntas previas y llevar el procedimiento diagramado.</li>
+    <li><b>En el laboratorio</b>Túnica, lentes de seguridad, calzado cerrado y las normas presentadas en la práctica 1.</li>
+    <li><b>Registro</b>Todos los datos crudos (masas, volúmenes, lecturas) en el cuaderno, con unidades y sin borrar.</li>
+    <li><b>Informe</b>Datos, cálculos, resultado con su incertidumbre o desviación, cifras significativas correctas y una discusión breve.</li>
+    <li><b>Grupos</b>Hasta 3 personas para las prácticas grupales y el trabajo especial.</li>
+    <li><b>Revisiones prácticas</b>Individuales: diagramación inicial 5, ejecución 5 e informe 2.</li>
+  </ul>
+</div></section>
+</div>
+
+<div class="pn" id="menu-herramientas" role="tabpanel" aria-labelledby="mt-herramientas" hidden>
 <style>
 #herramientas{background:var(--lab)}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:clamp(18px,3vw,32px);margin-top:18px;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
@@ -400,32 +431,6 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
       <li><b>Calibración</b>Cuatro modelos, LOD/LOQ y adición estándar</li>
     </ul>
   </a>
-</div></section>
-
-</div>
-
-<div class="pn" id="menu-teorico" role="tabpanel" aria-labelledby="mt-teorico" hidden>
-<section class="band"><div class="wrap">
-  <h2>Teórico</h2>
-  <p class="lead">Las clases teóricas del curso.</p>
-  <div class="dkcard"><div><h3>Teórico 1 · Principios de la Química Analítica</h3><p>Donde se cuenta qué es la química analítica y para qué sirve; cómo distinguir la muestra, el analito y la matriz; en qué se diferencian una técnica, un método y un protocolo; qué etapas componen el proceso analítico; y cómo se mide y se expresa una concentración, desde las magnitudes y las unidades del SI hasta la molaridad y la normalidad.</p></div><button type="button" class="dkbtn" id="dk-open-t1">Proyectar clase</button></div>
-  <div class="dkcard"><div><h3>Teórico 2 · Errores y tratamiento estadístico de datos</h3><p>Donde se cuenta por qué toda medición lleva consigo un error y cómo se distinguen los errores groseros, sistemáticos y aleatorios; qué significan la veracidad, la precisión y la exactitud y cómo se cuantifican con el sesgo, la desviación estándar y la incertidumbre; cómo se expresa un resultado con su intervalo de confianza; cuándo un dato debe considerarse anómalo y cuándo los valores pueden promediarse; y cómo se escriben los resultados finales con las cifras significativas y el redondeo correctos.</p></div><button type="button" class="dkbtn" id="dk-open-t2">Proyectar clase</button></div>
-</div></section>
-</div>
-
-<div class="pn" id="menu-practico" role="tabpanel" aria-labelledby="mt-practico" hidden>
-<style>.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;padding:0;list-style:none;margin:16px 0 0}.pl li{border-top:2px solid var(--ink);padding-top:10px}.pl b{display:block;margin-bottom:2px}@media(max-width:700px){.pl{grid-template-columns:1fr}}</style>
-<section class="band" id="pautas"><div class="wrap">
-  <h2>Pautas de laboratorio: llegar con la práctica estudiada</h2>
-  <p class="lead">Las preguntas previas valen 5 de 12 puntos en las prácticas individuales y 7 de 12 en las grupales.</p>
-  <ul class="pl">
-    <li><b>Antes de la práctica</b>Leer la guía, responder las preguntas previas y llevar el procedimiento diagramado.</li>
-    <li><b>En el laboratorio</b>Túnica, lentes de seguridad, calzado cerrado y las normas presentadas en la práctica 1.</li>
-    <li><b>Registro</b>Todos los datos crudos (masas, volúmenes, lecturas) en el cuaderno, con unidades y sin borrar.</li>
-    <li><b>Informe</b>Datos, cálculos, resultado con su incertidumbre o desviación, cifras significativas correctas y una discusión breve.</li>
-    <li><b>Grupos</b>Hasta 3 personas para las prácticas grupales y el trabajo especial.</li>
-    <li><b>Revisiones prácticas</b>Individuales: diagramación inicial 5, ejecución 5 e informe 2.</li>
-  </ul>
 </div></section>
 </div>
 
@@ -550,7 +555,7 @@ $('clr').addEventListener('click',()=>fill({}));
 
 /* Menús principales: cada menú es un panel; los enlaces internos (#curso, #pautas…) abren el panel que los contiene */
 {
-const MS=['generalidades','teorico','practico','especiales'];
+const MS=['generalidades','teorico','practico','especiales','herramientas'];
 const show=(m,id)=>{
   MS.forEach(k=>{const on=k==m;document.getElementById('menu-'+k).hidden=!on;const t=document.getElementById('mt-'+k);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
   document.getElementById('sublk').hidden=m!='generalidades';
