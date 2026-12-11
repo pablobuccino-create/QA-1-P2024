@@ -29,11 +29,11 @@ function molesSVG() {
     return s + `<text x="${x + w / 2}" y="${h + 76}" text-anchor="middle" class="ct b">${lab}</text>`;
   };
   const d = [[.2, .1], [.5, .2], [.8, .1], [.3, .55], [.65, .5], [.45, .85]];
-  return `<svg class="svgfig" style="width:64%;height:auto;max-height:none;display:block;margin:0 auto" viewBox="0 0 700 300" role="img" aria-label="Dos vasos con la misma cantidad de soluto: la disolución concentrada y la diluida">${defs}` +
-    bk(50, 150, 150, 70, d, 'Antes: C<tspan dy="5" font-size="13">o</tspan><tspan dy="-5">, V</tspan><tspan dy="5" font-size="13">o</tspan>') + arrow(225, 120, 355, 120) +
-    `<text x="290" y="104" text-anchor="middle" class="ct">+ disolvente</text>` +
-    bk(390, 230, 150, 130, d.map(([a, b]) => [a, b * .95]), 'Después: C<tspan dy="5" font-size="13">f</tspan><tspan dy="-5">, V</tspan><tspan dy="5" font-size="13">f</tspan>') +
-    `<text x="350" y="290" text-anchor="middle" class="ct sm">Los dos vasos contienen los mismos moles de soluto</text></svg>`;
+  return `<svg class="svgfig" style="width:64%;height:auto;max-height:none;display:block;margin:0 auto" viewBox="0 0 700 300" role="img" aria-label="Dos vasos del mismo tamaño con la misma cantidad de soluto: el segundo tiene más líquido y la disolución es más diluida">${defs}` +
+    bk(50, 150, 150, 70, d, 'Antes: C<tspan dy="5" font-size="13">o</tspan><tspan dy="-5">, V</tspan><tspan dy="5" font-size="13">o</tspan>') + arrow(225, 120, 385, 120) +
+    `<text x="305" y="104" text-anchor="middle" class="ct">+ disolvente</text>` +
+    bk(420, 150, 150, 130, d.map(([a, b]) => [a, b * .95]), 'Después: C<tspan dy="5" font-size="13">f</tspan><tspan dy="-5">, V</tspan><tspan dy="5" font-size="13">f</tspan>') +
+    `<text x="310" y="290" text-anchor="middle" class="ct sm">Los dos vasos contienen los mismos moles de soluto</text></svg>`;
 }
 
 /* Una dilución con pipeta y matraz */
