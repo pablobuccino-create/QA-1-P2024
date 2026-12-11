@@ -311,4 +311,74 @@ P[16] = {
       '¿Qué precauciones se deben tener al manipular los productos químicos utilizados en este experimento?'])) +
     sec('8', 'Bibliografía', ul(['Skoog, D.; West, D.; Holler, J. F.; Crouch, S. R. <i>Fundamentos de Química Analítica</i>, 8.ª ed., McGraw-Hill, España, 2005. Cap. 24 (págs. 719-738) y Cap. 25 (págs. 780-785).', 'Skoog, D. A.; Holler, F. J.; Crouch, S. R. <i>Principios de análisis instrumental</i>, 6.ª ed., Cengage / Paraninfo, 2009. Apéndice 1, evaluación de datos analíticos, pp. 967-993.', 'Miller, J. C.; Miller, J. N. <i>Estadística y Quimiometría para Química Analítica</i>, 4.ª ed., Prentice Hall, 2002.']) + '<p class="lpsrc">Práctica adaptada de la <i>Cuaderneta de Química Analítica II – 2026</i> (Práctica C).</p>')
 };
+
+/* ================= PRÁCTICA 17 · Al(OH)3 y Mg(OH)2 en suspensión antiácida (USP 32) ================= */
+P[17] = {
+  titulo: 'Cuantificación de Al(OH)<sub>3</sub> y Mg(OH)<sub>2</sub> en suspensión oral antiácida, según USP 32',
+  kicker: 'Práctica 17 · Trabajo integrador',
+  html:
+    sec('1', 'Objetivos', '<h4>Objetivo principal</h4>' + ul(['Determinar el contenido de hidróxidos de aluminio y magnesio en una suspensión oral antiácida, según la USP 32.', 'Verificar el cumplimiento de las especificaciones farmacopeicas.']) +
+      '<h4>Objetivos secundarios</h4>' + ul(['Adecuar un procedimiento analítico normalizado a las condiciones del laboratorio.', 'Ejemplificar estrategias para lograr selectividad en valoraciones complejométricas.'])) +
+    sec('2', 'Conocimientos teóricos requeridos', ul(['Valoraciones complejométricas en modalidad directa y retrovaloración.', 'Patrones primarios y secundarios en las valoraciones complejométricas.', 'Estrategias para lograr selectividad en valoraciones complejométricas: influencia del pH.', 'Estrategias para lograr selectividad en valoraciones complejométricas: agentes enmascarantes.'])) +
+    sec('3', 'Organización de la práctica', ul(['<b>Clase de diagramación:</b> a partir de lo estudiado previamente, los estudiantes proponen una diagramación para llevar a cabo la cuantificación. El docente actúa como guía, considerando las diferentes propuestas. Se valora muy especialmente la participación oral de cada estudiante.', '<b>Dos clases de trabajo experimental.</b>'])) +
+    sec('4', 'Diagramación', ul([
+      'Se utiliza como muestra <b>GELAL® Magnesia</b> (etiqueta amarilla). Se debe buscar la concentración declarada de cada analito en dicha muestra.',
+      'Los estudiantes preparan <b>todas</b> las disoluciones requeridas.',
+      'Se trabaja con <b>bureta de 10 mL</b>.',
+      'Se debe calcular la toma de muestra considerando que se analiza la <b>totalidad de la masa</b> pesada y no se realizan diluciones de la misma (réplicas genuinas).',
+      'No se dispone de matraz de 200 mL.',
+      'La toma de muestra para la determinación de aluminio puede ser independiente de la toma para la determinación de magnesio.',
+      'Debe considerarse un <b>mínimo de 5 determinaciones</b> para cada catión.',
+      'El EDTA se valora con MgSO<sub>4</sub>·7H<sub>2</sub>O patrón primario.']) +
+      '<p><b>Se recomienda:</b></p>' + ul(['Realizar un diagrama de flujo con los pasos a seguir para lograr el objetivo de la práctica, indicando la finalidad de cada etapa.', 'Realizar los cálculos previos para:' + ol(['la preparación y valoración del EDTA;', 'la preparación y valoración de la solución de Zn<sup>2+</sup>;', 'la toma y valoración de la muestra para la cuantificación de Mg(OH)<sub>2</sub>;', 'la toma y valoración de la muestra para la cuantificación de Al(OH)<sub>3</sub>.'])])) +
+    sec('5', 'Procedimiento de referencia (USP 32)',
+      '<p>La monografía «Alúmina y Magnesia, Suspensión Oral» indica que la suspensión contiene el equivalente a <b>no menos de 90,0 % y no más de 110,0 %</b> de las cantidades declaradas de hidróxido de aluminio [Al(OH)<sub>3</sub>] y de hidróxido de magnesio [Mg(OH)<sub>2</sub>]. Si el etiquetado expresa el aluminio como gel de hidróxido de aluminio desecado, cada mg de gel seco equivale a 0,765 mg de Al(OH)<sub>3</sub>.</p>' +
+      sub('5.1', 'Preparación de la valoración (común a ambos analitos)', '<p>Transferir una cantidad medida con exactitud de suspensión oral, previamente bien agitada en su envase original, que equivalga aproximadamente a <b>1200 mg de Al(OH)<sub>3</sub></b> (según la USP) a un vaso de precipitados. Agregar 20 mL de agua, mezclar y agregar lentamente 10 mL de ácido clorhídrico. Calentar moderadamente, si es necesario, para facilitar la disolución, enfriar y filtrar a un matraz volumétrico de 200 mL. Lavar el filtro con agua, recogiendo el agua en el matraz; llevar a volumen con agua y mezclar.</p><p class="lpsrc">En el laboratorio no se dispone de matraz de 200 mL, y la toma se ajusta a la bureta de 10 mL y a las condiciones de la diagramación acordada en clase.</p>') +
+      '<div class="lpcols"><div>' + '<h4>Aluminio: retrovaloración</h4>' + ol([
+        'Pipetear 10 mL de la preparación de valoración a un vaso de 250 mL; agregar 20 mL de agua.',
+        'Agregar, en el orden indicado y mezclando constantemente, 25,0 mL de solución volumétrica de EDTA y 20 mL de solución amortiguadora de ácido acético y acetato de amonio.',
+        'Calentar a una temperatura cercana al punto de ebullición durante 5 minutos. Enfriar.',
+        'Agregar 50 mL de alcohol y 2 mL de ditizona SR, y mezclar.',
+        'Valorar con ZnSO<sub>4</sub> 0,05 M hasta que el color cambie de violeta verdoso a rosado intenso.',
+        'Realizar una determinación con un blanco, reemplazando la preparación de valoración con 10 mL de agua, y hacer las correcciones necesarias.']) + '</div><div>' + '<h4>Magnesio: valoración directa</h4>' + ol([
+        'Pipetear un volumen de la preparación de valoración que equivalga aproximadamente a 40 mg de Mg(OH)<sub>2</sub> a un vaso de 400 mL.',
+        'Agregar 200 mL de agua y 20 mL de trietanolamina, y mezclar.',
+        'Agregar 10 mL de solución amortiguadora de amoníaco–cloruro de amonio y 3 gotas de la solución indicadora de negro de eriocromo T. Mezclar.',
+        'Enfriar la solución a una temperatura entre 3 °C y 4 °C por inmersión del vaso en un baño de hielo; retirar.',
+        'Valorar con EDTA 0,05 M hasta un punto final azul.',
+        'Realizar una determinación con un blanco, reemplazando la preparación de valoración con 10 mL de agua, y hacer las correcciones necesarias.']) + '</div></div>' +
+      '<p class="lpsrc">Pasos tomados de las valoraciones de hidróxido de aluminio y de hidróxido de magnesio de la monografía. En el laboratorio se adaptan los volúmenes y las concentraciones a la bureta de 10 mL y a la toma de muestra que se defina en la diagramación.</p>') +
+    sec('6', 'Soluciones y reactivos',
+      tbl(['Solución', 'Preparación según USP 32', 'Observaciones'], [
+        ['EDTA disódico 0,05 M', '18,6 g de EDTA disódico (dihidrato, 372,24 g/mol) en agua hasta 1000 mL.', 'Se normaliza con MgSO<sub>4</sub>·7H<sub>2</sub>O patrón primario (ver diagramación).'],
+        ['ZnSO<sub>4</sub> 0,05 M', '14,4 g de ZnSO<sub>4</sub>·7H<sub>2</sub>O (287,56 g/mol) en agua hasta 1 L.', R`Se normaliza con EDTA: 10 mL de EDTA + 10 mL de buffer acetato + 50 mL de alcohol + 2 mL de ditizona SR; punto final rosado purpúreo claro.`],
+        ['Buffer ácido acético–acetato de amonio', '77,1 g de acetato de amonio en agua; agregar 57 mL de ácido acético glacial y diluir a 1000 mL.', 'Para la retrovaloración de Al y la normalización de Zn.'],
+        ['Buffer cloruro de amonio–amoníaco', '67,5 g de NH<sub>4</sub>Cl en agua; agregar 570 mL de NH<sub>4</sub>OH y diluir a 1000 mL.', 'Para la valoración de Mg.'],
+        ['Ditizona SR', '25,6 mg de ditizona en 100 mL de alcohol.', 'Almacenar en lugar frío y usar dentro de los 2 meses.'],
+        ['Indicador negro de eriocromo T', '200 mg de negro de eriocromo T en una mezcla de 15 mL de trietanolamina y 5 mL de alcohol deshidratado.', '3 gotas por determinación.']]) +
+      '<p>Otros reactivos: ácido clorhídrico, trietanolamina, alcohol, agua destilada, MgSO<sub>4</sub>·7H<sub>2</sub>O patrón primario y baño de hielo.</p>') +
+    sec('7', 'Cálculos',
+      '<p>Equivalencias de la USP para soluciones de EDTA exactamente 0,05 M: 1 mL equivale a <b>3,900 mg de Al(OH)<sub>3</sub></b> (78,00 g/mol) y a <b>2,916 mg de Mg(OH)<sub>2</sub></b> (58,32 g/mol). Con la molaridad real de cada solución, y con las relaciones 1:1 entre los cationes y el EDTA:</p>' +
+      '<h4>Aluminio (retrovaloración con Zn<sup>2+</sup>)</h4>' +
+      eq(R`n_{\mathrm{Al}}=\left(V_{\mathrm{Zn,\,blanco}}-V_{\mathrm{Zn,\,muestra}}\right)\cdot M_{\mathrm{Zn}}\qquad m_{\mathrm{Al(OH)_3}}=n_{\mathrm{Al}}\cdot78{,}00\ \mathrm{mg/mmol}\cdot\dfrac{V_{\text{matraz}}}{V_{\text{alícuota}}}`) +
+      '<h4>Magnesio (valoración directa con EDTA)</h4>' +
+      eq(R`n_{\mathrm{Mg}}=\left(V_{\mathrm{EDTA,\,muestra}}-V_{\mathrm{EDTA,\,blanco}}\right)\cdot M_{\mathrm{EDTA}}\qquad m_{\mathrm{Mg(OH)_2}}=n_{\mathrm{Mg}}\cdot58{,}32\ \mathrm{mg/mmol}\cdot\dfrac{V_{\text{matraz}}}{V_{\text{alícuota}}}`) +
+      '<h4>Cumplimiento de la especificación</h4>' +
+      eq(R`R\,(\%)=\dfrac{m_{\text{hallada}}}{m_{\text{declarada}}}\times100\qquad90{,}0\ \%\le R\le110{,}0\ \%`) +
+      '<p>Las masas se expresan por unidad de masa o de volumen de suspensión, de modo de comparar con la cantidad declarada en la etiqueta. Informar el resultado de cada catión como un intervalo de confianza al 95 %, con al menos 5 determinaciones.</p>') +
+    sec('8', 'Registros e informe', '<p>Los estudiantes preparan sus propias planillas de datos, a partir de lo discutido en la clase de diagramación y siguiendo las indicaciones del docente. Disponen de <b>1 (una) semana</b> para elaborar un informe con los datos, resultados y conclusiones de la práctica.</p>') +
+    sec('9', 'Preguntas de autocontrol', '<p>Se recomienda repasar los conceptos asociados a valoraciones de formación de complejos en Skoog, West, Holler y Crouch, <i>Fundamentos de química analítica</i>, 9.ª ed., cap. 17, sección 17D.</p>' + abc([
+      '¿Qué indicador utilizará para valorar EDTA con MgSO<sub>4</sub>·7H<sub>2</sub>O? ¿Qué cambio espera ver? Discuta en función de qué disolución coloque en la bureta.',
+      '¿A qué pH llevará a cabo la valoración anterior? ¿Por qué?',
+      '¿Cómo valorará la disolución de ZnSO<sub>4</sub>·7H<sub>2</sub>O? ¿Con qué indicador? ¿A qué pH?',
+      '¿Qué rol juega el HCl en la preparación de la valoración que indica la USP?',
+      '¿Qué tipo de valoración es la que utiliza para cuantificar Al?',
+      '¿Por qué valora el exceso de EDTA con ZnSO<sub>4</sub>·7H<sub>2</sub>O y no con MgSO<sub>4</sub>·7H<sub>2</sub>O?',
+      '¿Qué indicador utiliza en la valoración anterior?',
+      '¿Qué tipo de valoración es la que utiliza para cuantificar Mg? ¿A qué pH? ¿Con qué indicador?',
+      '¿Cómo logra que el Al no interfiera en la valoración de Mg?',
+      '¿Cómo logra que el Mg no interfiera en la valoración de Al?',
+      '¿Por qué enfría la mezcla de valoración cuando determina Mg?'])) +
+    sec('10', 'Documentos asociados', ul(['<i>The United States Pharmacopeia</i>, USP 32: monografías «Alúmina y Magnesia, Suspensión Oral» y «Alumbre de Amonio» (valoración con edetato disódico), y secciones de soluciones volumétricas, indicadores y soluciones reactivo.']) + '<p class="lpsrc">Práctica adaptada del documento «Cuantificación de Al(OH)<sub>3</sub> y Mg(OH)<sub>2</sub> en suspensión oral antiácida según método USP», de Química Analítica II (Tecnólogo Químico, Sede LATU).</p>')
+};
 })();
