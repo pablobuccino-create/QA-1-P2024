@@ -321,7 +321,7 @@ P[17] = {
       '<h4>Objetivos secundarios</h4>' + ul(['Adecuar un procedimiento analítico normalizado a las condiciones del laboratorio.', 'Ejemplificar estrategias para lograr selectividad en valoraciones complejométricas.'])) +
     sec('2', 'Conocimientos teóricos requeridos', ul(['Valoraciones complejométricas en modalidad directa y retrovaloración.', 'Patrones primarios y secundarios en las valoraciones complejométricas.', 'Estrategias para lograr selectividad en valoraciones complejométricas: influencia del pH.', 'Estrategias para lograr selectividad en valoraciones complejométricas: agentes enmascarantes.'])) +
     sec('3', 'Diagramación', ul([
-      'Se utiliza como muestra <b>GELAL® Magnesia</b> (etiqueta amarilla). Se debe buscar la concentración declarada de cada analito en dicha muestra.',
+      'Se utiliza como muestra <b><a href="https://tienda.farmashop.com.uy/gelal-magnesia-nf-suspension-180-grs.html?srsltid=AY6E963g9vPRAugNzVoOmQheyhsvAK8itBWzNK7OfMTSb_HiufqwHPEc" target="_blank" rel="noopener">GELAL® Magnesia</a></b> (etiqueta amarilla). Se debe buscar la concentración declarada de cada analito en dicha muestra.',
       'Los estudiantes preparan <b>todas</b> las disoluciones requeridas.',
       'Se trabaja con <b>bureta de 10 mL</b>.',
       'Se debe calcular la toma de muestra considerando que se analiza la <b>totalidad de la masa</b> pesada y no se realizan diluciones de la misma (réplicas genuinas).',
