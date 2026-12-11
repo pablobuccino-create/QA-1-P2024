@@ -332,21 +332,7 @@ P[17] = {
       'El EDTA se valora con MgSO<sub>4</sub>·7H<sub>2</sub>O patrón primario.']) +
       '<p><b>Se recomienda:</b></p>' + ul(['Realizar un diagrama de flujo con los pasos a seguir para lograr el objetivo de la práctica, indicando la finalidad de cada etapa.', 'Realizar los cálculos previos para:' + ol(['la preparación y valoración del EDTA;', 'la preparación y valoración de la solución de Zn<sup>2+</sup>;', 'la toma y valoración de la muestra para la cuantificación de Mg(OH)<sub>2</sub>;', 'la toma y valoración de la muestra para la cuantificación de Al(OH)<sub>3</sub>.'])])) +
     sec('5', 'Procedimiento de referencia (USP 32)',
-      '<p>La monografía «Alúmina y Magnesia, Suspensión Oral» indica que la suspensión contiene el equivalente a <b>no menos de 90,0 % y no más de 110,0 %</b> de las cantidades declaradas de hidróxido de aluminio [Al(OH)<sub>3</sub>] y de hidróxido de magnesio [Mg(OH)<sub>2</sub>]. Si el etiquetado expresa el aluminio como gel de hidróxido de aluminio desecado, cada mg de gel seco equivale a 0,765 mg de Al(OH)<sub>3</sub>.</p>' +
-      '<div class="lpcols"><div>' + '<h4>Aluminio: retrovaloración</h4>' + ol([
-        'Pipetear 10 mL de la preparación de valoración a un vaso de 250 mL; agregar 20 mL de agua.',
-        'Agregar, en el orden indicado y mezclando constantemente, 25,0 mL de solución volumétrica de EDTA y 20 mL de solución amortiguadora de ácido acético y acetato de amonio.',
-        'Calentar a una temperatura cercana al punto de ebullición durante 5 minutos. Enfriar.',
-        'Agregar 50 mL de alcohol y 2 mL de ditizona SR, y mezclar.',
-        'Valorar con ZnSO<sub>4</sub> 0,05 M hasta que el color cambie de violeta verdoso a rosado intenso.',
-        'Realizar una determinación con un blanco, reemplazando la preparación de valoración con 10 mL de agua, y hacer las correcciones necesarias.']) + '</div><div>' + '<h4>Magnesio: valoración directa</h4>' + ol([
-        'Pipetear un volumen de la preparación de valoración que equivalga aproximadamente a 40 mg de Mg(OH)<sub>2</sub> a un vaso de 400 mL.',
-        'Agregar 200 mL de agua y 20 mL de trietanolamina, y mezclar.',
-        'Agregar 10 mL de solución amortiguadora de amoníaco–cloruro de amonio y 3 gotas de la solución indicadora de negro de eriocromo T. Mezclar.',
-        'Enfriar la solución a una temperatura entre 3 °C y 4 °C por inmersión del vaso en un baño de hielo; retirar.',
-        'Valorar con EDTA 0,05 M hasta un punto final azul.',
-        'Realizar una determinación con un blanco, reemplazando la preparación de valoración con 10 mL de agua, y hacer las correcciones necesarias.']) + '</div></div>' +
-      '<p class="lpsrc">Pasos tomados de las valoraciones de hidróxido de aluminio y de hidróxido de magnesio de la monografía. En el laboratorio se adaptan los volúmenes y las concentraciones a la bureta de 10 mL y a la toma de muestra que se defina en la diagramación.</p>') +
+      '<p>La monografía «Alúmina y Magnesia, Suspensión Oral» indica que la suspensión contiene el equivalente a <b>no menos de 90,0 % y no más de 110,0 %</b> de las cantidades declaradas de hidróxido de aluminio [Al(OH)<sub>3</sub>] y de hidróxido de magnesio [Mg(OH)<sub>2</sub>]. Si el etiquetado expresa el aluminio como gel de hidróxido de aluminio desecado, cada mg de gel seco equivale a 0,765 mg de Al(OH)<sub>3</sub>.</p>') +
     sec('6', 'Soluciones y reactivos',
       tbl(['Solución', 'Preparación según USP 32', 'Observaciones'], [
         ['EDTA disódico 0,05 M', '18,6 g de EDTA disódico (dihidrato, 372,24 g/mol) en agua hasta 1000 mL.', 'Se normaliza con MgSO<sub>4</sub>·7H<sub>2</sub>O patrón primario (ver diagramación).'],
