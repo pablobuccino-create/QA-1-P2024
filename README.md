@@ -12,7 +12,7 @@ La página (`index.html`) incluye:
 - Cinco menús principales: Generalidades, Teórico, Práctico, Trabajos especiales y Herramientas.
 - `cuestionario.html`: cuestionario de autoevaluación (20 preguntas de opción múltiple, calificación sobre 100 % y devolución por tema), enlazado desde el menú Teórico.
 - En el menú Práctico, el material «El Laboratorio de Química Analítica» (22 diapositivas, `clases/lab.js`, imágenes en `clases/p1/`).
-- En el menú Teórico, una guía de repaso («Conceptos importantes», 30 diapositivas) y dos clases proyectables con ecuaciones en LaTeX y preguntas de autoevaluación: *Teórico 1 · Principios de la Química Analítica* (53 diapositivas) y *Teórico 2 · Errores y tratamiento estadístico de datos* (64 diapositivas) y *Teórico 4 · Medidas de masa y de volumen* (64 diapositivas, imágenes en `clases/t4/`). Sus archivos están en `clases/`.
+- En el menú Teórico, una guía de repaso («Conceptos importantes», 30 diapositivas) y dos clases proyectables con ecuaciones en LaTeX y preguntas de autoevaluación: *Teórico 1 · Principios de la Química Analítica* (53 diapositivas) y *Teórico 2 · Errores y tratamiento estadístico de datos* (64 diapositivas) y *Teórico 3 · Medidas de masa y de volumen* (64 diapositivas, imágenes en `clases/t3/`). Sus archivos están en `clases/`.
 
 La página es `index.html`; las clases proyectables cargan sus diapositivas e imágenes desde la carpeta `clases/`, que debe quedar junto a ella. Para verla, abrí `index.html` en el navegador o publicalo con GitHub Pages.
 

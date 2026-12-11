@@ -1,9 +1,9 @@
-/* Clase Teórico 4: Medidas de masa y de volumen.
-   Basada en el PDF «QA 1 TQ 2026 - Teórico 4» del Dr. QF Pablo Buccino.
+/* Clase Teórico 3: Medidas de masa y de volumen.
+   Basada en el PDF «QA 1 TQ 2026 - Teórico 3» del Dr. QF Pablo Buccino.
    Las diapositivas se arman en HTML; las ecuaciones van en LaTeX (MathJax). */
 (function () {
 const R = String.raw;
-const IMG = n => 'clases/t4/' + n + '.jpg';
+const IMG = n => 'clases/t3/' + n + '.jpg';
 const img = (n, alt, cls, st) => R`<img class="fig ${cls || 'contain'}" src="${IMG(n)}" alt="${alt}" loading="lazy"${st ? ` style="${st}"` : ''}>`;
 const fig3 = (items, h) => `<div class="cols c3" style="align-items:end">${items.map(i => `<div style="text-align:center">${img(i[0], i[1], 'contain', `max-height:${h || 24}cqw;width:100%`)}<p class="note" style="margin-top:.6cqw!important">${i[2]}</p></div>`).join('')}</div>`;
 const tbl = (head, rows, cls) => `<table class="tbl ${cls || ''}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr${r.cls ? ` class="${r.cls}"` : ''}>${(r.c || r).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -47,7 +47,7 @@ const S = [];
 const add = (sec, t, h, o) => S.push(Object.assign({ sec, t, h }, o || {}));
 const A = 'Introducción', B = 'Medidas de masa', C = 'Fuentes de error en la pesada', D = 'Medidas de volumen', E = 'Material volumétrico', F = 'Pipetas, buretas y matraces', G = 'Limpieza y uso del material', H = 'Verificación de la calibración', I = 'Práctico de laboratorio 1', J = 'Autoevaluación', K = 'Resumen';
 
-/* 1 */ add('', 'Medidas de masa y de volumen', R`<div class="cover"><div><p class="ck">Química Analítica I · Curso teórico</p><h1>Medidas de <em>masa y de volumen</em></h1><p class="cs">Teórico 4</p><p class="cl">Tecnólogo Químico · UTU – UdelaR – UTEC</p><p class="cl">Dr. QF Pablo Buccino</p></div>${window.__geo?window.__geo(4):''}</div>`, { cover: 1 });
+/* 1 */ add('', 'Medidas de masa y de volumen', R`<div class="cover"><div><p class="ck">Química Analítica I · Curso teórico</p><h1>Medidas de <em>masa y de volumen</em></h1><p class="cs">Teórico 3</p><p class="cl">Tecnólogo Químico · UTU – UdelaR – UTEC</p><p class="cl">Dr. QF Pablo Buccino</p></div>${window.__geo?window.__geo(4):''}</div>`, { cover: 1 });
 /* 2 */ add('', 'Contenido de la clase', R`<ol class="agenda"><li>Medidas de masa</li><li>Balanzas analíticas</li><li>Utilización de balanzas analíticas</li><li>Errores asociados al uso de las balanzas analíticas</li><li>Medidas de volumen</li><li>Tipos de material volumétrico: clasificación</li><li>Tolerancias y normas relativas al uso del material volumétrico</li><li>Pipetas aforadas, buretas y matraces aforados</li><li>Limpieza del material de vidrio</li><li>Verificación de la calibración del material de vidrio</li></ol>`);
 /* 3 */ add(A, 'Recordemos', R`<div class="cols c2"><div><p class="lead sm">En los procesos analíticos <b>cuantitativos</b> se deben realizar fundamentalmente dos tipos de mediciones:</p><div class="stack2"><div class="cd" data-k="c"><h4>Medidas de masa</h4><div>Con la balanza analítica.</div></div><div class="cd" data-k="t"><h4>Medidas de volumen</h4><div>Con el material volumétrico.</div></div></div><p class="note">Resulta esencial para el analista conocer las características de los instrumentos de medida de dichas magnitudes.</p></div><div class="stack2" style="gap:1cqw;justify-items:center">${img('bal-ap', 'Pesada de una muestra en una balanza analítica', 'cover', 'max-height:15cqw;width:auto;border-radius:.8cqw')}${img('lab-vidrio', 'Material de vidrio de laboratorio con soluciones coloreadas', 'cover', 'max-height:15cqw;width:auto')}</div></div>`);
 /* 4 */ add(B, 'I. Medidas de masa', R`<div style="max-width:62%;margin:0 auto">${img('papiro', 'Papiro egipcio: la pesada del corazón', 'contain')}</div><p class="note" style="text-align:center">Figura: «La pesada del corazón», Libro de los Muertos, 1700 a. C.</p>`);
@@ -116,5 +116,5 @@ add('', 'Bibliografía', R`<ul class="ul sm"><li>Skoog, West. <i>Fundamentos de 
 add('Anexo', 'Tipos de agua en el laboratorio (ISO 3696:1987)', R`${tbl(['Grado', 'Descripción', 'Aplicaciones típicas', 'Obtención'], [['<b>Grado 1</b>', 'Esencialmente libre de contaminantes iónicos u orgánicos disueltos.', 'HPLC, GC, espectrometría de masas (ICP-MS), análisis de trazas.', '1. Redestilación con equipo de cuarzo.<br>2. Resinas de intercambio + ósmosis inversa + filtración por 0,2 µm.'], ['<b>Grado 2</b>', 'Muy baja presencia de contaminantes orgánicos, inorgánicos o coloidales.', 'Métodos analíticos sensibles, absorción atómica (AA), cultivos celulares.', '1. Destilación múltiple en equipo de vidrio o cobre.<br>2. Resinas de intercambio + destilación.<br>3. Ósmosis inversa + destilación.'], ['<b>Grado 3</b>', 'Adecuada para la mayoría de los trabajos de química húmeda y la preparación de soluciones.', 'Enjuague de material de vidrio, baños termostáticos, preparación de medios.', '1. Destilación simple en equipo de vidrio o cobre.<br>2. Resinas de intercambio.<br>3. Ósmosis inversa.']], 'cmp2').replace('<table class="tbl cmp2"', '<table style="font-size:1.45cqw" class="tbl cmp2"')}`);
 
 window.CLASES = window.CLASES || {};
-window.CLASES.t4 = { id: 't4', titulo: 'Teórico 4 · Medidas de masa y de volumen', slides: S };
+window.CLASES.t3 = { id: 't3', titulo: 'Teórico 3 · Medidas de masa y de volumen', slides: S };
 })();
