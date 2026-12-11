@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cuestionario de autoevaluación · Química Analítica I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbfd;--ink:#1a1b22;--mute:#5d6070;--line:#dde0ea;--card:#ffffff;--lab:#f3f5fb;--acc:#c41560;--accbg:#fbe4ee;--blue:#c9d8f3;--green:#c4e7de;--yellow:#f4e6bd;--rose:#f4cddb;--ok:#2f8a6e;--okbg:#dff3ec;--bad:#b5405f;--badbg:#fbe3ea;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13141a;--ink:#eceef5;--mute:#a3a7b8;--line:#2b2d38;--card:#1b1d25;--lab:#20222c;--acc:#f08ab4;--accbg:#3a2430;--blue:#3a4f80;--green:#2f6259;--yellow:#6b5a2c;--rose:#70405a;--ok:#6fcfae;--okbg:#1f3a33;--bad:#f08aa5;--badbg:#3a2430;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#13141a;--ink:#eceef5;--mute:#a3a7b8;--line:#2b2d38;--card:#1b1d25;--lab:#20222c;--acc:#f08ab4;--accbg:#3a2430;--blue:#3a4f80;--green:#2f6259;--yellow:#6b5a2c;--rose:#70405a;--ok:#6fcfae;--okbg:#1f3a33;--bad:#f08aa5;--badbg:#3a2430;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+main{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800}
+.kick{font:600 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+.lead{color:var(--mute);margin:10px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px)}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:18px 0 24px;padding:0;list-style:none}
+.topics li{border-radius:10px;padding:10px 14px;font-weight:600;font-size:15px}
+.topics li:nth-child(1){background:var(--yellow)}.topics li:nth-child(2){background:var(--rose)}.topics li:nth-child(3){background:var(--blue)}.topics li:nth-child(4){background:var(--green)}.topics li:nth-child(5){background:var(--blue)}.topics li:nth-child(6){background:var(--yellow)}
+.rules{margin:0 0 24px;padding-left:20px;color:var(--mute)}.rules li{margin:4px 0}
+.btn{font:600 16px Inter,sans-serif;border:0;border-radius:10px;padding:12px 22px;min-height:46px;cursor:pointer;background:var(--acc);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#1a1b22}:root:not([data-theme=light]) .opt[aria-checked=true] b{color:#1a1b22}}
+:root[data-theme=dark] .btn,:root[data-theme=dark] .opt[aria-checked=true] b{color:#1a1b22}
+.btn.sec{background:var(--lab);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.opt:focus-visible,.dot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{height:8px;background:var(--lab);border-radius:6px;overflow:hidden;margin:14px 0 8px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font:600 12px Inter;letter-spacing:.06em;text-transform:uppercase;border-radius:20px;padding:3px 12px;color:var(--ink)}
+.q{font:700 clamp(19px,3.4vw,24px)/1.3 Archivo,Inter,sans-serif;margin:16px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;min-height:52px}
+.opt:hover{border-color:var(--acc)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--lab);font-weight:700}
+.opt[aria-checked=true]{border-color:var(--acc);background:var(--accbg)}
+.opt[aria-checked=true] b{background:var(--acc);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:22px}
+.dot{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:var(--card);font:600 13px Inter;color:var(--mute);cursor:pointer;padding:0;min-width:0}
+.dot.done{background:var(--blue);color:var(--ink);border-color:transparent}
+.dot.cur{outline:2px solid var(--acc);outline-offset:1px;color:var(--ink)}
+.warn{margin-top:18px;background:var(--yellow);border-radius:12px;padding:14px 16px}
+.warn .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.score{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--lab) 0);display:grid;place-items:center}
+.ring div{width:112px;height:112px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.ring b{font:800 38px Archivo;line-height:1}.ring small{display:block;color:var(--mute);font-size:13px}
+.lvl{font:800 22px Archivo;margin:0 0 6px}
+h2{font-size:clamp(21px,3.4vw,26px);margin:30px 0 12px}
+.tp{display:grid;gap:12px}
+.tr{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card)}
+.tr .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tr .h b{font-weight:600}
+.pill{font:600 12px Inter;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.pill.s{background:var(--okbg);color:var(--ok)}.pill.m{background:var(--yellow);color:var(--ink)}.pill.w{background:var(--badbg);color:var(--bad)}
+.tr .bar{margin:8px 0}.tr p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.rev{display:grid;gap:12px}
+.ri{border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:12px 16px;background:var(--card)}
+.ri.ok{border-left-color:var(--ok)}.ri.no{border-left-color:var(--bad)}
+.ri .qq{font-weight:600;margin:0 0 6px}.ri p{margin:4px 0;font-size:15px}
+.ri .you.no{color:var(--bad)}.ri .you.ok{color:var(--ok)}
+.ri .ex{color:var(--mute)}
+.tgl{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+[hidden]{display:none!important}
+@media(max-width:560px){.score{grid-template-columns:1fr;justify-items:center;text-align:center}.dots{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="intro" class="card">
+  <p class="kick">Química Analítica I · Antes de las clases teóricas</p>
+  <h1>Cuestionario de autoevaluación</h1>
+  <p class="lead">Veinte preguntas de nivel básico para comprobar si tenés presentes los conocimientos previos con los que vamos a trabajar en el curso. Al final recibís una calificación sobre 100 % y una devolución por tema.</p>
+  <ul class="topics" aria-label="Temas del cuestionario">
+    <li>Disoluciones acuosas y expresiones de concentración</li>
+    <li>Ácidos y bases</li>
+    <li>Equilibrio químico</li>
+    <li>Complejos</li>
+    <li>Diluciones</li>
+    <li>Estequiometría básica</li>
+  </ul>
+  <ul class="rules">
+    <li>Cada pregunta tiene cuatro opciones y una sola es correcta. Cada una vale 5 puntos.</li>
+    <li>Podés volver atrás y cambiar tus respuestas antes de finalizar.</li>
+    <li>No hay límite de tiempo y no se guarda ningún dato: es sólo para vos.</li>
+    <li>Las respuestas correctas y sus explicaciones se muestran al final.</li>
+  </ul>
+  <button class="btn" id="start" type="button">Comenzar</button>
+</section>
+
+<section id="quiz" hidden>
+  <div class="card">
+    <div class="meta"><span id="qn"></span><span id="qt"></span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="20" id="pb"><i id="pbi"></i></div>
+    <span class="tag" id="tag"></span>
+    <h2 class="q" id="qtext" style="margin-top:14px"></h2>
+    <div class="opts" role="radiogroup" aria-labelledby="qtext" id="opts"></div>
+    <div class="nav">
+      <button class="btn sec" id="prev" type="button">← Anterior</button>
+      <button class="btn" id="next" type="button">Siguiente →</button>
+    </div>
+    <div class="warn" id="warn" hidden>
+      <span id="warnt"></span>
+      <div class="row"><button class="btn" id="fin2" type="button">Finalizar igual</button><button class="btn sec" id="back2" type="button">Seguir respondiendo</button></div>
+    </div>
+  </div>
+  <div class="dots" id="dots" aria-label="Ir a la pregunta"></div>
+</section>
+
+<section id="res" hidden>
+  <div class="card">
+    <p class="kick">Tu resultado</p>
+    <div class="score">
+      <div class="ring" id="ring"><div><span><b id="sc">0</b><small>de 100 %</small></span></div></div>
+      <div><p class="lvl" id="lvl"></p><p id="msg" style="margin:0"></p><p id="cnt" style="margin:10px 0 0;color:var(--mute);font-size:15px"></p></div>
+    </div>
+  </div>
+  <h2>Devolución por tema</h2>
+  <div class="tp" id="tp"></div>
+  <h2>Revisión de las preguntas</h2>
+  <label class="tgl"><input type="checkbox" id="onlybad"> Mostrar sólo las que respondí mal o dejé en blanco</label>
+  <div class="rev" id="rev"></div>
+  <div class="acts"><button class="btn" id="retry" type="button">Volver a intentarlo</button></div>
+  <p style="color:var(--mute);font-size:14px;margin-top:20px">Podés cerrar esta pestaña para volver a la página del curso.</p>
+</section>
+
+</main>
+<script>
+const TOP={
+ A:{n:'Disoluciones acuosas y expresiones de concentración',c:'var(--yellow)',tip:'Repasá la definición de molaridad (moles de soluto por litro de disolución), los porcentajes m/m, m/v y v/v, las ppm (mg/L) y qué expresiones cambian con la temperatura.'},
+ B:{n:'Ácidos y bases',c:'var(--rose)',tip:'Repasá pH = −log[H⁺], pOH, el producto iónico del agua (K<sub>w</sub> = 1,0×10⁻¹⁴ a 25 °C), la diferencia entre ácidos fuertes y débiles y la definición de Brønsted-Lowry.'},
+ C:{n:'Equilibrio químico',c:'var(--blue)',tip:'Repasá cómo se escribe la constante de equilibrio a partir de la ecuación balanceada, qué indica su magnitud y el principio de Le Châtelier.'},
+ D:{n:'Complejos',c:'var(--green)',tip:'Repasá qué es un ligando, el número de coordinación y por qué el EDTA es tan usado en volumetría (forma complejos 1:1 con la mayoría de los metales).'},
+ E:{n:'Diluciones',c:'var(--blue)',tip:'Repasá la relación C₁·V₁ = C₂·V₂ y el concepto de factor de dilución.'},
+ F:{n:'Estequiometría básica',c:'var(--yellow)',tip:'Repasá masa molar, n = m/M, las relaciones molares de una ecuación balanceada y el reactivo limitante.'}
+};
+const Q=[
+ {t:'A',q:'Se disuelven 4,0 g de NaOH (M = 40 g/mol) en agua hasta completar 500 mL de disolución. ¿Cuál es la molaridad?',o:['0,20 M','0,10 M','0,080 M','2,0 M'],a:0,e:'n = 4,0 g / 40 g/mol = 0,10 mol. M = 0,10 mol / 0,500 L = 0,20 M.'},
+ {t:'A',q:'Una disolución de glucosa al 5,0 % m/v contiene:',o:['5,0 g de glucosa en 100 g de disolvente','5,0 g de glucosa en 100 mL de disolución','5,0 mL de glucosa en 100 mL de disolución','5,0 g de glucosa en 1,0 L de disolución'],a:1,e:'El porcentaje m/v expresa gramos de soluto cada 100 mL de disolución.'},
+ {t:'A',q:'Una muestra de agua tiene 2 ppm de plomo (m/v). Esto equivale aproximadamente a:',o:['2 g/L','2 mg/L','2 µg/L','2 mol/L'],a:1,e:'En disoluciones acuosas diluidas, 1 ppm equivale a 1 mg de soluto por litro de disolución.'},
+ {t:'A',q:'¿Cuál de las siguientes expresiones de concentración cambia con la temperatura porque el volumen de la disolución se dilata o se contrae?',o:['Molalidad','Fracción molar','Molaridad','Porcentaje m/m'],a:2,e:'La molaridad se define por litro de disolución y el volumen depende de la temperatura. Las otras tres se calculan con masas o con moles, que no cambian.'},
+ {t:'B',q:'¿Cuál es el pH de una disolución de HCl 0,010 M? (HCl es un ácido fuerte)',o:['1,0','2,0','12,0','0,010'],a:1,e:'HCl se disocia por completo: [H⁺] = 0,010 M = 1,0×10⁻² M, entonces pH = −log(1,0×10⁻²) = 2,0.'},
+ {t:'B',q:'Una disolución tiene [OH⁻] = 1,0×10⁻³ M a 25 °C. ¿Cuál es su pH?',o:['3','7','11','10⁻¹¹'],a:2,e:'pOH = −log(1,0×10⁻³) = 3. A 25 °C, pH + pOH = 14, entonces pH = 11.'},
+ {t:'B',q:'¿Cuál de las siguientes sustancias es un ácido débil en agua?',o:['HCl','HNO₃','CH₃COOH','HClO₄'],a:2,e:'El ácido acético (CH₃COOH) se disocia sólo parcialmente. HCl, HNO₃ y HClO₄ son ácidos fuertes.'},
+ {t:'B',q:'Según la teoría de Brønsted-Lowry, una base es una especie que:',o:['dona protones','acepta protones','dona electrones al metal','libera iones OH⁻ únicamente'],a:1,e:'Una base de Brønsted-Lowry es una especie capaz de aceptar protones (H⁺). Un ácido es la que los dona.'},
+ {t:'C',q:'Para el equilibrio N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g), la constante de equilibrio K<sub>c</sub> se escribe:',o:['[NH₃] / ([N₂][H₂])','[NH₃]² / ([N₂][H₂]³)','([N₂][H₂]³) / [NH₃]²','2[NH₃] / (3[H₂] + [N₂])'],a:1,e:'K = productos / reactivos, cada concentración elevada a su coeficiente estequiométrico: [NH₃]² / ([N₂][H₂]³).'},
+ {t:'C',q:'Una reacción tiene una constante de equilibrio K muy grande (K ≫ 1) a cierta temperatura. Esto indica que, en el equilibrio:',o:['predominan los reactivos','predominan los productos','la reacción es muy lenta','las concentraciones de reactivos y productos son iguales'],a:1,e:'K grande significa que el equilibrio está desplazado hacia los productos. K no da información sobre la velocidad de la reacción.'},
+ {t:'C',q:'En un sistema en equilibrio se agrega más cantidad de uno de los reactivos. Según el principio de Le Châtelier, el sistema:',o:['se desplaza hacia los productos','se desplaza hacia los reactivos','no cambia, porque K es constante','cambia el valor de K'],a:0,e:'El sistema reacciona para contrarrestar la perturbación: consume parte del reactivo agregado y se desplaza hacia los productos hasta alcanzar un nuevo equilibrio. K no cambia (sólo depende de la temperatura).'},
+ {t:'D',q:'En química de coordinación, un ligando es una especie que:',o:['acepta pares de electrones del ion metálico','dona al menos un par de electrones al ion metálico','siempre tiene carga positiva','es el átomo central del complejo'],a:1,e:'El ligando dona uno o más pares de electrones al ion metálico central (el ácido de Lewis) y forma enlaces de coordinación.'},
+ {t:'D',q:'En el complejo [Cu(NH₃)₄]²⁺, ¿cuál es el número de coordinación del cobre(II)?',o:['2','4','6','1'],a:1,e:'El número de coordinación es la cantidad de átomos donadores unidos al metal. Aquí hay cuatro ligandos NH₃ monodentados: es 4.'},
+ {t:'D',q:'El EDTA reacciona con la mayoría de los iones metálicos formando complejos con estequiometría:',o:['1 : 1','1 : 2','2 : 1','1 : 6'],a:0,e:'El EDTA es un ligando hexadentado: una sola molécula ocupa las posiciones de coordinación del metal, y por eso forma complejos 1 : 1.'},
+ {t:'E',q:'Se toman 10,0 mL de HCl 1,00 M y se llevan a 250 mL con agua. ¿Cuál es la concentración final?',o:['0,0400 M','0,250 M','0,400 M','25,0 M'],a:0,e:'C₁V₁ = C₂V₂, entonces C₂ = (1,00 M × 10,0 mL) / 250 mL = 0,0400 M.'},
+ {t:'E',q:'Para preparar 100 mL de una disolución 0,10 M a partir de una disolución madre 1,0 M, ¿qué volumen de la disolución madre hay que medir?',o:['1,0 mL','10 mL','90 mL','100 mL'],a:1,e:'V₁ = C₂V₂ / C₁ = (0,10 M × 100 mL) / 1,0 M = 10 mL, que luego se lleva a 100 mL con agua hasta la marca de 100 mL (no hace falta medir los 90 mL de agua).'},
+ {t:'E',q:'Se toman 2,0 mL de una muestra y se llevan a 100 mL. ¿Cuál es el factor de dilución?',o:['2','50','98','0,02'],a:1,e:'Factor de dilución = volumen final / volumen de alícuota = 100 mL / 2,0 mL = 50.'},
+ {t:'F',q:'¿Cuántos moles hay en 4,9 g de H₂SO₄? (M = 98 g/mol)',o:['0,050 mol','0,50 mol','20 mol','0,20 mol'],a:0,e:'n = m / M = 4,9 g / 98 g/mol = 0,050 mol.'},
+ {t:'F',q:'Según la ecuación 2 H₂ + O₂ → 2 H₂O, ¿cuántos moles de agua se forman a partir de 3,0 mol de H₂ con exceso de O₂?',o:['1,5 mol','3,0 mol','6,0 mol','4,5 mol'],a:1,e:'La relación molar H₂ : H₂O es 2 : 2 = 1 : 1, entonces 3,0 mol de H₂ producen 3,0 mol de H₂O.'},
+ {t:'F',q:'Se mezclan 1,0 mol de N₂ y 2,0 mol de H₂ según N₂ + 3 H₂ → 2 NH₃. ¿Cuál es el reactivo limitante?',o:['N₂','H₂','ninguno, se consumen por igual','NH₃'],a:1,e:'1,0 mol de N₂ necesitaría 3,0 mol de H₂, y sólo hay 2,0 mol. El H₂ se agota primero: es el reactivo limitante.'}
+];
+const L='ABCD';
+let items,ans,cur;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const show=id=>{['intro','quiz','res'].forEach(k=>$(k).hidden=k!=id);window.scrollTo(0,0)};
+function begin(){
+  items=Q.map(q=>{const ix=shuffle([0,1,2,3]);return{t:q.t,q:q.q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a),e:q.e}});
+  ans=Array(items.length).fill(-1);cur=0;$('warn').hidden=true;show('quiz');draw();
+}
+function draw(){
+  const it=items[cur],n=items.length,done=ans.filter(x=>x>=0).length;
+  $('qn').textContent='Pregunta '+(cur+1)+' de '+n;$('qt').textContent=done+(done==1?' respondida':' respondidas');
+  $('pbi').style.width=((cur+1)/n*100)+'%';$('pb').setAttribute('aria-valuenow',cur+1);
+  const tg=$('tag');tg.textContent=TOP[it.t].n;tg.style.background=TOP[it.t].c;
+  $('qtext').innerHTML=it.q;
+  $('opts').innerHTML=it.o.map((o,i)=>'<button type="button" class="opt" role="radio" aria-checked="'+(ans[cur]==i)+'" data-i="'+i+'"><b>'+L[i]+'</b><span>'+o+'</span></button>').join('');
+  $('opts').querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{ans[cur]=+b.dataset.i;$('warn').hidden=true;draw()}));
+  $('prev').disabled=cur==0;
+  $('next').textContent=cur==n-1?'Finalizar':'Siguiente →';
+  $('dots').innerHTML=items.map((_,i)=>'<button type="button" class="dot'+(ans[i]>=0?' done':'')+(i==cur?' cur':'')+'" data-i="'+i+'" aria-label="Pregunta '+(i+1)+(ans[i]>=0?' (respondida)':'')+'">'+(i+1)+'</button>').join('');
+  $('dots').querySelectorAll('.dot').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;$('warn').hidden=true;draw()}));
+}
+function tryFinish(){
+  const miss=ans.filter(x=>x<0).length;
+  if(miss){$('warnt').textContent='Te falta'+(miss>1?'n ':' ')+miss+' pregunta'+(miss>1?'s':'')+' sin responder. Las preguntas en blanco no suman puntos.';$('warn').hidden=false;$('warn').scrollIntoView({block:'nearest'})}
+  else finish();
+}
+function band(p){
+  if(p>=85)return['Muy buena base','Dominás los conocimientos previos que necesitamos. Podés comenzar las clases teóricas con tranquilidad; si querés, repasá los pocos puntos que te hayan fallado.'];
+  if(p>=70)return['Buena base','Tenés una base sólida, con algunas lagunas puntuales. Antes de las clases, dedicá un rato a repasar los temas marcados como «en desarrollo» o «a reforzar».'];
+  if(p>=50)return['Base parcial','Manejás parte de los conocimientos previos, pero hay temas que conviene repasar antes de las clases para poder seguirlas sin dificultad. Empezá por los temas marcados como «a reforzar».'];
+  return['Conviene repasar','Varios de los conocimientos previos todavía no están firmes. Te recomendamos repasar los temas que se detallan abajo antes de comenzar las clases teóricas y consultar al equipo docente si te surgen dudas.'];
+}
+function finish(){
+  const n=items.length,ok=items.filter((it,i)=>ans[i]==it.a).length,pct=Math.round(ok/n*100),b=band(pct);
+  $('sc').textContent=pct;$('ring').style.setProperty('--p',pct);$('lvl').textContent=b[0];$('msg').textContent=b[1];
+  $('cnt').textContent='Respondiste correctamente '+ok+' de '+n+' preguntas ('+ans.filter(x=>x<0).length+' en blanco).';
+  const per={};items.forEach((it,i)=>{const p=per[it.t]||(per[it.t]={ok:0,n:0});p.n++;if(ans[i]==it.a)p.ok++});
+  $('tp').innerHTML=Object.keys(TOP).map(k=>{const p=per[k],r=p.ok/p.n,pc=Math.round(r*100),cl=r>=.75?['s','Sólido']:r>=.5?['m','En desarrollo']:['w','A reforzar'];
+    return '<div class="tr"><div class="h"><b>'+TOP[k].n+'</b><span class="pill '+cl[0]+'">'+cl[1]+' · '+p.ok+'/'+p.n+'</span></div><div class="bar" aria-hidden="true"><i style="width:'+pc+'%"></i></div>'+(r<.75?'<p>'+TOP[k].tip+'</p>':'<p>Tenés este tema bien incorporado.</p>')+'</div>'}).join('');
+  drawRev();show('res');
+}
+function drawRev(){
+  const only=$('onlybad').checked;
+  $('rev').innerHTML=items.map((it,i)=>({it,i})).filter(({it,i})=>!only||ans[i]!=it.a).map(({it,i})=>{
+    const good=ans[i]==it.a,you=ans[i]<0?'Sin responder':L[ans[i]]+') '+it.o[ans[i]];
+    return '<div class="ri '+(good?'ok':'no')+'"><p class="qq">'+(i+1)+'. '+it.q+'</p><p class="you '+(good?'ok':'no')+'">Tu respuesta: '+you+(good?' ✓':' ✗')+'</p>'+(good?'':'<p>Respuesta correcta: <b>'+L[it.a]+') '+it.o[it.a]+'</b></p>')+'<p class="ex">'+it.e+'</p></div>'}).join('')||'<p>¡No hubo respuestas incorrectas!</p>';
+}
+$('start').addEventListener('click',begin);
+$('retry').addEventListener('click',begin);
+$('prev').addEventListener('click',()=>{if(cur>0){cur--;$('warn').hidden=true;draw()}});
+$('next').addEventListener('click',()=>{if(cur<items.length-1){cur++;$('warn').hidden=true;draw()}else tryFinish()});
+$('fin2').addEventListener('click',finish);
+$('back2').addEventListener('click',()=>{$('warn').hidden=true;const k=ans.indexOf(-1);if(k>=0){cur=k;draw()}});
+$('onlybad').addEventListener('change',drawRev);
+</script>
+</body>
+</html>
