@@ -88,7 +88,20 @@ s(6, 'Comparación de dos resultados',
   `<p>Se interpretan las incertidumbres como el semiancho de un IC al 95 %: A = (1,071 ± 0,070) % y B = (0,954 ± 0,040) %.</p>` +
   ab([R`Diferencia de promedios: \(|1{,}071-0{,}954|=0{,}117\ \%\). La incertidumbre combinada es \(\sqrt{0{,}070^2+0{,}040^2}=0{,}081\ \%\). Como \(0{,}117>0{,}081\), los promedios son <b>significativamente diferentes</b> (además, los intervalos [1,001; 1,141] y [0,914; 0,994] no se superponen).`,
       'Está más afectado por errores aleatorios el que tiene mayor incertidumbre, es decir, el resultado <b>A</b> (± 0,070 % frente a ± 0,040 %; en términos relativos, 6,5 % frente a 4,2 %). La incertidumbre refleja la dispersión (precisión) de los datos.',
-      'Con estos datos no se puede asignar el sesgo a uno de los métodos, porque no se conoce el valor verdadero (o de referencia). Lo que se sabe es que las diferencias entre ambos son significativas, por lo cual al menos uno de los dos está afectado por un error sistemático. Para saber cuál es hay que analizar un material de referencia (o muestra de ensayo conocido) con ambos métodos y comparar cada resultado con el valor certificado.'])) +
+      'Con estos datos no se puede asignar el sesgo a uno de los métodos, porque no se conoce el valor verdadero (o de referencia). Lo que se sabe es que las diferencias entre ambos son significativas, por lo cual al menos uno de los dos está afectado por un error sistemático. Para saber cuál es hay que analizar un material de referencia (o muestra de ensayo conocido) con ambos métodos y comparar cada resultado con el valor certificado.'])
+  + `<figure class="lpf"><svg viewBox="0 0 640 250" role="img" aria-label="Esquema de intervalos de confianza: A, de 1,001 a 1,141 %, y B, de 0,914 a 0,994 %. Entre 0,994 y 1,001 hay una separación: los intervalos no se superponen." style="width:100%;height:auto;max-width:720px;font-family:inherit">
+<g stroke="currentColor" stroke-width="1" opacity=".5"><line x1="40" y1="185" x2="600" y2="185"/>
+<line x1="80" y1="181" x2="80" y2="189"/><line x1="180" y1="181" x2="180" y2="189"/><line x1="280" y1="181" x2="280" y2="189"/><line x1="380" y1="181" x2="380" y2="189"/><line x1="480" y1="181" x2="480" y2="189"/><line x1="580" y1="181" x2="580" y2="189"/></g>
+<g fill="currentColor" font-size="15" text-anchor="middle" opacity=".8"><text x="80" y="206">0,90</text><text x="180" y="206">0,95</text><text x="280" y="206">1,00</text><text x="380" y="206">1,05</text><text x="480" y="206">1,10</text><text x="580" y="206">1,15</text><text x="320" y="233" font-size="15">Resultado (%)</text></g>
+<g stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity=".55"><line x1="268" y1="56" x2="268" y2="185"/><line x1="282" y1="56" x2="282" y2="185"/></g>
+<g stroke="var(--cob)" stroke-width="4" stroke-linecap="round"><line x1="282" y1="95" x2="562" y2="95"/><line x1="282" y1="85" x2="282" y2="105"/><line x1="562" y1="85" x2="562" y2="105"/></g>
+<circle cx="422" cy="95" r="7" fill="var(--cob)"/>
+<g stroke="var(--pink)" stroke-width="4" stroke-linecap="round"><line x1="108" y1="150" x2="268" y2="150"/><line x1="108" y1="140" x2="108" y2="160"/><line x1="268" y1="140" x2="268" y2="160"/></g>
+<circle cx="188" cy="150" r="7" fill="var(--pink)"/>
+<g fill="currentColor" font-size="15" text-anchor="middle"><text x="422" y="72" font-weight="700">A: (1,071 ± 0,070) %</text><text x="422" y="128" font-size="14" opacity=".8">[1,001 ; 1,141]</text>
+<text x="188" y="127" font-weight="700">B: (0,954 ± 0,040) %</text><text x="188" y="177" font-size="14" opacity=".8">[0,914 ; 0,994]</text></g>
+<g fill="currentColor" font-size="14" text-anchor="middle"><text x="275" y="30" font-weight="700">sin superposición</text><text x="275" y="47" opacity=".85">0,994 &lt; 1,001</text></g>
+</svg><figcaption>Los intervalos de confianza (95 %) de A y de B no se solapan: el extremo superior de B (0,994 %) queda por debajo del extremo inferior de A (1,001 %). Por eso los promedios son significativamente diferentes.</figcaption></figure>`) +
 
 s(7, 'Fe<sup>3+</sup> con EDTA: métodos A y B',
   `<p>Concentración de cada réplica: <i>c</i> = <i>G</i> · 0,02023 M / 10,00 mL. Valor esperado del gasto: 0,02000 · 10,00 / 0,02023 = 9,886 mL.</p>` +
