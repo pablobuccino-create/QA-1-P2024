@@ -392,8 +392,8 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
 </style>
 <div class="pn" id="menu-practico" role="tabpanel" aria-labelledby="mt-practico" hidden>
 <style>.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;padding:0;list-style:none;margin:16px 0 0}.pl li{border-top:2px solid var(--ink);padding-top:10px}.pl b{display:block;margin-bottom:2px}@media(max-width:700px){.pl{grid-template-columns:1fr}}</style>
-<section class="band" id="pautas" style="background:var(--pinkbg)"><div class="wrap">
-  <h2>Pautas de laboratorio: llegar con la práctica estudiada</h2>
+<section class="band" id="pautas"><div class="wrap"><div style="background:var(--pinkbg);border-radius:14px;padding:clamp(18px,3vw,32px)">
+  <h2 style="margin-top:0">Pautas de laboratorio: llegar con la práctica estudiada</h2>
   <p class="lead">Las preguntas previas valen 5 de 12 puntos en las prácticas individuales y 7 de 12 en las grupales.</p>
   <ul class="pl">
     <li><b>Antes de la práctica</b>Leer la guía, responder las preguntas previas y llevar el procedimiento diagramado.</li>
@@ -403,7 +403,7 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
     <li><b>Grupos</b>Hasta 3 personas para las prácticas grupales y el trabajo especial.</li>
     <li><b>Revisiones prácticas</b>Individuales: diagramación inicial 5, ejecución 5 e informe 2.</li>
   </ul>
-</div></section>
+</div></div></section>
 <section class="band" id="protocolos"><div class="wrap">
   <h2>Prácticas del curso</h2>
   <p class="lead">Cada práctica tiene su propia página con el protocolo completo: objetivos, conocimientos requeridos, parte experimental, evaluación y preguntas de autocontrol. Las tablas de consulta están en una página aparte.</p>
@@ -609,7 +609,7 @@ route();
 /* Protocolos de las prácticas: una página por práctica (#lab-1 … #lab-7, #lab-tablas) */
 {
 const pv=document.getElementById('pv'),ORD=['1','2','3','4','5','6','7','10','11','12','14','15','16','tablas'];
-const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',calibracion:'practicos/calibracion.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261211z';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',calibracion:'practicos/calibracion.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261212a';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const tex=el=>{let t=0;const go=()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});else if(t++<60)setTimeout(go,250)};go()};
 window.__openLab=async k=>{
   pv.hidden=false;pv.innerHTML='<div class="wrap lp"><p class="lpk">Cargando…</p></div>';
@@ -629,7 +629,7 @@ if(/^#lab-/.test(location.hash))window.dispatchEvent(new Event('hashchange'));
 {
 const $=id=>document.getElementById(id),dk=$('dk'),sl=$('dksl'),ix=$('dki');
 let C=null,n=0,K='t1',lastHash='menu-teorico';const CL={t1:{f:'clases/teorico1.js',l:'Teórico 1'},t2:{f:'clases/teorico2.js',l:'Teórico 2'},g1:{f:'clases/guia.js',l:'Guía de repaso'},p1:{f:'clases/lab.js',l:'El Laboratorio'}};
-const loadJS=k=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES[k])return ok();const s=document.createElement('script');s.src=CL[k].f+'?v=20261211z';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const loadJS=k=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES[k])return ok();const s=document.createElement('script');s.src=CL[k].f+'?v=20261212a';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const tex=el=>{const go=()=>window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([el]).then(()=>fit()).catch(()=>{});if(window.MathJax&&MathJax.typesetPromise)go();else{let k=0;const t=setInterval(()=>{if(window.MathJax&&MathJax.typesetPromise){clearInterval(t);go()}else if(++k>60)clearInterval(t)},250)}};
 const fit=()=>{
   if(dk.hidden||!C)return;const s=C.slides[n],sb=sl.querySelector('.sb'),bi=sl.querySelector('.sbi');if(!sb||!bi)return;
