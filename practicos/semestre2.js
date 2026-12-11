@@ -198,7 +198,7 @@ P[15] = {
       eq(R`A=\varepsilon\cdot b\cdot c`) +
       R`<p>con \(c_{\mathrm{Fe(fen)_3^{2+}}}=c_{\mathrm{Fe(II)}}\), dado que la estequiometría es 1:1 y la reacción es prácticamente cuantitativa.</p>` +
       fig('p15-reaccion.jpg', 'Reacción de Fe(II) con 1,10-fenantrolina', 'a) Reacción entre Fe(II) y 1,10-fenantrolina.', 'max-width:min(100%,640px)') +
-      fig('p15-espectro.jpg', 'Espectro de Fe(fen)3 2+', R`b) Espectro del complejo: \(\lambda_{máx}=510\) nm, \(\varepsilon = 11\,100\ \mathrm{L\,mol^{-1}\,cm^{-1}}\).`, 'max-width:min(100%,420px)') +
+      fig('p15-espectro-fe.jpg', 'Espectro de Fe(fen)3 2+', R`b) Espectro de absorción del complejo Fe(fen)<sub>3</sub><sup>2+</sup>: absortividad molar \(\varepsilon\) (L mol<sup>−1</sup> cm<sup>−1</sup>) en función de la longitud de onda (nm). Para el trabajo se toma \(\lambda_{máx}=510\) nm y \(\varepsilon = 11\,100\ \mathrm{L\,mol^{-1}\,cm^{-1}}\).`, 'max-width:min(100%,520px)') +
       '<p>El Fe(III) no forma un complejo con absorción intensa, por lo que el hierro total debe estar como Fe(II). Para ello se utiliza clorhidrato de hidroxilamina a pH 6–9:</p>' +
       eq(R`2\,\mathrm{Fe^{3+}}+2\,\mathrm{NH_2OH}+2\,\mathrm{OH^-}\rightarrow 2\,\mathrm{Fe^{2+}}+\mathrm{N_2}+4\,\mathrm{H_2O}`)) +
     sec('3', 'Parte experimental',
