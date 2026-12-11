@@ -94,63 +94,55 @@ P[2] = {
       'En caso de no contar con Na₂CO₃, ¿con qué otros patrones primarios se podría realizar esta valoración?']))
 };
 
-/* ================= PRÁCTICA 3 ================= */
+/* ================= PRÁCTICA 3 (unifica la estandarización de NaOH y la determinación de ácido cítrico) ================= */
+const EQ_NAOH = R`C_{\mathrm{NaOH}}\ \left(\frac{\mathrm{mol}}{\mathrm{L}}\right)=\frac{2\cdot m_{PP}\ (\mathrm{g})\cdot\left(\frac{\mathrm{Assay}\ (\%)}{100}\right)\left(\frac{V_{\mathrm{toma}}}{V_{\mathrm{sol},PP}}\right)}{G_b\ (\mathrm{L})\cdot MM_{PP}\ \left(\mathrm{g/mol}\right)}`;
 P[3] = {
-  titulo: 'Estandarización de NaOH aprox. 0,1 M',
+  titulo: 'Estandarización de NaOH aprox. 0,1 M y determinación del % m-m de ácido cítrico monohidrato',
   html:
-    sec('1', 'Objetivos del práctico', ul(['Estandarizar una solución de NaOH previamente preparada, de concentración aproximada 0,1 M, contra H₂C₂O₄·2H₂O patrón primario.'])) +
-    sec('2', 'Conocimientos teóricos requeridos', ul(['Teoría de la disociación electrolítica y definiciones de ácidos y bases.', 'Valoraciones ácido-base.', 'Curvas de titulación en valoraciones ácido débil – base fuerte.', 'Indicadores ácido-base (monocromáticos, dicromáticos, rango de viraje).', 'Cálculos de pH (ácidos fuertes, ácidos débiles, hidrólisis de sales).'])) +
+    sec('1', 'Objetivos del práctico', ul(['<b>Parte A.</b> Estandarizar una solución de NaOH de concentración aproximada 0,1 M contra H₂C₂O₄·2H₂O patrón primario.', '<b>Parte B.</b> Determinar el % m-m de ácido cítrico monohidrato de una muestra por medio de una hidrovolumetría ácido-base, utilizando la disolución de NaOH estandarizada en la parte A.', 'Comparar el % m-m obtenido con el declarado por el fabricante (Assay) y evaluar la veracidad de la determinación.'])) +
+    sec('2', 'Conocimientos teóricos requeridos', ul(['Teoría de la disociación electrolítica y definiciones de ácidos y bases.', 'Valoraciones ácido-base.', 'Curvas de titulación en valoraciones ácido débil – base fuerte (ácidos dipróticos y tripróticos).', 'Indicadores ácido-base (monocromáticos, dicromáticos, rango de viraje).', 'Cálculos de pH (ácidos fuertes, ácidos débiles, hidrólisis de sales).', 'Errores sistemáticos en hidrovolumetrías: sesgo.'])) +
     sec('3', 'Conocimientos prácticos requeridos', ul(['Correcta utilización del material volumétrico (matraz aforado, pipeta aforada, bureta).', 'Correcta utilización de la balanza analítica.', 'Manejo seguro de la solución concentrada de NaOH.', 'Manejo del indicador fenolftaleína.'])) +
     sec('4', 'Parte experimental · Lineamientos generales',
-      sub('4.1', 'Materiales y reactivos', mr(['Matraces aforados de 50,00 o 100,00 mL', 'Pipetas aforadas de 5,00 o 10,00 mL', 'Erlenmeyer de 100 mL', 'Embudo', 'Navecilla para masar', 'Pipeta Pasteur', 'Bureta de 10,00 mL', 'Espátula metálica', 'Varilla de vidrio'], ['Solución de NaOH de concentración aproximada 0,1 M', 'H₂C₂O₄·2H₂O patrón primario (MM: 126,07 g/mol)', 'Fenolftaleína (disolución al 0,1 % en etanol)', 'Agua destilada'])) +
-      sub('4.2', 'Diagramación de la práctica', R`<ul><li>La reacción de valoración es \(2\,\mathrm{NaOH}+\mathrm{H_2C_2O_4}\to\mathrm{Na_2C_2O_4}+2\,\mathrm{H_2O}\).</li><li>Determinar qué cantidad de H₂C₂O₄·2H₂O tomar para obtener un gasto de NaOH de 8 mL (considerar que colocará la solución de NaOH en la bureta). <b>Determinar si debe hacer toma en masa (balanza analítica, d = 0,0001 g) o en volumen (matraz aforado / pipeta aforada). Para este paso, considerar que el Assay del patrón primario es 100 %.</b></li><li>Considerar que realizará tantas determinaciones como sea necesario para obtener como mínimo 3 promediables según el criterio establecido más adelante (ver 4.4).</li></ul>`) +
-      sub('4.3', 'Procedimiento', ol([
+      sub('4.1', 'Materiales y reactivos', mr(['Matraces aforados de 50,00 o 100,00 mL', 'Pipetas aforadas de 5,00 o 10,00 mL', 'Erlenmeyer de 100 mL', 'Embudo', 'Navecilla para masar', 'Pipeta Pasteur', 'Bureta de 10,00 mL', 'Espátula metálica', 'Varilla de vidrio'], ['Solución de NaOH de concentración aproximada 0,1 M', 'H₂C₂O₄·2H₂O patrón primario (MM: 126,07 g/mol)', 'Ácido cítrico monohidrato, muestra (C₆H₈O₇·H₂O, MM: 210,14 g/mol)', 'Fenolftaleína (disolución al 0,1 % en etanol)', 'Agua destilada'])) +
+      sub('4.2', 'Diagramación de la práctica',
+        '<h5>Parte A · Estandarización del NaOH</h5>' + R`<ul><li>La reacción de valoración es \(2\,\mathrm{NaOH}+\mathrm{H_2C_2O_4}\to\mathrm{Na_2C_2O_4}+2\,\mathrm{H_2O}\).</li><li>Determinar qué cantidad de H₂C₂O₄·2H₂O tomar para obtener un gasto de NaOH de 8 mL (considerar que colocará la solución de NaOH en la bureta). <b>Determinar si debe hacer toma en masa (balanza analítica, d = 0,0001 g) o en volumen (matraz aforado / pipeta aforada). Para este paso, considerar que el Assay del patrón primario es 100 %.</b></li><li>Considerar que realizará tantas determinaciones como sea necesario para obtener como mínimo 3 promediables según el criterio establecido más adelante (ver 4.4).</li></ul>` +
+        '<h5>Parte B · Determinación del ácido cítrico</h5><p>Sabiendo que la curva de valoración del ácido cítrico (ácido débil triprótico cuyos pK son 3,08, 4,74 y 5,40) con una base fuerte es la siguiente:</p><div class="lpcols lpc2">' + fig('p4-citrico.png', 'Estructura del ácido cítrico', '<b>Figura 2.</b> Estructura del ácido cítrico.', 'max-width:min(100%,200px);background:#fff;padding:6px;border-radius:8px') + fig('p4-curva.jpg', 'Curva de valoración del ácido cítrico con una base fuerte', '<b>Figura 3.</b> Curva de valoración del ácido cítrico con base fuerte.', 'max-width:100%') + '</div>' + ul(['Plantear la reacción de valoración del ácido cítrico con NaOH.', 'Determinar la cantidad de muestra a tomar para obtener un gasto de 8 mL.', 'Proponer un indicador ácido-base adecuado para la detección del punto final.', 'Deducir la ecuación que relaciona el % m-m del ácido cítrico monohidrato con los parámetros experimentales de la práctica.'])) +
+      sub('4.3', 'Procedimiento', '<h5>Parte A · Estandarización del NaOH</h5>' + ol([
         'Solicitar al docente la solución problema de NaOH (aprox. 0,1 M).',
         'Colocar la disolución problema de NaOH en la bureta, previamente enjuagada con una porción de la misma.',
         'Colocar en un matraz Erlenmeyer de 100 mL la cantidad calculada de patrón primario (toma en masa o en volumen).',
         'Agregar 10 mL de agua destilada en el matraz Erlenmeyer.',
         'Agregar 1 gota de fenolftaleína (solución al 0,1 %).',
         'Valorar hasta el viraje del indicador (incoloro → primer tinte magenta que dura más de 30 s, ver figura 1). Anotar el gasto de bureta (realizar la corrección del mismo con el tramo correspondiente).'
-      ]) + fig('p3-fenolftaleina.jpg', 'Solución de fenolftaleína con el primer tinte magenta permanente', '<b>Figura 1.</b> Solución de fenolftaleína con el primer tinte magenta permanente.', 'max-width:min(100%,240px)') + R`<ol start="7"><li>Calcular la concentración de NaOH según la ecuación (PP: H₂C₂O₄·2H₂O):` + eq(R`C_{\mathrm{NaOH}}\ \left(\frac{\mathrm{mol}}{\mathrm{L}}\right)=\frac{2\cdot m_{PP}\ (\mathrm{g})\cdot\left(\frac{\mathrm{Assay}\ (\%)}{100}\right)\left(\frac{V_{\mathrm{toma}}}{V_{\mathrm{sol},PP}}\right)}{G_b\ (\mathrm{L})\cdot MM_{PP}\ \left(\mathrm{g/mol}\right)}`) + `</li><li>Realizar tantas determinaciones como sean necesarias para tener al menos 3 valores promediables según el criterio establecido en 4.4.</li></ol>`) +
-      sub('4.4', 'Tratamiento estadístico de datos', '<p>' + SR_STAT.replace('\\(I_r = 1{,}96\\cdot\\sqrt{2}\\cdot\\sigma_r \\approx 2{,}8\\cdot\\sigma_r\\)', '\\(I_r = 2{,}8\\cdot\\sigma_r\\)').replace('intervalo de repetibilidad', 'intervalo de réplica').replace('Se expresará la concentración como un', 'Se expresará la concentración de NaOH como un') + '</p>')) +
-    sec('5', 'Evaluación', `<p>${EVAL_STD}</p>`) +
+      ]) + fig('p3-fenolftaleina.jpg', 'Solución de fenolftaleína con el primer tinte magenta permanente', '<b>Figura 1.</b> Solución de fenolftaleína con el primer tinte magenta permanente.', 'max-width:min(100%,240px)') + R`<ol start="7"><li>Calcular la concentración de NaOH según la ecuación (PP: H₂C₂O₄·2H₂O):` + eq(EQ_NAOH) + `</li><li>Realizar tantas determinaciones como sean necesarias para tener al menos 3 valores promediables según el criterio establecido en 4.4.</li></ol>` +
+        '<h5>Parte B · Determinación del ácido cítrico en la muestra</h5>' + ol([
+        'Colocar en la bureta la disolución de NaOH estandarizada en la parte A, previamente enjuagada con una porción de la misma.',
+        'Colocar en un matraz Erlenmeyer de 100 mL la cantidad calculada de muestra (toma en masa o en volumen).',
+        'Agregar 10 mL de agua destilada en el matraz Erlenmeyer.',
+        'Agregar el indicador escogido (la cantidad será indicada por el docente).',
+        'Valorar hasta el viraje del indicador. Anotar el gasto de bureta (realizar la corrección del mismo con el tramo correspondiente).',
+        'Calcular el % m-m de ácido cítrico monohidrato de la muestra con la ecuación deducida en la diagramación.'])) +
+      sub('4.4', 'Tratamiento estadístico de datos',
+        '<h5>Parte A · Concentración del NaOH</h5><p>' + SR_STAT.replace('\\(I_r = 1{,}96\\cdot\\sqrt{2}\\cdot\\sigma_r \\approx 2{,}8\\cdot\\sigma_r\\)', '\\(I_r = 2{,}8\\cdot\\sigma_r\\)').replace('intervalo de repetibilidad', 'intervalo de réplica').replace('Se expresará la concentración como un', 'Se expresará la concentración de NaOH como un') + '</p>' +
+        '<h5>Parte B · % m-m de ácido cítrico monohidrato</h5>' + R`<p>Obtener al menos 6 valores para el % m-m del ácido cítrico monohidrato. Estudiar la presencia de valores anómalos según el criterio estadístico de Dixon (test Q). Promediar los valores que correspondan y calcular la desviación estándar muestral (\(s\)). Calcular el <b>CAI</b> como \(\dfrac{t_{n-1}\cdot s}{\sqrt{n}}\). Expresar el % m-m de ácido cítrico monohidrato de la muestra como un \(\mathrm{IC}_{95\%}\): [<i>% m-m promedio de ácido cítrico monohidrato</i> ± <i>CAI</i>] %. Evaluar la presencia de sesgo en la determinación, comparando el resultado obtenido con el valor de ensayo de la muestra analizada.</p>`)) +
+    sec('5', 'Evaluación', `<p>${EVAL_STD} Se tendrá en cuenta además la veracidad del % m-m de ácido cítrico obtenido en la parte B.</p>`) +
     sec('6', 'Preguntas de autocontrol', abc([
-      'La curva de titulación de la valoración de la práctica es la siguiente:' + fig('p3-curva-letras.png', 'Curva de titulación del ácido oxálico con NaOH con los puntos A a F señalados', '<b>Figura 2.</b> Curva de titulación de H₂C₂O₄ con NaOH.', 'max-width:min(100%,600px)') + '<p>Correlacione los puntos A a F con los siguientes números (una misma letra puede corresponder a más de un número):</p>' + '<div class="lpcols lpc4"><div>1. Exceso de NaOH</div><div>2. Primer punto equivalente</div><div>3. Solución buffer H₂C₂O₄ / HC₂O₄⁻</div><div>4. Solución de NaHC₂O₄</div><div>5. Solución de H₂C₂O₄</div><div>6. Solución buffer HC₂O₄⁻ / C₂O₄²⁻</div><div>7. Segundo punto equivalente</div><div>8. Solución de Na₂C₂O₄</div></div>',
-      '¿Por qué no valora hasta el primer punto equivalente?',
-      'Calcule el pH en el segundo punto equivalente (considere la especie presente en dicho punto y qué reacción sufre).',
-      R`Deducir la ecuación:` + eq(R`C_{\mathrm{NaOH}}\ \left(\frac{\mathrm{mol}}{\mathrm{L}}\right)=\frac{2\cdot m_{PP}\ (\mathrm{g})\cdot\left(\frac{\mathrm{Assay}\ (\%)}{100}\right)\left(\frac{V_{\mathrm{toma}}}{V_{\mathrm{sol},PP}}\right)}{G_b\ (\mathrm{L})\cdot MM_{PP}\ \left(\mathrm{g/mol}\right)}`),
+      'La curva de titulación de la parte A es la siguiente:' + fig('p3-curva-letras.png', 'Curva de titulación del ácido oxálico con NaOH con los puntos A a F señalados', '<b>Figura 4.</b> Curva de titulación de H₂C₂O₄ con NaOH.', 'max-width:min(100%,600px)') + '<p>Correlacione los puntos A a F con los siguientes números (una misma letra puede corresponder a más de un número):</p>' + '<div class="lpcols lpc4"><div>1. Exceso de NaOH</div><div>2. Primer punto equivalente</div><div>3. Solución buffer H₂C₂O₄ / HC₂O₄⁻</div><div>4. Solución de NaHC₂O₄</div><div>5. Solución de H₂C₂O₄</div><div>6. Solución buffer HC₂O₄⁻ / C₂O₄²⁻</div><div>7. Segundo punto equivalente</div><div>8. Solución de Na₂C₂O₄</div></div>',
+      '¿Por qué no valora hasta el primer punto equivalente en la parte A?',
+      'Calcule el pH en el segundo punto equivalente del ácido oxálico (considere la especie presente en dicho punto y qué reacción sufre).',
+      'Deducir la ecuación de la concentración de NaOH:' + eq(EQ_NAOH),
       '¿Por qué puede detectar el segundo punto equivalente con fenolftaleína?',
       '¿Qué precaución se debe tener con las soluciones patrón secundario de NaOH?',
       '¿Por qué es importante agregar sólo una gota de fenolftaleína y no una cantidad cualquiera?',
+      'Explicar la forma de la curva de valoración del ácido cítrico con NaOH. ¿Hasta qué punto equivalente valora en la parte B? ¿Por qué?',
+      'Calcule el pH teórico de una solución de ácido cítrico preparada de la misma forma en que lo realizó en la práctica, y el pH en el punto equivalente.',
+      'Justifique la elección del reactivo indicador escogido en la diagramación de la parte B.',
       '¿Cómo gestionará los desechos de esta práctica?',
-      'En caso de no contar con H₂C₂O₄·2H₂O, ¿con qué otros patrones primarios se podría realizar esta valoración?']))
+      'En caso de no contar con H₂C₂O₄·2H₂O, ¿con qué otros patrones primarios se podría realizar la parte A?']))
 };
 
 /* ================= PRÁCTICA 4 ================= */
 P[4] = {
-  titulo: 'Determinación del % m-m de una muestra de ácido cítrico monohidrato',
-  html:
-    sec('1', 'Objetivos del práctico', ul(['Determinar el % m-m de ácido cítrico monohidrato de una muestra por medio de una hidrovolumetría ácido-base, utilizando la disolución de NaOH 0,1 M valorada la clase práctica anterior.', 'Comparar el % m-m obtenido con el declarado por el fabricante (Assay) y evaluar la veracidad de la determinación.'])) +
-    sec('2', 'Conocimientos teóricos requeridos', ul(['Teoría de la disociación electrolítica y definiciones de ácidos y bases.', 'Valoraciones ácido-base.', 'Curvas de titulación en valoraciones ácido débil – base fuerte.', 'Indicadores ácido-base (monocromáticos, dicromáticos, rango de viraje).', 'Cálculos de pH (ácidos fuertes, ácidos débiles, hidrólisis de sales).', 'Errores sistemáticos en hidrovolumetrías: sesgo.'])) +
-    sec('3', 'Conocimientos prácticos requeridos', ul(['Correcta utilización del material volumétrico (matraz aforado, pipeta aforada, bureta).', 'Correcta utilización de la balanza analítica.', 'Manejo seguro de la solución concentrada de NaOH.'])) +
-    sec('4', 'Parte experimental · Lineamientos generales',
-      sub('4.1', 'Materiales y reactivos', mr(['Matraces aforados de 50,00 y 100,00 mL', 'Pipetas aforadas de 5,00 y 10,00 mL', 'Bureta de 10,00 mL', 'Materiales accesorios utilizados en las prácticas anteriores'], ['Disolución de NaOH 0,1 M patrón secundario (valorada en la clase anterior)', 'Ácido cítrico monohidrato (C₆H₈O₇·H₂O, MM: 210,14 g/mol)', 'Indicadores ácido-base'])) +
-      sub('4.2', 'Diagramación de la práctica', '<p>Sabiendo que la curva de valoración del ácido cítrico (ácido débil triprótico cuyos pK son 3,08, 4,74 y 5,40) con una base fuerte es la siguiente:</p><div class="lpcols lpc2">' + fig('p4-citrico.png', 'Estructura del ácido cítrico', '<b>Figura 1.</b> Estructura del ácido cítrico.', 'max-width:min(100%,200px);background:#fff;padding:6px;border-radius:8px') + fig('p4-curva.jpg', 'Curva de valoración del ácido cítrico con una base fuerte', '<b>Figura 2.</b> Curva de valoración del ácido cítrico con base fuerte.', 'max-width:100%') + '</div>' + ul(['Plantear la reacción de valoración del ácido cítrico con NaOH.', 'Determinar la cantidad de muestra a tomar para obtener un gasto de 8 mL.', 'Proponer un indicador ácido-base adecuado para la detección del punto final.', 'Deducir la ecuación que relaciona el % m-m del ácido cítrico monohidrato con los parámetros experimentales de la práctica.'])) +
-      sub('4.3', 'Procedimiento', ol([
-        'Buscar su disolución patrón secundario de NaOH, valorada en la clase anterior.',
-        'Colocar la disolución patrón de NaOH en la bureta, previamente enjuagada con una porción de la misma.',
-        'Colocar en un matraz Erlenmeyer de 100 mL la cantidad calculada de muestra (toma en masa o en volumen).',
-        'Agregar 10 mL de agua destilada en el matraz Erlenmeyer.',
-        'Agregar el indicador escogido al matraz Erlenmeyer (la cantidad será indicada por el docente).',
-        'Valorar hasta el viraje del indicador. Anotar el gasto de bureta (realizar la corrección del mismo con el tramo correspondiente).',
-        'Calcular el % m-m de ácido cítrico monohidrato de la muestra con la ecuación deducida en la diagramación.'])) +
-      sub('4.4', 'Tratamiento estadístico de datos', R`<p>Obtener al menos 6 valores para el % m-m del ácido cítrico monohidrato. Estudiar la presencia de valores anómalos según el criterio estadístico de Dixon (test Q). Promediar los valores que correspondan y calcular la desviación estándar muestral (\(s\)). Calcular el <b>CAI</b> como \(\dfrac{t_{n-1}\cdot s}{\sqrt{n}}\). Expresar el % m-m de ácido cítrico monohidrato de la muestra como un \(\mathrm{IC}_{95\%}\): [<i>% m-m promedio de ácido cítrico monohidrato</i> ± <i>CAI</i>] %. Evaluar la presencia de sesgo en la determinación, comparando el resultado obtenido con el valor de ensayo de la muestra analizada.</p>`)) +
-    sec('5', 'Evaluación', '<p>Se evaluará el desempeño global en el laboratorio, la manipulación correcta y segura de los materiales y los reactivos, la correcta disposición y gestión de residuos generados. Se tendrá en cuenta la veracidad y precisión de los resultados obtenidos, y la correcta elaboración del informe.</p>') +
-    sec('6', 'Preguntas de autocontrol', abc(['Explicar la forma de la curva de valoración del ácido cítrico con NaOH.', '¿Hasta qué punto equivalente valora en esta práctica? ¿Por qué?', 'Calcule el pH teórico de una solución de ácido cítrico preparada de la misma forma en que lo realizó en la práctica.', 'Calcule el pH en el punto equivalente.', 'Justifique la elección del reactivo indicador escogido en la diagramación.']))
-};
-
-/* ================= PRÁCTICA 5 ================= */
-P[5] = {
   titulo: 'Determinación de alcalinidad de una muestra de sales básicas',
   html:
     sec('1', 'Objetivos del práctico', ul(['Determinar la concentración molar de NaHCO₃ y Na₂CO₃ en una solución problema por medio de titulación con HCl 0,125 M.'])) +
@@ -180,8 +172,8 @@ P[5] = {
       'Busque reactivos indicadores alternativos para la detección de los puntos equivalentes.']))
 };
 
-/* ================= PRÁCTICA 6 ================= */
-P[6] = {
+/* ================= PRÁCTICA 5 ================= */
+P[5] = {
   titulo: 'Determinación complejométrica del % m-m de NiSO₄·6H₂O en una muestra',
   html:
     sec('1', 'Objetivos del práctico', ul(['Determinación del % m-m de NiSO₄·6H₂O en una muestra por medio de una retrovaloración con EDTA / MgSO₄·7H₂O.', 'Comparar el % m-m obtenido con el declarado por el fabricante (Assay) y evaluar la veracidad de la determinación.'])) +
@@ -213,8 +205,8 @@ P[6] = {
       R`Sin consultar tablas de \(K_f\) para los complejos metal-EDTA, y en virtud de lo que hará en la práctica, razone y deduzca qué complejo es más estable al pH de trabajo: MgY²⁻ o NiY²⁻.`]))
 };
 
-/* ================= PRÁCTICA 7 ================= */
-P[7] = {
+/* ================= PRÁCTICA 6 ================= */
+P[6] = {
   titulo: 'Valoración de una solución de H₂O₂ con KMnO₄ previamente estandarizado',
   html:
     sec('1', 'Objetivos del práctico', ul(['Valorar una disolución de KMnO₄ de concentración aproximada 0,02 M.', 'Utilizando la disolución previamente estandarizada, determinar la concentración de una solución problema de H₂O₂ (peróxido de hidrógeno de uso tópico, aproximadamente 10 volúmenes).', 'Verificar el cumplimiento de las especificaciones de la USP para el producto analizado.'])) +
