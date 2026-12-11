@@ -9,8 +9,10 @@ La página (`index.html`) incluye:
 - El régimen de evaluación y de aprobación del curso práctico.
 - Una calculadora de nota final.
 - Los contenidos teóricos y prácticos del programa, y las pautas de laboratorio.
+- Cuatro menús principales: Generalidades, Teórico, Práctico y Trabajos especiales.
+- En el menú Teórico, la clase proyectable *Teórico 1 · Principios de la Química Analítica* (53 diapositivas, con ecuaciones en LaTeX y preguntas de autoevaluación). Sus archivos están en `clases/`.
 
-Es un solo archivo HTML, sin dependencias para instalar. Para verlo, abrí `index.html` en el navegador o publicalo con GitHub Pages.
+La página es `index.html`; las clases proyectables cargan sus diapositivas e imágenes desde la carpeta `clases/`, que debe quedar junto a ella. Para verla, abrí `index.html` en el navegador o publicalo con GitHub Pages.
 
 ## Pendiente
 
