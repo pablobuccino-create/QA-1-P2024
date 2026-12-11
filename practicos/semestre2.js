@@ -203,7 +203,7 @@ P[15] = {
       eq(R`2\,\mathrm{Fe^{3+}}+2\,\mathrm{NH_2OH}+2\,\mathrm{OH^-}\rightarrow 2\,\mathrm{Fe^{2+}}+\mathrm{N_2}+4\,\mathrm{H_2O}`)) +
     sec('3', 'Parte experimental',
       mr(['Pipetas aforadas de 1, 2, 3 y 5 mL.', 'Buretas de 10,00 mL.', 'Matraces aforados de 25, 50 y 100 mL.', 'Cubetas de plástico de 10 mm.'], ['Agua destilada (ISO grado 2).', 'Sal de Mohr, patrón primario.', '1,10-fenantrolina monohidrato.', 'Ácido acético glacial.', 'NaOH p.a.', 'H<sub>2</sub>SO<sub>4</sub> concentrado.', 'Clorhidrato de hidroxilamina (> 99 %).']) +
-      '<p><b>Muestra:</b> «Ferrosterol», 125 mg/mL de FeSO<sub>4</sub>·7H<sub>2</sub>O.</p><p><b>Instrumentos:</b> espectrómetros UV/Vis de simple haz, con lámparas de deuterio y tungsteno.</p>' +
+      '<p><b>Muestra:</b> «<a href="https://tienda.farmashop.com.uy/ferrosterol-gotas-20-ml.html" target="_blank" rel="noopener">Ferrosterol</a>», 125 mg/mL de FeSO<sub>4</sub>·7H<sub>2</sub>O.</p><p><b>Instrumentos:</b> espectrómetros UV/Vis de simple haz, con lámparas de deuterio y tungsteno.</p>' +
       sub('3.1', 'Soluciones auxiliares', ul([
         R`<b>Buffer acetato pH 4, 1,2 M:</b> a partir de ácido acético glacial (60 g/mol; d = 1,05 g/mL) y NaOH (40 g/mol), con volumen final de 500 mL, ajustado a pH 4,0 con NaOH 4,0 M o H<sub>2</sub>SO<sub>4</sub> concentrado. <i>Son sustancias altamente corrosivas: maximizar las medidas de seguridad.</i>`,
         '<b>Clorhidrato de hidroxilamina 100 g/L:</b> 1 g en 10 mL de agua bidestilada.',
