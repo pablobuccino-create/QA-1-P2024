@@ -107,6 +107,10 @@ body.dko{overflow:hidden}
 .dks .svgfig .ct.w,.dks .svgfig .lg.on{fill:var(--ink)}
 .dks .cover{background:linear-gradient(120deg,var(--bg) 55%,light-dark(#fbe9f0,#2a1a24))}.dks .cover em{color:var(--pk)}
 .dki b{color:var(--pk)}
+.dks .tbl.big{font-size:2.1cqw}.dks .tbl.big td,.dks .tbl.big th{padding:.8cqw 1.3cqw}.dks .tbl.num td,.dks .tbl.num th{text-align:center}.dks .tbl.xs2{font-size:1.6cqw}.dks .tbl.xs2 td,.dks .tbl.xs2 th{padding:.28cqw .9cqw}.dks .tbl.xs3{font-size:1.4cqw}.dks .tbl.xs3 td,.dks .tbl.xs3 th{padding:.2cqw .8cqw}.dks .tbl.sm2{font-size:1.75cqw}.dks .tbl.sm2 td,.dks .tbl.sm2 th{padding:.4cqw 1cqw}.dks .tbl tr.h1 td{background:var(--fp)!important}.dks .tbl tr.h2 td{background:var(--fs)!important}
+.dks .tbl.cmp2{font-size:1.75cqw}.dks .tbl.cmp2 th,.dks .tbl.cmp2 td{text-align:center;vertical-align:middle;padding:.6cqw .8cqw}.dks .tbl.cmp2 th.gc{background:var(--fs)}.dks .tbl.cmp2 tr.sym td{font-size:2.3cqw;background:var(--lab)}.dks .ar2{display:flex;justify-content:space-between;gap:2cqw;margin-top:1.6cqw;font-size:1.8cqw;font-weight:600}.dks .ar2 span{background:var(--fb);border-radius:1cqw;padding:.5cqw 1.4cqw}
+.dks .ol{margin:0;padding-left:3cqw;font-size:2.1cqw}.dks .ol>li{padding:.45cqw 0}.dks .ol>li::marker{color:var(--pk);font-weight:700}.dks .ol.sm{font-size:1.9cqw}
+
 
 @media print{.dk{display:none!important}}
 </style>
@@ -401,6 +405,7 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
   <h2>Teórico</h2>
   <p class="lead">Las clases teóricas del curso.</p>
   <div class="dkcard"><div><h3>Teórico 1 · Principios de la Química Analítica</h3><p>Donde se cuenta qué es la química analítica y para qué sirve; cómo distinguir la muestra, el analito y la matriz; en qué se diferencian una técnica, un método y un protocolo; qué etapas componen el proceso analítico; y cómo se mide y se expresa una concentración, desde las magnitudes y las unidades del SI hasta la molaridad y la normalidad.</p></div><button type="button" class="dkbtn" id="dk-open-t1">Proyectar clase</button></div>
+  <div class="dkcard"><div><h3>Teórico 2 · Errores y tratamiento estadístico de datos</h3><p>Donde se cuenta por qué toda medición lleva consigo un error y cómo se distinguen los errores groseros, sistemáticos y aleatorios; qué significan la veracidad, la precisión y la exactitud y cómo se cuantifican con el sesgo, la desviación estándar y la incertidumbre; cómo se expresa un resultado con su intervalo de confianza; cuándo un dato debe considerarse anómalo y cuándo los valores pueden promediarse; y cómo se escriben los resultados finales con las cifras significativas y el redondeo correctos.</p></div><button type="button" class="dkbtn" id="dk-open-t2">Proyectar clase</button></div>
 </div></section>
 </div>
 
@@ -564,8 +569,8 @@ route();
 /* Visor de clases */
 {
 const $=id=>document.getElementById(id),dk=$('dk'),sl=$('dksl'),ix=$('dki');
-let C=null,n=0,lastHash='menu-teorico';
-const loadJS=src=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES.t1)return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+let C=null,n=0,K='t1',lastHash='menu-teorico';const CL={t1:{f:'clases/teorico1.js',l:'Teórico 1'},t2:{f:'clases/teorico2.js',l:'Teórico 2'}};
+const loadJS=k=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES[k])return ok();const s=document.createElement('script');s.src=CL[k].f;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const tex=el=>{const go=()=>window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([el]).then(()=>fit()).catch(()=>{});if(window.MathJax&&MathJax.typesetPromise)go();else{let k=0;const t=setInterval(()=>{if(window.MathJax&&MathJax.typesetPromise){clearInterval(t);go()}else if(++k>60)clearInterval(t)},250)}};
 const fit=()=>{
   if(dk.hidden||!C)return;const s=C.slides[n],sb=sl.querySelector('.sb'),bi=sl.querySelector('.sbi');if(!sb||!bi)return;
@@ -581,21 +586,21 @@ window.__dkFit=fit;window.addEventListener('resize',fit);
 const render=()=>{
   const s=C.slides[n];ix.hidden=true;
   sl.className='sl'+(s.cover?' cv':'');
-  sl.innerHTML='<div class="sk">'+(s.sec||'')+'</div><h2 class="st">'+s.t+'</h2><div class="sb"><div class="sbi'+(s.fit===0||s.cover?' fl':'')+'">'+s.h+'</div></div><div class="sf"><span>Química Analítica I · Teórico 1</span><span>'+(n+1)+' / '+C.slides.length+'</span></div>';
+  sl.innerHTML='<div class="sk">'+(s.sec||'')+'</div><h2 class="st">'+s.t+'</h2><div class="sb"><div class="sbi'+(s.fit===0||s.cover?' fl':'')+'">'+s.h+'</div></div><div class="sf"><span>Química Analítica I · '+CL[K].l+'</span><span>'+(n+1)+' / '+C.slides.length+'</span></div>';
   $('dk-n').textContent=(n+1)+' / '+C.slides.length;$('dk-pg').style.width=((n+1)/C.slides.length*100)+'%';
   sl.querySelectorAll('.rv').forEach(b=>b.addEventListener('click',()=>{const r=$(b.dataset.rv),o=r.hidden;r.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Ocultar respuestas':'Mostrar respuestas'}));
   sl.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ex=g.parentNode.querySelector('.xp'),good=b.dataset.ok=='1';g.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.ok=='1')o.classList.add('good');else if(o===b)o.classList.add('bad');else o.classList.add('dim')});ex.querySelector('.rs2').textContent=good?'¡Correcto!':'No es esa.';ex.classList.add('on')}));
   tex(sl);fit();sl.querySelectorAll('img').forEach(i=>i.addEventListener('load',fit));
-  try{history.replaceState(null,'','#clase-t1-'+(n+1))}catch(e){}
+  try{history.replaceState(null,'','#clase-'+K+'-'+(n+1))}catch(e){}
 };
 const go=i=>{n=Math.max(0,Math.min(C.slides.length-1,i));render()};
 const buildIx=()=>{ix.innerHTML='<h3>'+C.titulo+'</h3><ol>'+C.slides.map((s,i)=>'<li><button type="button" data-i="'+i+'" class="'+(i==n?'cur':'')+'"><b>'+(i+1)+'</b><span>'+s.t+'</span></button></li>').join('')+'</ol>';ix.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)))};
-const open=async i=>{
-  try{await loadJS('clases/teorico1.js')}catch(e){return}
-  C=window.CLASES.t1;if(dk.hidden){document.body.classList.add('dko');dk.hidden=false}go(i||0);$('dk-x').focus();
+const open=async(k,i)=>{
+  try{await loadJS(k)}catch(e){return}
+  K=k;C=window.CLASES[k];if(dk.hidden){document.body.classList.add('dko');dk.hidden=false}go(i||0);$('dk-x').focus();
 };
 const close=()=>{if(dk.hidden)return;dk.hidden=true;document.body.classList.remove('dko');try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}if(location.hash.startsWith('#clase-'))location.hash='menu-teorico'};
-$('dk-open-t1').addEventListener('click',()=>{location.hash='clase-t1-1'});
+$('dk-open-t1').addEventListener('click',()=>{location.hash='clase-t1-1'});$('dk-open-t2').addEventListener('click',()=>{location.hash='clase-t2-1'});
 $('dk-x').addEventListener('click',close);$('dk-p').addEventListener('click',()=>go(n-1));$('dk-nx').addEventListener('click',()=>go(n+1));
 $('dk-i').addEventListener('click',()=>{if(ix.hidden){buildIx();ix.hidden=false}else ix.hidden=true});
 const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():dk.requestFullscreen&&dk.requestFullscreen().catch(()=>{})}catch(e){}};
@@ -603,7 +608,7 @@ $('dk-f').addEventListener('click',fs);
 document.addEventListener('keydown',e=>{if(dk.hidden)return;const k=e.key;
   if(k=='ArrowRight'||k=='PageDown'||k==' '){e.preventDefault();go(n+1)}else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();go(n-1)}else if(k=='Home'){go(0)}else if(k=='End'){go(C.slides.length-1)}else if(k=='f'||k=='F')fs();else if(k=='Escape'&&!document.fullscreenElement){if(!ix.hidden)ix.hidden=true;else close()}});
 let x0=null;$('dks').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('dks').addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(n+(d<0?1:-1));x0=null});
-window.__dkRoute=()=>{const m=/^clase-t1-(\d+)$/.exec(location.hash.slice(1));if(m){open(+m[1]-1);return true}if(!dk.hidden){dk.hidden=true;document.body.classList.remove('dko')}return false};
+window.__dkRoute=()=>{const m=/^clase-(t[12])-(\d+)$/.exec(location.hash.slice(1));if(m){open(m[1],+m[2]-1);return true}if(!dk.hidden){dk.hidden=true;document.body.classList.remove('dko')}return false};
 if(/^#clase-/.test(location.hash))window.dispatchEvent(new Event('hashchange'));
 }
 </script>
