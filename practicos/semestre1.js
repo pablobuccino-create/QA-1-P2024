@@ -241,4 +241,52 @@ P[6] = {
       R`Calcular el \(\Delta E^0\) para la reacción entre el KMnO₄ y el H₂O₂.`,
       'Si el H₂O₂ usualmente se utiliza como <b>oxidante</b>, ¿por qué en esta instancia actúa como <b>reductor</b>?']))
 };
+
+/* ================= PRÁCTICA 7 · Yodopovidona ================= */
+P[7] = {
+  titulo: 'Valoración de una solución de I₂ de uso tópico (yodopovidona)',
+  html:
+    sec('1', 'Objetivos del práctico', ul(['Preparación de una solución de Na₂S₂O₃ de concentración aproximada 0,05 M y valoración de la misma por yodometría, utilizando KIO₃ patrón primario / KI.', 'Valoración de una solución problema de I₂ con la solución valorada de Na₂S₂O₃.', 'Verificar el cumplimiento de las especificaciones de la USP para el producto analizado.'])) +
+    sec('2', 'Conocimientos teóricos requeridos', ul(['Teórico Redox Parte II (yodi- y yodometrías) y bibliografía asociada (Skoog, Harris, etc.).'])) +
+    sec('3', 'Parte experimental',
+      sub('3.1', 'Diagramación de la práctica',
+        '<h5>Preparación de la solución de Na₂S₂O₃</h5><p>Calcular la masa de Na₂S₂O₃·5H₂O (248,19 g/mol) necesaria para preparar 100,00 mL de solución 0,05 M.</p>' +
+        '<h5>Valoración de la solución de Na₂S₂O₃</h5><p>Se valorará la solución de Na₂S₂O₃ con KIO₃ / KI. Sabiendo que la relación molar entre KIO₃ y Na₂S₂O₃ es:</p>' + eq(R`\frac{n_{\mathrm{yodato}}}{1}=\frac{n_{\mathrm{tiosulfato}}}{6}`) + '<p>determinar la masa necesaria de KIO₃ (214,00 g/mol) para obtener un gasto de bureta de 8 mL.</p><p class="lpsrc">Tener en cuenta que para esta práctica se utilizará un exceso de KI y medio ácido dado por H₂SO₄ 4 M. Además, se utilizará solución de almidón como indicador del punto final.</p>' +
+        '<h5>Valoración de la solución problema de I₂ con la solución estandarizada de Na₂S₂O₃</h5><p>Calcular el volumen de toma de solución problema de I₂ (concentración aproximada 1 % p-v de I₂) para obtener un gasto de 8,0 mL.</p>') +
+      sub('3.2', 'Tratamiento estadístico de datos', R`<p>Se promediarán al menos 3 valores cuyo coeficiente de variación sea menor a 1 %. Calcular con dichos valores la desviación estándar muestral (\(s\)) y el <b>CAI</b>, y expresar el resultado como un \(\mathrm{IC}_{95\%}\).</p>`)) +
+    sec('4', 'Preguntas de autocontrol', abc([
+      '¿Qué es el anión triyoduro? ¿Es lo mismo que yoduro? ¿Cómo se forma?',
+      '¿Qué es una YODI-metría? ¿Qué es una YODO-metría?',
+      'Mencione cómo se prepara y se conserva una solución de I₂.',
+      'Escriba todas las reacciones químicas involucradas en la valoración del Na₂S₂O₃ con KIO₃ / KI y deduzca la relación estequiométrica entre n (yodato) y n (tiosulfato).',
+      'Exprese la C (Na₂S₂O₃) en función del G<sub>b</sub> y de la masa de KIO₃ empleada.',
+      'Imagine que el laboratorio no cuenta con KIO₃. ¿Hay alternativas químicas para realizar la presente práctica?',
+      'Calcule cuál es la masa mínima de KI necesaria durante la valoración del Na₂S₂O₃.',
+      '¿Es la reacción entre I₂ y Na₂S₂O₃ adecuada para ser utilizada en una valoración? Justifique calculando su K<sub>eq</sub>.',
+      'Escriba la reacción química correspondiente a la valoración de la muestra problema (considere al I₂ como analito, no a la yodopovidona).',
+      '¿Qué indicador usa en la práctica? ¿Por qué se usa dicho indicador? ¿En qué momento lo agrega?']))
+};
+
+/* ================= PRÁCTICA 10 · KBr por retro-Volhard ================= */
+P[10] = {
+  titulo: 'Determinación del % m-m de una muestra de KBr',
+  html:
+    sec('1', 'Objetivos del práctico', ul(['Aplicación del método de Volhard para la determinación del % m-m de una muestra de KBr.'])) +
+    sec('2', 'Conocimientos teóricos requeridos', ul(['Teórico Argentometrías, métodos de Volhard, Mohr y Fajans, y bibliografía asociada (Skoog, Harris, etc.).'])) +
+    sec('3', 'Parte experimental',
+      '<p>Sabiendo que la muestra posee aproximadamente un 100 % m-m de KBr y que además:</p>' + ul(['Se cuenta con una solución de AgNO₃ 0,1 M.', 'Se cuenta con una solución valorada de KSCN 0,12500 M.']) +
+      '<p>Determinar:</p>' + ul(['El volumen de solución de AgNO₃ a agregar en el blanco para obtener un gasto de solución valorada de KSCN de 8,00 mL.', 'La toma de la muestra problema a agregar en la retrovaloración, para obtener un gasto de solución de KSCN de 2,00 mL.']) +
+      '<p class="note"><i>Nota:</i> se utilizarán 2 mL de HNO₃ 1:2 por cada valoración. Para la detección del punto final se utilizará una solución recién preparada de Fe(NO₃)₃ 0,5 M (0,5 mL).</p>' +
+      sub('3.1', 'Tratamiento estadístico de datos', R`<p>Se analizará la presencia de valores anómalos por medio del test de Dixon y se promediarán aquellos que cumplan H<sub>0</sub> para dicho test estadístico. Con el promedio y la desviación estándar muestral (\(s\)) se calculará el <b>CAI</b> y se expresará el resultado como un \(\mathrm{IC}_{95\%}\).</p>`)) +
+    sec('4', 'Preguntas de autocontrol', abc([
+      'Defina valoración de precipitación. Defina argentometría.',
+      '¿Cómo se define K<sub>ps</sub>? ¿La K<sub>ps</sub> está relacionada con la solubilidad de un compuesto iónico?',
+      '¿Es posible aplicar la metodología de la clase de hoy para valorar una solución problema de NaCl de igual concentración? En caso contrario, proponga alternativas.',
+      '¿En qué se basa la detección del punto final en la práctica de hoy?',
+      '¿Qué otras formas conoce para detectar el punto final en una argentometría?',
+      '¿Cuál es la solubilidad de AgSCN a 25 °C? ¿Y la del AgBr?',
+      '¿Cómo prepararía una solución valorada de KSCN? ¿Y una solución valorada de AgNO₃?',
+      'Calcular el pAg en el punto equivalente del blanco de la clase de hoy.',
+      'Proponga dos maneras de dosificar las siguientes especies: MgCl₂, HBr, FeCl₂, NH₄SCN, Na₂C₂O₄, Na₂S, K₂CO₃.']))
+};
 })();
