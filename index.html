@@ -614,7 +614,7 @@ route();
 /* Protocolos de las prácticas: una página por práctica (#lab-1 … #lab-7, #lab-tablas) */
 {
 const pv=document.getElementById('pv'),ORD=['1','2','3','4','5','6','7','10','11','12','14','15','16','tablas'];
-const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261211w';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261211x';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const tex=el=>{let t=0;const go=()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});else if(t++<60)setTimeout(go,250)};go()};
 window.__openLab=async k=>{
   pv.hidden=false;pv.innerHTML='<div class="wrap lp"><p class="lpk">Cargando…</p></div>';
@@ -634,7 +634,7 @@ if(/^#lab-/.test(location.hash))window.dispatchEvent(new Event('hashchange'));
 {
 const $=id=>document.getElementById(id),dk=$('dk'),sl=$('dksl'),ix=$('dki');
 let C=null,n=0,K='t1',lastHash='menu-teorico';const CL={t1:{f:'clases/teorico1.js',l:'Teórico 1'},t2:{f:'clases/teorico2.js',l:'Teórico 2'},g1:{f:'clases/guia.js',l:'Guía de repaso'},p1:{f:'clases/lab.js',l:'El Laboratorio'}};
-const loadJS=k=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES[k])return ok();const s=document.createElement('script');s.src=CL[k].f+'?v=20261211w';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const loadJS=k=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES[k])return ok();const s=document.createElement('script');s.src=CL[k].f+'?v=20261211x';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const tex=el=>{const go=()=>window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([el]).then(()=>fit()).catch(()=>{});if(window.MathJax&&MathJax.typesetPromise)go();else{let k=0;const t=setInterval(()=>{if(window.MathJax&&MathJax.typesetPromise){clearInterval(t);go()}else if(++k>60)clearInterval(t)},250)}};
 const fit=()=>{
   if(dk.hidden||!C)return;const s=C.slides[n],sb=sl.querySelector('.sb'),bi=sl.querySelector('.sbi');if(!sb||!bi)return;

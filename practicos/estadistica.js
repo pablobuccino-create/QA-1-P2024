@@ -135,19 +135,22 @@ s(9, 'HCl con NaOH (0,10523 ± 0,00054) M',
       R`Con las 5 determinaciones restantes: \(\bar{c}=0{,}08397\ \mathrm{M}\), \(s=0{,}00094\ \mathrm{M}\) (CV = 1,1 %); \(\mathrm{CAI}=\dfrac{2{,}78\times0{,}00094}{\sqrt{5}}=0{,}0012\ \mathrm{M}\). Resultado: \([\mathrm{HCl}]=(0{,}0840\pm0{,}0012)\ \mathrm{M}\) (componente aleatorio, 95 %). La incertidumbre de la concentración del NaOH (0,5 % relativo) es una componente sistemática que no se incluye en este intervalo.`])) +
 
 s(10, 'Analito A con σ<sub>R</sub> conocida',
-  `<p>Al conocerse σ<sub>R</sub>, se evalúa cuán lejos está cada valor del promedio, medido en unidades de σ<sub>R</sub>. <b>Criterio adoptado:</b> un valor es promediable si |<i>x</i><sub>i</sub> − <i>x̄</i>| ≤ 1,96 σ<sub>R</sub> (95 %); si alguno no cumple, se descarta el más alejado, se recalcula el promedio y se repite.</p>` +
-  tbl(['Ronda', 'Valores incluidos', '<i>x̄</i> (M)', 'Valor más alejado, (<i>x</i> − <i>x̄</i>)/σ<sub>R</sub>', 'Decisión'], [
-    ['1', '5 valores', '0,153272', '0,152222 (−4,2)', 'se descarta'],
-    ['2', '4 valores', '0,153535', '0,152640 (−3,6)', 'se descarta'],
-    ['3', '3 valores', '0,153833', '0,154212 (+1,5)', 'todos ≤ 1,96']]) +
-  ab(['Son promediables: <b>0,153642; 0,153644 y 0,154212 mol/L</b>. Se descartan 0,152222 y 0,152640 mol/L.',
-      R`Con σ conocida: \(\mathrm{CAI}=\dfrac{1{,}96\,\sigma_R}{\sqrt{n}}=\dfrac{1{,}96\times0{,}00025}{\sqrt{3}}=0{,}00028\ \mathrm{M}\). Resultado: \([\mathrm{A}]=(0{,}15383\pm0{,}00028)\ \mathrm{M}\) (95 %).`]) +
+  `<p>Con σ<sub>R</sub> conocida, el <b>criterio de concordancia</b> es que dos resultados son concordantes (promediables) si su diferencia no supera 2,8 σ<sub>R</sub> (2,8 = 1,96·√2). Con σ<sub>R</sub> = 0,00025 M:</p>` +
+  eq(R`|x_i-x_j|\le2{,}8\,\sigma_R=2{,}8\times0{,}00025=0{,}00070\ \mathrm{M}`) +
+  `<p>Valores ordenados: 0,152222; 0,152640; 0,153642; 0,153644; 0,154212.</p>` +
+  tbl(['Grupo de valores', 'Diferencia máxima (M)', 'Comparación con 0,00070 M', 'Concordantes'], [
+    ['0,153642; 0,153644; 0,154212', '0,000570', '≤ 0,00070', 'sí'],
+    ['0,152222; 0,152640', '0,000418', '≤ 0,00070', 'sí (grupo menor)'],
+    ['0,152640 con 0,153642', '0,001002', '&gt; 0,00070', 'no'],
+    ['0,152222 con 0,153642', '0,001420', '&gt; 0,00070', 'no']]) +
+  ab(['Son promediables los <b>tres valores concordantes entre sí: 0,153642; 0,153644 y 0,154212 mol/L</b> (el mayor conjunto cuyas diferencias son ≤ 2,8 σ<sub>R</sub>). Se descartan 0,152222 y 0,152640 mol/L, que no concuerdan con ellos.',
+      R`\(\bar{x}=0{,}153833\ \mathrm{M}\). Con σ conocida: \(\mathrm{CAI}=\dfrac{1{,}96\,\sigma_R}{\sqrt{n}}=\dfrac{1{,}96\times0{,}00025}{\sqrt{3}}=0{,}00028\ \mathrm{M}\). Resultado: \([\mathrm{A}]=(0{,}15383\pm0{,}00028)\ \mathrm{M}\) (95 %).`]) +
   xl('<code>=CONFIANZA.NORM(0,05; 0,00025; 3)</code> da el CAI con σ conocida.')) +
 
 s(11, 'HCl valorado con Na<sub>2</sub>CO<sub>3</sub>',
   R`<p>Reacción: \(\mathrm{Na_2CO_3}+2\,\mathrm{HCl}\rightarrow2\,\mathrm{NaCl}+\mathrm{H_2CO_3}\), de modo que \(c_{\mathrm{HCl}}=\dfrac{2\,m_{\mathrm{Na_2CO_3}}}{M\,\cdot\,G}\), con \(M=105{,}99\ \mathrm{g/mol}\).</p>` +
   tbl(['Determinación', 'm (g)', 'G (mL)', '<i>c</i><sub>HCl</sub> (M)'], [['1', '0,1031', '8,55', '0,22754'], ['2', '0,1122', '9,00', '0,23524'], ['3', '0,1054', '8,55', '0,23262'], ['4', '0,0998', '8,40', '0,22419'], ['5', '0,1022', '8,50', '0,22688'], ['6', '0,1083', '8,50', '0,24042']]) +
-  ab([R`<b>σ<sub>R</sub> = 0,0003 M.</b> Se aplica el mismo criterio que en el ejercicio 10 (|<i>x</i> − <i>x̄</i>| ≤ 1,96 σ<sub>R</sub>, descartando de a uno el más alejado). Se descartan, en este orden, 0,24042; 0,23524; 0,23262 y 0,22419 M. Quedan 0,22754 y 0,22688 M: \(\bar{c}=0{,}22721\ \mathrm{M}\), \(\mathrm{CAI}=\dfrac{1{,}96\times0{,}0003}{\sqrt{2}}=0{,}00042\ \mathrm{M}\). Resultado: \([\mathrm{HCl}]=(0{,}2272\pm0{,}0004)\ \mathrm{M}\). Como la dispersión de los datos (CV = 2,6 %) es mucho mayor que la que se espera según σ<sub>R</sub>, casi todos los valores son descartables; esto indica que la σ<sub>R</sub> declarada es muy exigente para esta serie, y conviene repetir la determinación.`,
+  ab([R`<b>σ<sub>R</sub> = 0,0003 M.</b> Criterio de concordancia: diferencia entre resultados \(\le2{,}8\,\sigma_R=2{,}8\times0{,}0003=0{,}00084\ \mathrm{M}\). Ordenados: 0,22419; 0,22688; 0,22754; 0,23262; 0,23524; 0,24042 M. Solo concuerdan 0,22688 y 0,22754 M (diferencia 0,00066 M); al sumar cualquier otro valor la diferencia máxima supera 0,00084 M (por ejemplo, 0,22754 − 0,22419 = 0,00335 M). Quedan 2 valores: \(\bar{c}=0{,}22721\ \mathrm{M}\), \(\mathrm{CAI}=\dfrac{1{,}96\times0{,}0003}{\sqrt{2}}=0{,}00042\ \mathrm{M}\). Resultado: \([\mathrm{HCl}]=(0{,}2272\pm0{,}0004)\ \mathrm{M}\). Como la dispersión de los datos (CV = 2,6 %) es mucho mayor que la que se espera según σ<sub>R</sub>, casi todos los valores son descartables; esto indica que conviene repetir la determinación.`,
       R`<b>CV ≤ 1 %.</b> Con los 6 valores, CV = 2,6 %. Se descarta de a uno el valor más alejado del promedio hasta cumplir el criterio: 0,24042 (CV 2,0 %), 0,23524 (CV 1,5 %) y 0,23262 (CV = 0,78 %). Quedan 0,22754; 0,22419 y 0,22688 M: \(\bar{c}=0{,}22620\ \mathrm{M}\), \(s=0{,}00177\ \mathrm{M}\), \(\mathrm{CAI}=\dfrac{4{,}30\times0{,}00177}{\sqrt{3}}=0{,}0044\ \mathrm{M}\) (<i>t</i><sub>2</sub> = 4,30). Resultado: \([\mathrm{HCl}]=(0{,}2262\pm0{,}0044)\ \mathrm{M}\).`]) +
   `<p class="lpsrc">Los dos criterios de promediabilidad conducen a conjuntos distintos de datos y, por lo tanto, a resultados que difieren en la 3.ª cifra; ambos son compatibles dentro de sus incertidumbres.</p>`);
 
