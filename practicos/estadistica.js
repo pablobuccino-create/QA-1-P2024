@@ -80,9 +80,9 @@ s(4, 'Mg<sup>2+</sup> en muestra biológica',
   xl('<code>=CONFIANZA.T(0,05; DESVEST.M(rango); CONTAR(rango))</code> da directamente el CAI.')) +
 
 s(5, 'Nitrato en agua (<i>n</i> = 50)',
-  `<p>Con <i>n</i> − 1 = 49 grados de libertad se usa el valor tabulado más cercano (50 g.l.): <i>t</i> = 2,01.</p>` +
-  eq(R`\mathrm{CAI}=\dfrac{2{,}01\times0{,}004132}{\sqrt{50}}=0{,}0012\ \mathrm{ppm}`) +
-  eq(R`[\mathrm{NO_3^-}]=(3{,}9222\pm0{,}0012)\ \mathrm{ppm}\quad(95\ \%)`)) +
+  `<p>Con <i>n</i> = 50 (muestra grande) la distribución <i>t</i> se aproxima a la normal, por lo que se usa <i>z</i> = 1,96 (95 %) y <i>n</i> = 50.</p>` +
+  eq(R`\mathrm{CAI}=\dfrac{z\cdot s}{\sqrt{n}}=\dfrac{1{,}96\times0{,}004132}{\sqrt{50}}=0{,}0011\ \mathrm{ppm}`) +
+  eq(R`[\mathrm{NO_3^-}]=(3{,}9222\pm0{,}0011)\ \mathrm{ppm}\quad(95\ \%)`)) +
 
 s(6, 'Comparación de dos resultados',
   `<p>Se interpretan las incertidumbres como el semiancho de un IC al 95 %: A = (1,071 ± 0,070) % y B = (0,954 ± 0,040) %.</p>` +
