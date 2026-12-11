@@ -24,4 +24,4 @@ La página es `index.html`; las clases proyectables cargan sus diapositivas e im
 
 ## Prácticas del primer semestre
 
-En la pestaña Práctico hay una tabla con las prácticas 1 a 6; cada una tiene su página (`#lab-1` … `#lab-6`) y las tablas de consulta están aparte en `#lab-tablas`. Contenido en `practicos/`.
+En la pestaña Práctico hay una tabla con las prácticas 1 a 7, 10, 11, 12, 14 y 15; cada una tiene su página (`#lab-1` … `#lab-6`) y las tablas de consulta están aparte en `#lab-tablas`. Contenido en `practicos/`.
