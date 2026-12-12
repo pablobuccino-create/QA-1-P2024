@@ -54,7 +54,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 .cover{display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 6cqw;background:linear-gradient(120deg,var(--bg) 55%,var(--pinkbg))}
 .cover h1{font:800 5.4cqw/1.05 Archivo,sans-serif;margin:.5cqw 0 1.4cqw}.cover em{font-style:normal;color:var(--pink)}.ck{font:600 1.5cqw Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.cs{font:700 2.8cqw Archivo;margin:0 0 2cqw}.cl{font-size:1.8cqw;color:var(--mute);margin:.3cqw 0}.cdeco{width:28cqw;flex:none}
 .agenda{margin:0;padding-left:3cqw;columns:2;column-gap:4cqw;font-size:2cqw;line-height:1.3}.agenda li{padding:.5cqw 0;break-inside:avoid}.agenda li::marker{color:var(--pink);font-weight:700}
-.cols{display:grid;gap:3cqw}.cols.c2{grid-template-columns:1fr 1fr}.cols.c21{grid-template-columns:1.6fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.top{align-content:start}.cols>*{min-width:0}
+.cols{display:grid;gap:3cqw}.cols.c2{grid-template-columns:1fr 1fr}.cols.c21{grid-template-columns:1.6fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.top{align-content:start;border-bottom:0}.cols>*{min-width:0}
 .dks .lead{font-size:2.3cqw;margin:0 0 1.2cqw;max-width:none}.dks .lead.sm{font-size:2cqw}
 .ul{margin:0;padding-left:2.2cqw;list-style:none}.ul>li{position:relative;padding:.55cqw 0}.ul>li::before{content:"";position:absolute;left:-1.7cqw;top:1.55cqw;width:.7cqw;height:.7cqw;border-radius:50%;background:var(--pink)}.ul.big{font-size:2.5cqw}.ul.sm{font-size:2cqw}.ul.xs{font-size:1.65cqw}.ul.xs>li{padding:.4cqw 0}.ul.xs>li::before{top:1.2cqw}.ul.in{margin-top:.4cqw}.ul.in>li::before{background:var(--cob)}.ul.lh>li{padding:.35cqw 0}.ul.lh>li::before{top:1.2cqw}
 .quotes{display:grid;gap:1.8cqw}.quotes blockquote,blockquote.small{margin:0;border-left:.5cqw solid var(--pink);padding:1.2cqw 2cqw;background:var(--lab);border-radius:0 1cqw 1cqw 0;font-size:1.95cqw}.quotes cite{display:block;margin-top:.7cqw;font-size:1.5cqw;color:var(--mute);font-style:normal}blockquote.small{font-size:1.35cqw;margin-top:.8cqw;padding:.6cqw 1.4cqw}
@@ -633,7 +633,7 @@ route();
 /* Protocolos de las prácticas: una página por práctica (#lab-1 … #lab-7, #lab-tablas) */
 {
 const pv=document.getElementById('pv'),ORD=['1','2','3','4','5','6','7','10','11','12','14','15','16','17','tablas'];
-const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',17:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',calibracion:'practicos/calibracion.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261212w';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',17:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',calibracion:'practicos/calibracion.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261212x';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const tex=el=>{let t=0;const go=()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});else if(t++<60)setTimeout(go,250)};go()};
 window.__openLab=async k=>{
   pv.hidden=false;pv.innerHTML='<div class="wrap lp"><p class="lpk">Cargando…</p></div>';
@@ -667,7 +667,7 @@ window.__geo=function(seed){
 {
 const $=id=>document.getElementById(id),dk=$('dk'),sl=$('dksl'),ix=$('dki');
 let C=null,n=0,K='t1',lastHash='menu-teorico';const CL={t1:{f:'clases/teorico1.js',l:'Teórico 1'},t2:{f:'clases/teorico2.js',l:'Teórico 2'},t3:{f:'clases/teorico3.js',l:'Teórico 3'},g1:{f:'clases/guia.js',l:'Guía de repaso'},p1:{f:'clases/lab.js',l:'El Laboratorio'}};
-const loadJS=k=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES[k])return ok();const s=document.createElement('script');s.src=CL[k].f+'?v=20261212w';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const loadJS=k=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES[k])return ok();const s=document.createElement('script');s.src=CL[k].f+'?v=20261212x';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const tex=el=>{const go=()=>window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([el]).then(()=>fit()).catch(()=>{});if(window.MathJax&&MathJax.typesetPromise)go();else{let k=0;const t=setInterval(()=>{if(window.MathJax&&MathJax.typesetPromise){clearInterval(t);go()}else if(++k>60)clearInterval(t)},250)}};
 const fit=()=>{
   if(dk.hidden||!C)return;const s=C.slides[n],sb=sl.querySelector('.sb'),bi=sl.querySelector('.sbi');if(!sb||!bi)return;
