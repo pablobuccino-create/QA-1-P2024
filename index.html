@@ -227,7 +227,7 @@ nav.mm a[aria-selected=true]{background:var(--bs);border-color:var(--ink);box-sh
 
 <style>#contenidos{background:var(--lab)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px}.uni{padding-left:22px;margin:0}.uni li{padding:3px 0}.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;white-space:nowrap}.tag.i{background:var(--lab2)}.tag.g{background:var(--teabg);color:var(--tea)}.tag.e{background:var(--cobbg);color:var(--cob)}@media(max-width:900px){.two{grid-template-columns:1fr}}</style>
 <section class="band" id="contenidos"><div class="wrap">
-  <h2>Contenidos: 19 unidades teóricas y 20 actividades prácticas</h2>
+  <h2>Contenidos: 19 unidades teóricas y 17 prácticas</h2>
   <div class="two">
     <div><h3>Curso teórico</h3><ol class="uni" id="uni"></ol></div>
     <div><h3>Curso práctico</h3><div class="scroll"><table class="stack" id="tprac"><thead><tr><th class="n">N.º</th><th>Actividad</th><th>Modalidad</th></tr></thead><tbody></tbody></table></div></div>
@@ -532,7 +532,7 @@ tb.innerHTML=W.map((w,i)=>{let h='';const m=lun(w[0]).getMonth();if(m!=mm){mm=m;
 if(i==3)h='<tr class="rc"><td colspan="5">22 al 26 de marzo · Semana de Turismo, sin clases</td></tr>'+h;
 return h+`<tr class="t-${w[4]}"><td class="sem">${w[0]}</td><td class="fch">${rango(w[0])}${FER[w[0]]?'<span class="fer">'+FER[w[0]]+'</span>':''}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td><span class="pill">${esc(w[3]&&w[4]=='rp'?w[3]:TL[w[4]])}</span></td></tr>`}).join('');
 $('uni').innerHTML=U.map(u=>`<li>${esc(u)}</li>`).join('');
-$('tprac').tBodies[0].innerHTML=P.map((p,i)=>{const m=mod(i);return `<tr><td class="n">${i+1}</td><td>${esc(p)}</td><td><span class="tag ${m[0]}">${m[1]}</span></td></tr>`}).join('');
+(()=>{const seen=new Set(),rows=[];document.querySelectorAll('table.pt tbody tr').forEach(r=>{const c=r.cells,b=c[2].querySelector('b'),t=(b||c[2]).textContent.trim(),md=c[4].textContent.trim(),n=c[1].textContent.trim();if(!n&&/recuperación/i.test(t))return;if(/^Tablas de datos/i.test(t)||seen.has(t))return;seen.add(t);const k=/individual/i.test(md)&&!/revisi/i.test(t)?['i','Individual']:/grupal/i.test(md)?['g','Grupal']:/RP\d/.test(md)?['e','Revisión práctica']:['e','Ejercicios'];rows.push(`<tr><td class="n">${esc(n)}</td><td>${esc(t)}</td><td><span class="tag ${k[0]}">${k[1]}</span></td></tr>`)});$('tprac').tBodies[0].innerHTML=rows.join('')})();
 const H=document.documentElement;
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
