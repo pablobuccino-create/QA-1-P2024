@@ -653,9 +653,9 @@ if(/^#lab-/.test(location.hash))window.dispatchEvent(new Event('hashchange'));
 window.__geo=function(seed){
   let s=(seed||1)*9301+49297;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
   const C=['var(--a1)','var(--a2)','var(--fb)','var(--ft)','var(--fp)','var(--fs)','var(--a6)','var(--a4)'];
-  const T=150,L=400,N=17,m=T/64,P=[];
+  const T=150,L=333,N=11,m=T/64,P=[];
   for(let i=0;i<=N;i++){
-    const env=Math.sin(Math.PI*(0.06+0.88*i/N)),cx=14+i*(372/N)+(r()-.5)*8,h=(20+36*env*(0.7+0.3*r()))*m,w=h*(1.05+0.35*r())/m*1.0,up=i%2===0,cy=T/2+(r()-.5)*4*m;
+    const env=Math.sin(Math.PI*(0.06+0.88*i/N)),cx=14+i*((L-28)/N)+(r()-.5)*8,h=(20+36*env*(0.7+0.3*r()))*m,w=h*(1.05+0.35*r())/m*1.0,up=i%2===0,cy=T/2+(r()-.5)*4*m;
     const pts=up?[[cx-w/2,cy+h/2],[cx+w/2,cy+h/2],[cx,cy-h/2]]:[[cx-w/2,cy-h/2],[cx+w/2,cy-h/2],[cx,cy+h/2]];
     P.push([pts,C[Math.floor(r()*C.length)],.5+.35*r(),0]);
     const k=h*(0.5+0.3*r()),dx=(r()-.5)*w*.6,up2=!up,pts2=up2?[[cx+dx-k*.55/ (1) *1,cy+k/2],[cx+dx+k*.55,cy+k/2],[cx+dx,cy-k/2]]:[[cx+dx-k*.55,cy-k/2],[cx+dx+k*.55,cy-k/2],[cx+dx,cy+k/2]];
