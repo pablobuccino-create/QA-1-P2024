@@ -254,13 +254,18 @@ nav.mm a[aria-selected=true]{background:var(--bs);border-color:var(--ink);box-sh
 #tcron tbody tr:last-child td{border-bottom:0}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--k);color:var(--kc,#fff)}
 .t-e{--k:var(--c-e);--kc:light-dark(#1e3b17,#dff3d6)}.t-ind{--k:var(--c-ind)}.t-gru{--k:var(--c-gru)}.t-rec{--k:var(--c-rec);--kc:#3a3000}.t-rp{--k:var(--c-rp)}.t-te{--k:var(--c-te)}
+#tcron tbody tr.sp td{font-weight:600;text-align:center;color:var(--ink);background:var(--spc)}#tcron tbody tr.sp td.fch{font-weight:400;color:var(--mute)}#tcron tbody tr.sp td.sem{border-left:6px solid var(--spk);color:var(--mute)}
+.sp-p{--spc:light-dark(#fbe9d0,#4a3a22);--spk:#e0a030}.sp-x{--spc:light-dark(#d9ead3,#2c4a25);--spk:#5aa05a}.sp-r{--spc:light-dark(#b9d6dd,#2f4f58);--spk:#4f93a6}.sp-q{--spc:light-dark(#dcd3f3,#443a72);--spk:#7d63c0}.sp-l{--spc:light-dark(#fff2cc,#4a4222);--spk:#d9b93c}
+#tcron tbody tr.sm td{background:var(--ink);color:var(--bg);font-family:Archivo,sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;padding-block:8px}
+.des{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}.des table{width:100%;border-collapse:collapse;font-size:14px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}.des th{background:var(--c-rec);color:#3a3000;padding:6px 10px}.des td{padding:6px 10px;border-top:1px solid var(--lab2)}.des td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.cr{border-width:1.5px}#tcron{font-size:14px}#tcron tr:not(.mes):not(.rc){border-left:6px solid var(--k);border-bottom:1px solid var(--lab2);padding:8px 10px}#tcron td,#tcron .sem,#tcron .fch{border:0;padding:3px 0;width:auto;text-align:right;white-space:normal;background:none!important}#tcron .sem{font-size:17px}#tcron .mes,#tcron .rc{display:block}#tcron .mes td,#tcron .rc td{display:block;padding:8px 10px;text-align:left}#tcron .mes td::before,#tcron .rc td::before{content:none}#tcron tbody tr.rc td{background:var(--c-rec)!important}#tcron tbody tr.mes td{background:var(--lab)!important}}
 </style>
 <section class="band" id="cronograma"><div class="wrap">
-  <h2>Cronograma: 32 semanas, del 1 de marzo al 15 de octubre</h2>
-  <p class="lead">El curso va del 1 de marzo al 15 de octubre de 2027, con la Semana de Turismo libre. Las prácticas individuales van en las semanas 5 a 14 y las grupales en las 17 a 27. Las revisiones prácticas son en las semanas 16 y 24, después de cada semana de recuperación. El trabajo especial ocupa las semanas 28 a 32.</p>
+  <h2>Cronograma: 32 semanas de clase en dos semestres, del 8 de marzo al 26 de noviembre</h2>
+  <p class="lead">El curso es anual: 16 semanas de clase por semestre, con parciales, exámenes y receso entre ellos. Las prácticas individuales van en las semanas 5 a 14 y las grupales en las 17 a 27. Las revisiones prácticas son en las semanas 16 y 24, después de cada semana de recuperación. El trabajo especial ocupa las semanas 28 a 32 y se defiende en la semana de recuperación y defensas de diciembre.</p>
   <div class="scroll cr"><table class="stack" id="tcron"><thead><tr><th>Semana</th><th>Fechas</th><th>Teórico</th><th>Práctico</th><th>Modalidad</th></tr></thead><tbody></tbody></table></div>
-  <p class="note">Calendario supuesto: comienzo el lunes 1 de marzo de 2027, sin clases en la Semana de Turismo (22 al 26 de marzo). No incluye vacaciones de julio ni de setiembre. Las fechas de los parciales quedan a definir.</p>
+  <div class="des"><table><thead><tr><th colspan="2">Fechas para desistir de cursos</th></tr></thead><tbody><tr><td>Primer semestre</td><td>12/4 a 15/4</td></tr><tr><td>Segundo semestre</td><td>30/8 a 3/9</td></tr></tbody></table></div>
+  <p class="note">Calendario adaptado del Calendario Anual 2026 (Plan 2024, Tecnólogo Químico, Sede LATU), con todas las semanas desplazadas 52 semanas, y la Semana de Turismo en la fecha de 2027 (22 al 26 de marzo). Las fechas de parciales, exámenes, receso y desistimiento son supuestas hasta que se publique el calendario 2027. Feriados de 2027 marcados en rosado: los trasladados al lunes están indicados.</p>
 </div></section>
 
 <style>
@@ -525,18 +530,24 @@ const P=['Introducción al laboratorio de química analítica','Ejercicios de re
 const mod=i=>(i<3||i==15)?['e','Ejercicios']:(i<13?['i','Individual']:['g','Grupal']);
 const $=id=>document.getElementById(id);
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
-const FER={7:'Lunes 19/4: Desembarco de los 33 Orientales',11:'Lunes 17/5: Batalla de Las Piedras (trasladado)',25:'Miércoles 25/8: Declaración de la Independencia',32:'Lunes 11/10: Día de la Diversidad Cultural (trasladado)'};
-const lun=n=>new Date(2027,2,1+7*(n<=3?n-1:n));
+const D0=new Date(2027,2,8);
+const SEQ='w w T w w w w w w P w w w w w w w w P E R w w w w w w w w P w w w w w w w w P Q X L'.split(' ');
+const HOL=[[2027,3,19,'Lunes 19/4: Desembarco de los 33 Orientales'],[2027,4,1,'Sábado 1/5: Día de los Trabajadores'],[2027,4,17,'Lunes 17/5: Batalla de Las Piedras (trasladado)'],[2027,5,19,'Sábado 19/6: Natalicio de Artigas'],[2027,7,25,'Miércoles 25/8: Declaración de la Independencia'],[2027,9,11,'Lunes 11/10: Día de la Diversidad Cultural (trasladado)'],[2027,10,2,'Martes 2/11: Día de los Difuntos']].map(h=>[new Date(h[0],h[1],h[2]),h[3]]);
+const SP={P:['Parciales','p'],E:['Exámenes','x'],R:['Receso','r'],Q:['Recuperación y defensas de trabajos finales','q'],X:['Exámenes','x'],L:['Estudiantes libres. Docentes: cierre de cursos','l']};
 const fd=d=>d.getDate()+' '+MES[d.getMonth()];
-const rango=n=>{const a=lun(n),b=new Date(a);b.setDate(a.getDate()+4);return fd(a)+' – '+fd(b)};
+const rango=d=>{const b=new Date(d);b.setDate(d.getDate()+4);return fd(d)+' – '+fd(b)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tb=$('tcron').tBodies[0];
 const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Setiembre','Octubre','Noviembre','Diciembre'];
 const TL={e:'Ejercicios',ind:'Práctica individual',gru:'Práctica grupal',rec:'Recuperación',rp:'Revisión práctica',te:'Trabajo especial'};
-let mm=-1;
-tb.innerHTML=W.map((w,i)=>{let h='';const m=lun(w[0]).getMonth();if(m!=mm){mm=m;h+=`<tr class="mes"><td colspan="5">${MESL[m]} 2027</td></tr>`}
-if(i==3)h='<tr class="rc"><td colspan="5">22 al 26 de marzo · Semana de Turismo, sin clases</td></tr>'+h;
-return h+`<tr class="t-${w[4]}"><td class="sem">${w[0]}</td><td class="fch">${rango(w[0])}${FER[w[0]]?'<span class="fer">'+FER[w[0]]+'</span>':''}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td><span class="pill">${esc(w[3]&&w[4]=='rp'?w[3]:TL[w[4]])}</span></td></tr>`}).join('');
+let mm=-1,wn=0,sem=0;
+tb.innerHTML=SEQ.map((t,i)=>{const d=new Date(D0);d.setDate(D0.getDate()+7*i);let h='';const m=d.getMonth();
+if(t=='w'&&(sem==0||(SEQ[i-1]=='R'))){sem++;h+=`<tr class="mes sm"><td colspan="5">${sem==1?'Primer semestre · desde el 8 de marzo':'Segundo semestre · desde el 2 de agosto'}</td></tr>`;mm=-1}
+if(m!=mm){mm=m;h+=`<tr class="mes"><td colspan="5">${MESL[m]} 2027</td></tr>`}
+if(t=='T')return h+'<tr class="rc"><td colspan="5">22 al 26 de marzo · Semana de Turismo, sin clases</td></tr>';
+if(t!='w'){const x=SP[t];return h+`<tr class="sp sp-${x[1]}"><td class="sem">·</td><td class="fch">${rango(d)}</td><td colspan="3">${x[0]}</td></tr>`}
+const w=W[wn++],e=new Date(d);e.setDate(d.getDate()+6);const fe=HOL.filter(x=>x[0]>=d&&x[0]<e).map(x=>'<span class="fer">'+x[1]+'</span>').join('');
+return h+`<tr class="t-${w[4]}"><td class="sem">${w[0]}</td><td class="fch">${rango(d)}${fe}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td><span class="pill">${esc(w[3]&&w[4]=='rp'?w[3]:TL[w[4]])}</span></td></tr>`}).join('');
 $('uni').innerHTML=U.map(u=>`<li>${esc(u)}</li>`).join('');
 (()=>{const seen=new Set(),rows=[];document.querySelectorAll('table.pt tbody tr').forEach(r=>{const c=r.cells,b=c[2].querySelector('b'),t=(b||c[2]).textContent.trim(),md=c[4].textContent.trim(),n=c[1].textContent.trim();if(!n&&/recuperación/i.test(t))return;if(/^Tablas de datos/i.test(t)||seen.has(t))return;seen.add(t);const k=/individual/i.test(md)&&!/revisi/i.test(t)?['i','Individual']:/grupal/i.test(md)?['g','Grupal']:/RP\d/.test(md)?['e','Revisión práctica']:['e','Ejercicios'];rows.push(`<tr><td class="n">${esc(n)}</td><td>${esc(t)}</td><td><span class="tag ${k[0]}">${k[1]}</span></td></tr>`)});$('tprac').tBodies[0].innerHTML=rows.join('')})();
 const H=document.documentElement;
