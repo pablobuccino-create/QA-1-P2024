@@ -413,7 +413,7 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
   <div id="ejercicios-teoricos" hidden>
   <div class="dkcard kq"><div><h3>Antes de las clases · Cuestionario de autoevaluación</h3><p>Veinte preguntas de opción múltiple y nivel básico sobre disoluciones acuosas y expresiones de concentración, ácidos y bases, equilibrio químico, complejos, diluciones y estequiometría básica. Al terminar se obtiene una calificación sobre 100 % y una devolución conceptual por tema. Se abre en una pestaña aparte.</p></div><a class="dkbtn" href="cuestionario.html" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;text-align:center">Hacer el cuestionario</a></div>
   <h3 class="exh">Cuaderneta de ejercicios de apoyo al curso teórico</h3>
-  <p class="exlead">Diez capítulos de ejercicios para practicar los temas del curso, más las tablas de datos que se usan para resolverlos. Cada capítulo se despliega al tocarlo.</p>
+  <p class="exlead">Ocho capítulos de ejercicios para practicar los temas del curso, desde las valoraciones hasta las operaciones preliminares. Cada capítulo se despliega al tocarlo.</p>
   <div id="ejc"><p class="exlead">Cargando ejercicios…</p></div>
   </div>
 </div></section>
@@ -741,9 +741,8 @@ const tex=el=>{let t=0;const go=()=>{if(window.MathJax&&MathJax.typesetPromise)M
 const card=(i,n,t,k,fill)=>{const d=document.createElement('details');d.className='exc';d.setAttribute('style',sty(i));d.innerHTML='<summary><span class="exn">'+n+'</span><span class="ext">'+t+'</span><span class="exk">'+k+'</span></summary>';let done=false;d.addEventListener('toggle',()=>{if(d.open&&!done){done=true;const b=document.createElement('div');b.className='exb';b.innerHTML=fill();d.appendChild(b);tex(b)}});return d};
 const render=()=>{const E=window.EJER,box=document.getElementById('ejc');box.textContent='';
   E.cap.forEach((c,i)=>{const n=c.s.reduce((a,s)=>a+s.p.length,0);box.appendChild(card(i,c.n,c.t,n+(n==1?' ejercicio':' ejercicios'),()=>c.s.map(s=>(s.t?'<h4 class="exs"><span>'+s.l+'</span>'+s.t+'</h4>':'')+s.p.map(p=>'<div class="ep"><div class="epn">'+p.n+')</div><div class="epb">'+p.h+'</div></div>').join('')).join('')))});
-  box.appendChild(card(10,'<span aria-hidden="true">＋</span>','Tablas de datos',E.tablas.length+' tablas',()=>E.tablas.map(t=>'<h4 class="exs">'+t.t+'</h4>'+t.h).join('')));
 };
-window.__ejInit=()=>{if(loaded||loading)return;loading=true;const sc=document.createElement('script');sc.src='clases/ejercicios.js?v=20261214a';sc.onload=()=>{loaded=true;render()};sc.onerror=()=>{loading=false;document.getElementById('ejc').innerHTML='<p class="exlead">No se pudieron cargar los ejercicios. Recargue la página.</p>'};document.head.appendChild(sc)};
+window.__ejInit=()=>{if(loaded||loading)return;loading=true;const sc=document.createElement('script');sc.src='clases/ejercicios.js?v=20261214b';sc.onload=()=>{loaded=true;render()};sc.onerror=()=>{loading=false;document.getElementById('ejc').innerHTML='<p class="exlead">No se pudieron cargar los ejercicios. Recargue la página.</p>'};document.head.appendChild(sc)};
 if(!document.getElementById('ejercicios-teoricos').hidden)window.__ejInit();
 }
 $('dk-open-t1').addEventListener('click',()=>{location.hash='clase-t1-1'});$('dk-open-t2').addEventListener('click',()=>{location.hash='clase-t2-1'});$('dk-open-t3').addEventListener('click',()=>{location.hash='clase-t3-1'});$('dk-open-t4').addEventListener('click',()=>{location.hash='clase-t4-1'});$('dk-open-g1').addEventListener('click',()=>{location.hash='clase-g1-1'});
