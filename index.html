@@ -205,16 +205,17 @@ nav.mm a:hover,nav.mm a:focus-visible{border-bottom-color:transparent;border-col
 nav.mm a[aria-selected=true]{background:var(--bs);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root:not([data-theme=light]) nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root:not([data-theme=light]) nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root:not([data-theme=light]) nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}:root:not([data-theme=light]) nav.mm a[data-m=herramientas]{--bt:#6e4630;--bs:#a8693f}}
 :root[data-theme=dark] nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root[data-theme=dark] nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root[data-theme=dark] nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root[data-theme=dark] nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}:root[data-theme=dark] nav.mm a[data-m=herramientas]{--bt:#6e4630;--bs:#a8693f}
-.stabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}.stabs button{font:600 15px Inter,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer}.stabs button:hover{color:var(--ink);border-color:var(--ink)}.stabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.stabs button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 .sublk{border-bottom:1px solid var(--line);background:var(--bg)}
 .sublk .wrap{display:flex;justify-content:center;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:thin}
 .sublk a{flex:none;color:var(--mute);text-decoration:none;padding:10px 12px;font-size:14px;font-weight:500;border-bottom:2px solid transparent}
+.sublk a[aria-current=true]{color:var(--ink);border-bottom-color:var(--pink)}
 .sublk a:hover,.sublk a:focus-visible{color:var(--ink);border-bottom-color:var(--pink);outline:none}
 .soon{max-width:68ch;border:2px dashed var(--lab2);border-radius:10px;padding:22px 24px;margin-top:18px;color:var(--mute)}
 .soon b{display:block;color:var(--ink);font-family:Archivo,sans-serif;font-size:20px;margin-bottom:4px}
 @media(max-width:600px){nav.mm a{padding:9px 16px;font-size:15px}}
 </style>
 <div class="sublk" id="sublk"><div class="wrap"><a href="#curso">El curso</a><a href="#contenidos">Contenidos</a><a href="#cronograma">Cronograma</a><a href="#evaluacion">Evaluación</a><a href="#practico">Aprobación del práctico</a><a href="#calculadora">Calculadora</a></div></div>
+<div class="sublk" id="sublk-t" hidden><div class="wrap"><a href="#temas-teoricos" id="sl-temas">Temas teóricos</a><a href="#ejercicios-teoricos" id="sl-ejer">Ejercicios Teóricos</a></div></div>
 
 <div class="pn" id="menu-generalidades" role="tabpanel" aria-labelledby="mt-generalidades">
 <style>.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}.foot p{max-width:68ch}footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}@media(max-width:800px){.foot{grid-template-columns:1fr}}</style>
@@ -386,15 +387,14 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
 <section class="band"><div class="wrap">
   <h2>Teórico</h2>
   <p class="lead">Las clases teóricas del curso.</p>
-  <div class="stabs" role="tablist" aria-label="Teórico"><button type="button" role="tab" id="st-temas" aria-controls="sp-temas" aria-selected="true" data-st="temas">Temas teóricos</button><button type="button" role="tab" id="st-ejer" aria-controls="sp-ejer" aria-selected="false" data-st="ejer">Ejercicios Teóricos</button></div>
-<div id="sp-temas" role="tabpanel" aria-labelledby="st-temas">
+<div id="temas-teoricos">
   <div class="dkcard kg"><div><h3>Guía de repaso · Conceptos importantes</h3><p>Para llegar al curso con las bases frescas: términos clave de las disoluciones, las expresiones de concentración y sus conversiones, la pureza y el valor de ensayo, las diluciones simples y seriadas, la estequiometría con reactivo limitante y el equilibrio químico con su tabla ICE. Incluye ejemplos resueltos y cuatro preguntas de autoevaluación.</p></div><button type="button" class="dkbtn" id="dk-open-g1">Proyectar guía</button></div>
   <div class="dkcard k1"><div><h3>Teórico 1 · Principios de la Química Analítica</h3><p>Donde se cuenta qué es la química analítica y para qué sirve; cómo distinguir la muestra, el analito y la matriz; en qué se diferencian una técnica, un método y un protocolo; qué etapas componen el proceso analítico; y cómo se mide y se expresa una concentración, desde las magnitudes y las unidades del SI hasta la molaridad y la normalidad.</p></div><button type="button" class="dkbtn" id="dk-open-t1">Proyectar clase</button></div>
   <div class="dkcard k2"><div><h3>Teórico 2 · Errores y tratamiento estadístico de datos</h3><p>Donde se cuenta por qué toda medición lleva consigo un error y cómo se distinguen los errores groseros, sistemáticos y aleatorios; qué significan la veracidad, la precisión y la exactitud y cómo se cuantifican con el sesgo, la desviación estándar y la incertidumbre; cómo se expresa un resultado con su intervalo de confianza; cuándo un dato debe considerarse anómalo y cuándo los valores pueden promediarse; y cómo se escriben los resultados finales con las cifras significativas y el redondeo correctos.</p></div><button type="button" class="dkbtn" id="dk-open-t2">Proyectar clase</button></div>
   <div class="dkcard k3"><div><h3>Teórico 3 · Medidas de masa y de volumen</h3><p>Donde se cuenta cómo se mide la masa y el volumen en el laboratorio: la clasificación y el funcionamiento de las balanzas, su uso correcto y sus fuentes de error, con la corrección por flotabilidad; el material volumétrico, sus clases, tolerancias y normas; el manejo de pipetas, buretas y matraces aforados; la limpieza del vidrio y el uso razonable del material; y cómo se verifica la calibración con agua, con un ejemplo resuelto del práctico 1.</p></div><button type="button" class="dkbtn" id="dk-open-t3">Proyectar clase</button></div>
   <div class="dkcard k4"><div><h3>Teórico 4 · Introducción a las hidrovolumetrías</h3><p>Donde se cuenta qué es una valoración y cuáles son sus elementos: analito y valorante, punto equivalente y punto final; los patrones primarios y secundarios y cómo se toman en masa o en volumen; los requisitos de la reacción de valoración (completa, de estequiometría definida, con punto final detectable y rápida); las modalidades directa, indirecta, retrovaloración y sus combinaciones; las curvas de valoración; los aspectos prácticos y los cálculos; y el diagramado del práctico 2, con el anexo sobre pureza y valor de ensayo.</p></div><button type="button" class="dkbtn" id="dk-open-t4">Proyectar clase</button></div>
   </div>
-  <div id="sp-ejer" role="tabpanel" aria-labelledby="st-ejer" hidden>
+  <div id="ejercicios-teoricos" hidden>
   <div class="dkcard kq"><div><h3>Antes de las clases · Cuestionario de autoevaluación</h3><p>Veinte preguntas de opción múltiple y nivel básico sobre disoluciones acuosas y expresiones de concentración, ácidos y bases, equilibrio químico, complejos, diluciones y estequiometría básica. Al terminar se obtiene una calificación sobre 100 % y una devolución conceptual por tema. Se abre en una pestaña aparte.</p></div><a class="dkbtn" href="cuestionario.html" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;text-align:center">Hacer el cuestionario</a></div>
   </div>
 </div></section>
@@ -620,8 +620,12 @@ const MS=['generalidades','teorico','practico','especiales','herramientas'];
 const show=(m,id)=>{
   MS.forEach(k=>{const on=k==m;document.getElementById('menu-'+k).hidden=!on;const t=document.getElementById('mt-'+k);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
   document.getElementById('sublk').hidden=m!='generalidades';
+  document.getElementById('sublk-t').hidden=m!='teorico';
+  const ej=id=='ejercicios-teoricos';
+  document.getElementById('temas-teoricos').hidden=ej;document.getElementById('ejercicios-teoricos').hidden=!ej;
+  document.getElementById('sl-temas').setAttribute('aria-current',ej?'false':'true');document.getElementById('sl-ejer').setAttribute('aria-current',ej?'true':'false');
   const el=id&&document.getElementById(id);
-  if(el&&!el.id.startsWith('menu-'))el.scrollIntoView();else if(id&&id.startsWith('menu-'))window.scrollTo(0,document.querySelector('nav.mm').offsetTop>0?document.querySelector('nav.mm').offsetTop:0);
+  if(m=='teorico'&&(id=='temas-teoricos'||ej))window.scrollTo(0,0);else if(el&&!el.id.startsWith('menu-'))el.scrollIntoView();else if(id&&id.startsWith('menu-'))window.scrollTo(0,document.querySelector('nav.mm').offsetTop>0?document.querySelector('nav.mm').offsetTop:0);
 };
 const route=()=>{
   const h=decodeURIComponent(location.hash.slice(1));
@@ -707,7 +711,6 @@ const open=async(k,i)=>{
   K=k;C=window.CLASES[k];if(dk.hidden){document.body.classList.add('dko');dk.hidden=false}go(i||0);$('dk-x').focus();
 };
 const close=()=>{if(dk.hidden)return;dk.hidden=true;document.body.classList.remove('dko');try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}if(location.hash.startsWith('#clase-'))location.hash='menu-teorico'};
-document.querySelectorAll('.stabs button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.st;document.querySelectorAll('.stabs button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));$('sp-temas').hidden=k!=='temas';$('sp-ejer').hidden=k!=='ejer'}));
 $('dk-open-t1').addEventListener('click',()=>{location.hash='clase-t1-1'});$('dk-open-t2').addEventListener('click',()=>{location.hash='clase-t2-1'});$('dk-open-t3').addEventListener('click',()=>{location.hash='clase-t3-1'});$('dk-open-t4').addEventListener('click',()=>{location.hash='clase-t4-1'});$('dk-open-g1').addEventListener('click',()=>{location.hash='clase-g1-1'});
 $('dk-x').addEventListener('click',close);$('dk-p').addEventListener('click',()=>go(n-1));$('dk-nx').addEventListener('click',()=>go(n+1));
 $('dk-i').addEventListener('click',()=>{if(ix.hidden){buildIx();ix.hidden=false}else ix.hidden=true});
