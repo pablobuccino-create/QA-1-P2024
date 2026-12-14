@@ -195,16 +195,17 @@ html.proj .fer{color:var(--pink);font-weight:600}
     <a href="#menu-practico" role="tab" id="mt-practico" aria-controls="menu-practico" data-m="practico">Práctico</a>
     <a href="#menu-especiales" role="tab" id="mt-especiales" aria-controls="menu-especiales" data-m="especiales">Trabajos especiales</a>
     <a href="#menu-herramientas" role="tab" id="mt-herramientas" aria-controls="menu-herramientas" data-m="herramientas">Herramientas</a>
+    <a href="#menu-bibliografia" role="tab" id="mt-bibliografia" aria-controls="menu-bibliografia" data-m="bibliografia">Bibliografía y Sitios de Interés</a>
   </div>
 </div></nav>
 <style>
 nav.mm{padding:14px 0}nav.mm .wrap{justify-content:center}nav.mm .lk{flex:0 1 auto;justify-content:center;flex-wrap:wrap;gap:10px;overflow:visible}
 nav.mm a{--bt:#f4e3a1;--bs:#f0d46a;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:17px;padding:11px 26px;border:2px solid transparent;border-radius:999px;background:var(--bt);color:#2b2a20;transition:transform .12s,box-shadow .12s}
-nav.mm a[data-m=teorico]{--bt:#c3d5f3;--bs:#9fbbea}nav.mm a[data-m=practico]{--bt:#dccdf2;--bs:#bfa6e6}nav.mm a[data-m=especiales]{--bt:#c6e8cb;--bs:#98d3a2}nav.mm a[data-m=herramientas]{--bt:#f8d5c0;--bs:#f0b08a}
+nav.mm a[data-m=teorico]{--bt:#c3d5f3;--bs:#9fbbea}nav.mm a[data-m=practico]{--bt:#dccdf2;--bs:#bfa6e6}nav.mm a[data-m=especiales]{--bt:#c6e8cb;--bs:#98d3a2}nav.mm a[data-m=herramientas]{--bt:#f8d5c0;--bs:#f0b08a}nav.mm a[data-m=bibliografia]{--bt:#f3c9dc;--bs:#e8a3c4}
 nav.mm a:hover,nav.mm a:focus-visible{border-bottom-color:transparent;border-color:var(--ink);transform:translateY(-1px)}
 nav.mm a[aria-selected=true]{background:var(--bs);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root:not([data-theme=light]) nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root:not([data-theme=light]) nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root:not([data-theme=light]) nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}:root:not([data-theme=light]) nav.mm a[data-m=herramientas]{--bt:#6e4630;--bs:#a8693f}}
-:root[data-theme=dark] nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root[data-theme=dark] nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root[data-theme=dark] nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root[data-theme=dark] nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}:root[data-theme=dark] nav.mm a[data-m=herramientas]{--bt:#6e4630;--bs:#a8693f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root:not([data-theme=light]) nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root:not([data-theme=light]) nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root:not([data-theme=light]) nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}:root:not([data-theme=light]) nav.mm a[data-m=herramientas]{--bt:#6e4630;--bs:#a8693f}:root:not([data-theme=light]) nav.mm a[data-m=bibliografia]{--bt:#6e3552;--bs:#a8537f}}
+:root[data-theme=dark] nav.mm a{--bt:#6b5f2a;--bs:#a08f33;color:#f4f1e2}:root[data-theme=dark] nav.mm a[data-m=teorico]{--bt:#2e4570;--bs:#4a6aa8}:root[data-theme=dark] nav.mm a[data-m=practico]{--bt:#4b3a6e;--bs:#7559a8}:root[data-theme=dark] nav.mm a[data-m=especiales]{--bt:#2c5a36;--bs:#439254}:root[data-theme=dark] nav.mm a[data-m=herramientas]{--bt:#6e4630;--bs:#a8693f}:root[data-theme=dark] nav.mm a[data-m=bibliografia]{--bt:#6e3552;--bs:#a8537f}
 .exh{font:800 24px Archivo,sans-serif;margin:34px 0 4px}.exlead{color:var(--mute);margin:0 0 6px;font-size:15px}
 .exc{border:2px solid var(--kc);border-left-width:10px;border-radius:12px;background:var(--kbg);margin-top:14px;overflow:hidden}
 .exc>summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:baseline;padding:14px 20px;flex-wrap:wrap}.exc>summary::-webkit-details-marker{display:none}
@@ -507,6 +508,30 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
 </div></section>
 </div>
 
+<div class="pn" id="menu-bibliografia" role="tabpanel" aria-labelledby="mt-bibliografia" hidden>
+<style>
+#bibliografia{background:var(--lab)}
+.bg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.bgc{background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:clamp(16px,2.4vw,26px);min-width:0}
+.bgc h3{margin:0 0 12px;font-size:clamp(22px,2.6vw,28px)}
+.bgc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bgc li{border-left:4px solid var(--c-gru);background:var(--lab);border-radius:4px;padding:10px 12px;font-size:15px}
+.bgc li b,.bgc li span{display:block}.bgc li span{color:var(--mute);margin-top:2px}
+.bgc a{color:var(--ink);text-decoration:none;display:block}.bgc a:hover b,.bgc a:focus-visible b{text-decoration:underline}
+@media(max-width:760px){.bg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="bibliografia"><div class="wrap">
+  <h2>Bibliografía y Sitios de Interés</h2>
+  <p class="lead">Libros de referencia del curso y sitios donde consultar métodos, constantes y guías de calidad analítica.</p>
+  <div class="bg">
+    <div class="bgc"><h3>Bibliografía básica</h3><ul>
+<li><b>Skoog, West, Holler y Crouch. Fundamentos de Química Analítica</b><span>Cengage Learning. Equilibrio químico, volumetrías, gravimetría y tratamiento estadístico de datos.</span></li><li><b>Harris, D. C. Análisis Químico Cuantitativo</b><span>Reverté. Texto de referencia para equilibrios, titulaciones, electroquímica y estadística.</span></li><li><b>Christian, G. D. Química Analítica</b><span>McGraw-Hill. Fundamentos de análisis cuantitativo y de instrumentación.</span></li><li><b>Miller, J. N. y Miller, J. C. Estadística y Quimiometría para Química Analítica</b><span>Pearson. Errores, test de hipótesis, calibración y validación.</span></li></ul></div>
+    <div class="bgc"><h3>Sitios de interés</h3><ul>
+<li><a href="https://www.eurachem.org/" target="_blank" rel="noopener"><b>Eurachem</b><span>Guías de validación de métodos, incertidumbre y trazabilidad en química analítica.</span></a></li><li><a href="https://goldbook.iupac.org/" target="_blank" rel="noopener"><b>IUPAC Gold Book</b><span>Compendio de terminología química de la IUPAC.</span></a></li><li><a href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener"><b>NIST Chemistry WebBook</b><span>Datos termoquímicos y espectroscópicos de compuestos químicos.</span></a></li><li><a href="https://www.bipm.org/en/committees/jc/jcgm" target="_blank" rel="noopener"><b>BIPM · Guías JCGM (GUM)</b><span>Guía para la expresión de la incertidumbre de medida y vocabulario de metrología.</span></a></li><li><a href="https://pablobuccino-create.github.io/EstadisticApp/index.html" target="_blank" rel="noopener"><b>EstadisticApp</b><span>Aplicaciones de estadística para el tratamiento de datos del laboratorio.</span></a></li></ul></div>
+  </div>
+</div></section>
+</div>
+
 <div class="pn" id="menu-especiales" role="tabpanel" aria-labelledby="mt-especiales" hidden>
 <section class="band"><div class="wrap">
   <h2>Trabajos especiales</h2>
@@ -636,7 +661,7 @@ $('clr').addEventListener('click',()=>fill({}));
 
 /* Menús principales: cada menú es un panel; los enlaces internos (#curso, #pautas…) abren el panel que los contiene */
 {
-const MS=['generalidades','teorico','practico','especiales','herramientas'];
+const MS=['generalidades','teorico','practico','especiales','herramientas','bibliografia'];
 const show=(m,id)=>{
   MS.forEach(k=>{const on=k==m;document.getElementById('menu-'+k).hidden=!on;const t=document.getElementById('mt-'+k);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
   document.getElementById('sublk').hidden=m!='generalidades';
