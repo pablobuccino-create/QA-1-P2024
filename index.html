@@ -403,8 +403,8 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
 
 <div class="pn" id="menu-teorico" role="tabpanel" aria-labelledby="mt-teorico" hidden>
 <section class="band"><div class="wrap">
-  <h2>Teórico</h2>
-  <p class="lead">Las clases teóricas del curso.</p>
+  <h2 id="th-t">Teórico</h2>
+  <p class="lead" id="tl-t">Las clases teóricas del curso.</p>
 <div id="temas-teoricos">
   <div class="dkcard kg"><div><h3>Guía de repaso · Conceptos importantes</h3><p>Para llegar al curso con las bases frescas: términos clave de las disoluciones, las expresiones de concentración y sus conversiones, la pureza y el valor de ensayo, las diluciones simples y seriadas, la estequiometría con reactivo limitante y el equilibrio químico con su tabla ICE. Incluye ejemplos resueltos y cuatro preguntas de autoevaluación.</p></div><button type="button" class="dkbtn" id="dk-open-g1">Proyectar guía</button></div>
   <div class="dkcard k1"><div><h3>Teórico 1 · Principios de la Química Analítica</h3><p>Donde se cuenta qué es la química analítica y para qué sirve; cómo distinguir la muestra, el analito y la matriz; en qué se diferencian una técnica, un método y un protocolo; qué etapas componen el proceso analítico; y cómo se mide y se expresa una concentración, desde las magnitudes y las unidades del SI hasta la molaridad y la normalidad.</p></div><button type="button" class="dkbtn" id="dk-open-t1">Proyectar clase</button></div>
@@ -667,7 +667,7 @@ const show=(m,id)=>{
   document.getElementById('sublk').hidden=m!='generalidades';
   document.getElementById('sublk-t').hidden=m!='teorico';
   const ej=id=='ejercicios-teoricos';
-  document.getElementById('temas-teoricos').hidden=ej;document.getElementById('ejercicios-teoricos').hidden=!ej;
+  document.getElementById('th-t').hidden=ej;document.getElementById('tl-t').hidden=ej;document.getElementById('temas-teoricos').hidden=ej;document.getElementById('ejercicios-teoricos').hidden=!ej;
   if(m=='teorico'&&ej&&window.__ejInit)window.__ejInit();
   document.getElementById('sl-temas').setAttribute('aria-current',ej?'false':'true');document.getElementById('sl-ejer').setAttribute('aria-current',ej?'true':'false');
   const el=id&&document.getElementById(id);
