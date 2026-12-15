@@ -381,10 +381,9 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
       <div><label for="p3">Parcial 3</label><input id="p3" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
       <div><label for="p4">Parcial 4</label><input id="p4" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
       <div class="grp">Laboratorio</div>
-      <div><label for="pr">Promedio prácticas</label><input id="pr" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
-      <div><label for="r1">Revisión 1</label><input id="r1" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
-      <div><label for="r2">Revisión 2</label><input id="r2" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
-      <div></div>
+      <div><label for="pr">Prom. prácticas</label><input id="pr" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
+      <div><label for="rv">Prom. revisiones</label><input id="rv" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
+      <div></div><div></div>
       <div class="grp">Trabajo especial</div>
       <div><label for="te">Nota TE</label><input id="te" type="number" min="0" max="12" step="0.1" inputmode="decimal"></div>
     </form>
@@ -617,14 +616,14 @@ new MutationObserver(syncBtns).observe(H,{attributes:true,attributeFilter:['data
 $('bdark').addEventListener('click',()=>{const t=isDark()?'light':'dark';H.dataset.theme=t;put('qa1-tema',t)});
 $('bproj').addEventListener('click',()=>{const on=H.classList.toggle('proj');put('qa1-proy',on?'1':'0');try{if(on&&!document.fullscreenElement&&H.requestFullscreen)H.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&H.classList.contains('proj')&&!document.fullscreenElement){H.classList.remove('proj');put('qa1-proy','0')}});
-const ids=['p1','p2','p3','p4','pr','r1','r2','te'];
-const EX={p1:7.5,p2:6,p3:8,p4:6.5,pr:8.4,r1:7,r2:8,te:9};
+const ids=['p1','p2','p3','p4','pr','rv','te'];
+const EX={p1:7.5,p2:6,p3:8,p4:6.5,pr:8.4,rv:7.5,te:9};
 const val=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:Math.max(0,Math.min(12,v))};
 const avg=a=>{a=a.filter(x=>x!==null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
 const f1=x=>x===null?'–':x.toFixed(2).replace('.',',');
 const row=(l,v,ok)=>`<li><span>${l}</span><span class="${ok===null?'':ok?'ok':'no'}">${v}</span></li>`;
 const calc=()=>{
-  const NT=avg(['p1','p2','p3','p4'].map(val)),rp=avg(['r1','r2'].map(val)),pr=val('pr'),TE=val('te');
+  const NT=avg(['p1','p2','p3','p4'].map(val)),rp=val('rv'),pr=val('pr'),TE=val('te');
   const NL=(rp!==null&&pr!==null)?.5*rp+.5*pr:(rp??pr);
   const all=NT!==null&&NL!==null&&TE!==null;
   const NF=all?.4*NT+.4*NL+.2*TE:null;
@@ -641,11 +640,11 @@ const calc=()=>{
   try{localStorage.setItem('qa1-notas',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}
 };
 const fill=o=>{ids.forEach(i=>$(i).value=o[i]??'');calc()};
-let saved=null;try{saved=JSON.parse(localStorage.getItem('qa1-notas'))}catch(e){}
+let saved=null;try{saved=JSON.parse(localStorage.getItem('qa1-notas'));if(saved&&saved.rv===undefined&&(saved.r1||saved.r2)){const v=[saved.r1,saved.r2].map(parseFloat).filter(x=>!isNaN(x));saved.rv=v.length?String(+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2)):''}}catch(e){}
 fill(saved&&ids.some(i=>saved[i]!=='' && saved[i]!=null)?saved:EX);
 $('f').addEventListener('input',calc);
 $('f').addEventListener('submit',e=>e.preventDefault());
-const estado=o=>{const a=(...k)=>k.reduce((t,x)=>t+o[x],0)/k.length;const NT=a('p1','p2','p3','p4'),NL=.5*a('r1','r2')+.5*o.pr,TE=o.te,NF=.4*NT+.4*NL+.2*TE;
+const estado=o=>{const a=(...k)=>k.reduce((t,x)=>t+o[x],0)/k.length;const NT=a('p1','p2','p3','p4'),NL=.5*o.rv+.5*o.pr,TE=o.te,NF=.4*NT+.4*NL+.2*TE;
   if(NF>=7-1e-9&&NT>=5&&NL>=6&&TE>=6)return NF>=12-1e-9?'oro':NF>=10-1e-9?'top':'ok';return(.67*NL+.33*TE>=7-1e-9&&NL>=6&&TE>=6&&NT>=3)?'prac':'no'};
 const RANGO={top:[[9,12],[9.5,12]],ok:[[5,10],[6,10]],prac:[[1,6.5],[7,12]],no:[[0,8],[2,9]]};
 const al=([a,b])=>Math.round((a+Math.random()*(b-a))*2)/2;
@@ -653,7 +652,7 @@ let ult='';
 const azar=()=>{const ops=['oro','top','top','ok','ok','prac','prac','no','no'].filter(x=>x!==ult);const t=ops[Math.floor(Math.random()*ops.length)];ult=t;
   if(t=='oro')return Object.fromEntries(ids.map(i=>[i,12]));
   const [rt,rl]=RANGO[t];
-  for(let k=0;k<2000;k++){const o={p1:al(rt),p2:al(rt),p3:al(rt),p4:al(rt),pr:al(rl),r1:al(rl),r2:al(rl),te:al(rl)};if(estado(o)==t)return o}
+  for(let k=0;k<2000;k++){const o={p1:al(rt),p2:al(rt),p3:al(rt),p4:al(rt),pr:al(rl),rv:al(rl),te:al(rl)};if(estado(o)==t)return o}
   return EX};
 $('ex').addEventListener('click',()=>fill(azar()));
 $('clr').addEventListener('click',()=>fill({}));
