@@ -20,7 +20,7 @@ const lead = (t, sz) => `<p class="lead nj sm"${sz ? ` style="font-size:${sz}cqw
 const ul = (items, sz) => `<ul class="ul xs" style="font-size:${sz || 1.95}cqw">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
 const note = t => `<p class="note">${t}</p>`;
 const cards = (arr, fs, n) => `<div class="cols ${n == 2 ? 'c2' : n == 4 ? 'c2' : 'c3'} top">${arr.map((a, i) => cd(['c', 't', 'p'][i % 3], a[0], a[1], fs)).join('')}</div>`;
-const cover = (n, h1, kicker) => add('', 'Portada', R`<div class="cover"><div><p class="ck">Química Analítica I · Curso teórico</p><h1>${h1}</h1><p class="cs">Teórico ${n}</p><p class="cl">Tecnólogo Químico · UTU – UdelaR – UTEC</p><p class="cl">Dr. QF Pablo Buccino</p></div>${window.__geo ? window.__geo(n) : ''}</div>`, { cover: 1 });
+const cover = (n, h1, kicker) => add('', 'Portada', R`<div class="cover"><div><p class="ck">Química Analítica I · Curso teórico</p><h1>${h1}</h1><p class="cs">Teórico 10</p><p class="cl">Tecnólogo Químico · UTU – UdelaR – UTEC</p><p class="cl">Dr. QF Pablo Buccino</p></div>${window.__geo ? window.__geo(n) : ''}</div>`, { cover: 1 });
 const agenda = items => add('', 'Contenido de la clase', `<ol class="agenda">${items.map(i => `<li>${i}</li>`).join('')}</ol>`);
 const quiz = (sec, qs) => qs.forEach((q, i) => add(sec, `Pregunta ${i + 1} de ${qs.length}`, mcq(i + 1, q[0], q[1], q[2], q[3])));
 const resumen = (sec, arr) => arr.forEach((r, i) => add(sec, r[0], `<div class="cols c3 top">${r[1].map((a, j) => cd(['c', 't', 'p'][j], a[0], a[1], 1.8)).join('')}</div>`));
@@ -136,5 +136,5 @@ resumen(K, [['Resumen: celda y electrodos', [['Celda', 'E<sub>celda</sub> = E<su
 refs(['Skoog, D. A.; West, D. M.; Holler, F. J.; Crouch, S. R. <i>Fundamentos de química analítica</i>, 9.ª ed., 2015, cap. 21.', 'Harris, D. C. <i>Análisis químico cuantitativo</i>, 1992, cap. 15.']);
 
 window.CLASES = window.CLASES || {};
-window.CLASES.t13 = { id: 't13', titulo: 'Teórico 13 · Técnicas potenciométricas', slides: S };
+window.CLASES.t13 = { id: 't13', titulo: 'Teórico 10 · Técnicas potenciométricas', slides: S };
 })();
