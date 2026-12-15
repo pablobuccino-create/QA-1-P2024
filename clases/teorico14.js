@@ -8,7 +8,7 @@ const cd = (k, h, body, fs) => `<div class="cd" data-k="${k}"><h4>${h}</h4><div$
 const svg = (w, h, aria, inner, mw) => `<svg class="svgfig" style="width:100%;height:auto;max-height:none;display:block;margin:0 auto${mw ? ';max-width:' + mw + 'px' : ''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${inner}</svg>`;
 const tx = (x, y, t, o) => { o = o || {}; return `<text x="${x}" y="${y}" class="ct" text-anchor="${o.a || 'middle'}"${o.s ? ` style="font-size:${o.s}px${o.b ? ';font-weight:700' : ''}"` : ''}${o.f ? ` fill="${o.f}"` : ''}>${t}</text>`; };
 const ln = (x1, y1, x2, y2, c, w, d) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c || 'var(--ink)'}" stroke-width="${w || 2}"${d ? ` stroke-dasharray="${d}"` : ''} stroke-linecap="round"/>`;
-const axes = (L, T, Rr, B, xl, yl) => `<path d="M${L} ${T}V${B}H${Rr}" fill="none" stroke="var(--ink)" stroke-width="2"/>` + tx((L + Rr) / 2, B + 34, xl, { s: 15 }) + `<text transform="translate(${L - 30} ${(T + B) / 2}) rotate(-90)" text-anchor="middle" class="ct" style="font-size:15px">${yl}</text>`;
+const axes = (L, T, Rr, B, xl, yl) => `<path d="M${L} ${T}V${B}H${Rr}" fill="none" stroke="var(--ink)" stroke-width="2"/>` + tx((L + Rr) / 2, B + 44, xl, { s: 15 }) + `<text transform="translate(${L - 52} ${(T + B) / 2}) rotate(-90)" text-anchor="middle" class="ct" style="font-size:15px">${yl}</text>`;
 
 const S = [];
 const add = (sec, t, h, o) => S.push(Object.assign({ sec, t, h }, o || {}));
@@ -67,6 +67,21 @@ const betaFig = (pKas, C, o) => { o = o || {}; const W = 640, H = 340, L = 62, R
   let d = ''; for (let i = 0; i <= 280; i++) { const p = 14 * i / 280; d += (i ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(f(p)).toFixed(1); }
   s += `<path d="${d}" fill="none" stroke="var(--a3)" stroke-width="3.5"/>`;
   return svg(W, H, o.aria || 'Capacidad amortiguadora en función del pH', s, o.mw || 640); };
+/* Inserta una diapositiva después de otra (por título) */
+const addAfter = (anchor, sec, t, h, o) => { const i = S.findIndex(s => s.t === anchor); if (i < 0) throw new Error('ancla no encontrada: ' + anchor); S.splice(i + 1, 0, Object.assign({ sec, t, h }, o || {})); };
+/* Biblioteca de piezas para figuras */
+const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
+const arr = (x1, y1, x2, y2, c, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c || 'var(--ink)'}" stroke-width="${w || 2.5}" marker-end="url(#ah)"/>`;
+const box = (x, y, w, h, t, fill, o) => { o = o || {}; const L = Array.isArray(t) ? t : [t]; const fs = o.s || 17; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r == null ? 12 : o.r}" fill="${fill || 'var(--fb)'}" stroke="${o.st || 'var(--ink)'}" stroke-width="${o.sw || 2}"${o.d ? ` stroke-dasharray="${o.d}"` : ''}/>` + L.map((l, i) => tx(x + w / 2, y + h / 2 + (i - (L.length - 1) / 2) * (fs + 5) + fs * .35, l, { s: fs, b: o.b })).join(''); };
+const flask = (x, y, w, h, level, col, o) => { o = o || {}; const nw = w * .28, bx = x + (w - nw) / 2; const top = y + h * .42; const lv = level == null ? .6 : level;
+  const body = `M${bx} ${y}V${top}L${x} ${y + h}H${x + w}L${bx + nw} ${top}V${y}`; const liqY = y + h - (h * .58) * lv - 0;
+  return `<clipPath id="fc${x | 0}${y | 0}"><path d="${body}Z"/></clipPath><rect x="${x}" y="${liqY}" width="${w}" height="${y + h - liqY}" fill="${col || 'var(--fb)'}" clip-path="url(#fc${x | 0}${y | 0})"/><path d="${body}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const beaker = (x, y, w, h, level, col, o) => { o = o || {}; const liq = y + h * (1 - (level == null ? .6 : level)); return `<rect x="${x + 1.5}" y="${liq}" width="${w - 3}" height="${y + h - liq - 1.5}" fill="${col || 'var(--fb)'}"/><path d="M${x} ${y}V${y + h}H${x + w}V${y}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const vflask = (x, y, w, h, level, col, o) => { o = o || {}; const nw = w * .22, bx = x + (w - nw) / 2, nh = h * .38; const liqY = y + nh + (h - nh) * (1 - (level == null ? .5 : level));
+  return `<rect x="${x + 2}" y="${liqY}" width="${w - 4}" height="${y + h - liqY - 2}" rx="8" fill="${col || 'var(--fb)'}"/><path d="M${bx} ${y}V${y + nh}C${x} ${y + nh + 6} ${x} ${y + nh + 6} ${x} ${y + nh + 30}V${y + h - 10}Q${x} ${y + h} ${x + 10} ${y + h}H${x + w - 10}Q${x + w} ${y + h} ${x + w} ${y + h - 10}V${y + nh + 30}C${x + w} ${y + nh + 6} ${x + w} ${y + nh + 6} ${bx + nw} ${y + nh}V${y}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><line x1="${bx - 2}" y1="${y + nh * .45}" x2="${bx + nw + 2}" y2="${y + nh * .45}" stroke="var(--ink)" stroke-width="2"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const burette = (x, y, h, level, col, o) => { o = o || {}; const w = 22, liq = y + h * .08 + h * .75 * (1 - (level == null ? .7 : level)); return `<rect x="${x}" y="${liq}" width="${w}" height="${y + h * .83 - liq}" fill="${col || 'var(--fb)'}"/><path d="M${x} ${y}V${y + h * .83}L${x + w / 2 - 3} ${y + h * .9}V${y + h}M${x + w} ${y}V${y + h * .83}L${x + w / 2 + 3} ${y + h * .9}V${y + h}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><line x1="${x - 6}" y1="${y + h * .88}" x2="${x + w + 6}" y2="${y + h * .88}" stroke="var(--ink)" stroke-width="3"/>` + (o.t ? tx(x + w / 2, y - 8, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const pipette = (x, y, h, col, o) => { o = o || {}; const w = 16; return `<path d="M${x + w / 2} ${y}V${y + h * .3}M${x + w / 2 - 3} ${y + h * .3}C${x - 10} ${y + h * .38} ${x - 10} ${y + h * .62} ${x + w / 2 - 3} ${y + h * .7}H${x + w / 2 + 3}C${x + w + 10} ${y + h * .62} ${x + w + 10} ${y + h * .38} ${x + w / 2 + 3} ${y + h * .3}M${x + w / 2} ${y + h * .7}V${y + h}" fill="${col || 'var(--fb)'}" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y - 8, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const balance = (x, y, w, o) => { o = o || {}; return `<rect x="${x}" y="${y + 40}" width="${w}" height="30" rx="8" fill="var(--lab)" stroke="var(--ink)" stroke-width="2.5"/><rect x="${x + w * .1}" y="${y + 46}" width="${w * .3}" height="16" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>` + tx(x + w * .25, y + 59, o.r || '0,0000 g', { s: 12 }) + `<rect x="${x + w * .3}" y="${y + 28}" width="${w * .4}" height="8" fill="var(--ink)"/><rect x="${x + w * .15}" y="${y + 20}" width="${w * .7}" height="8" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>` + (o.t ? tx(x + w / 2, y + 96, o.t, { s: o.s || 15, b: 1 }) : ''); };
 
 const axes2 = (L, T, Rr, B, xl, yl) => axes(L, T, Rr, B, xl, '').replace(/<text transform[^>]*><\/text>/, '') + `<text transform="translate(${L - 68} ${(T + B) / 2}) rotate(-90)" text-anchor="middle" class="ct" style="font-size:17px">${yl}</text>`;
 const CAL = { C: [0, 1, 2, 4, 6, 8, 10], A: [0.004, 0.118, 0.236, 0.455, 0.655, 0.832, 0.985] };
@@ -154,6 +169,24 @@ quiz(Q, [
   [R`Si la respuesta de la muestra supera la del estándar más concentrado, lo correcto es:`, ['Diluir la muestra para que caiga en el rango de calibración', 'Extrapolar la curva', 'Agregar puntos con el mismo modelo sin medirlos', 'Usar el blanco como referencia'], 0, R`Extrapolar supone que la función vale fuera del intervalo calibrado, algo que no se comprobó.`]]);
 resumen(K, [['Resumen: calibración y diseño', [['Idea central', 'En las técnicas instrumentales la relación R = f(C) es empírica: se calibra con estándares.'], ['Diseño', '5–6 niveles bien distribuidos, réplicas genuinas y blanco dentro de la curva.'], ['Muestra', 'Diluir para que caiga hacia la mitad del rango; nunca extrapolar.']]], ['Resumen: modelo y resultado', [['Elección del modelo', 'Inspección visual, R², residuos y SCR; el más simple que sea adecuado.'], ['Cálculo', 'C = f⁻¹(R) y luego deshacer la dilución.'], ['Otras modalidades', 'Estándar externo, adiciones estándar (efecto matriz) y estándar interno.']]]]);
 refs(['Miller, J. N.; Miller, J. C. <i>Estadística y quimiometría para química analítica</i>, 4.ª ed., Prentice Hall, 2002.', 'Skoog, D. A.; West, D. M.; Holler, F. J.; Crouch, S. R. <i>Fundamentos de química analítica</i>, 9.ª ed., Cengage, 2015.', 'Campo, E. (Cátedra de Química Analítica). <i>Tratamiento de datos en química analítica</i>, 2020.']);
+
+/* ===== Figuras (calibración) ===== */
+addAfter('Los tres pasos', B, 'Los tres pasos, en un esquema', R`${svg(780, 230, 'Medir patrones, ajustar la función y leer la muestra', defs +
+  box(20, 50, 220, 100, ['1. Medir patrones', 'de C conocida', '→ señales'], '#cfe3f5', { s: 17 }) + arr(240, 100, 280, 100, 'var(--ink)', 2.5) +
+  box(285, 50, 220, 100, ['2. Ajustar', 'señal = f(concentración)', 'modelo y residuos'], '#f6e08a', { s: 17 }) + arr(505, 100, 545, 100, 'var(--ink)', 2.5) +
+  box(550, 50, 210, 100, ['3. Interpolar', 'señal de la muestra', '→ concentración'], '#f5cfe0', { s: 17 }) +
+  tx(390, 195, 'La muestra debe medirse en las mismas condiciones que los patrones', { s: 17 }), 780)}`);
+addAfter('Estándar externo', H, 'Estándar externo: se interpola', R`${svg(780, 330, 'Recta de calibración con la muestra interpolada', defs +
+  axes(110, 20, 730, 270, '', 'Señal') +
+  ln(110, 255, 730, 50, 'var(--a3)', 3.5) + [0, 1, 2, 3, 4, 5].map(i => `<circle cx="${110 + i * 122}" cy="${255 - i * 40 + (i % 2 ? -6 : 5)}" r="7" fill="#f6e08a" stroke="var(--ink)" stroke-width="2"/>`).join('') +
+  ln(110, 130, 445, 130, 'var(--ink)', 2, '7 5') + ln(445, 130, 445, 270, 'var(--ink)', 2, '7 5') +
+  `<circle cx="445" cy="130" r="9" fill="#f5cfe0" stroke="var(--ink)" stroke-width="2.5"/>` + tx(150, 118, 'señal de la muestra', { a: 'start', s: 16, b: 1 }) + tx(445, 300, 'C de la muestra', { s: 16, b: 1 }), 780)}`);
+addAfter('Adiciones estándar', H, 'Adiciones estándar: se extrapola', R`${svg(780, 330, 'Recta con adiciones de patrón sobre la muestra y corte con el eje x', defs +
+  axes(300, 20, 740, 270, '', 'Señal') +
+  ln(300, 190, 720, 62, 'var(--a3)', 3.5) + ln(40, 270, 300, 190, 'var(--a3)', 3.5, '7 5') +
+  [0, 1, 2, 3, 4].map(i => `<circle cx="${300 + i * 105}" cy="${190 - i * 32 + (i % 2 ? -5 : 4)}" r="7" fill="#f6e08a" stroke="var(--ink)" stroke-width="2"/>`).join('') +
+  `<circle cx="40" cy="270" r="9" fill="#f5cfe0" stroke="var(--ink)" stroke-width="2.5"/>` +
+  tx(60, 305, '− C de la muestra', { s: 16, b: 1 }) + tx(520, 305, 'patrón agregado →', { s: 16 }) + tx(315, 222, 'muestra sola', { a: 'start', s: 15 }), 780)}`);
 
 window.CLASES = window.CLASES || {};
 window.CLASES.t14 = { id: 't14', titulo: 'Teórico 11 · Calibración analítica', slides: S };

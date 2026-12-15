@@ -8,7 +8,7 @@ const cd = (k, h, body, fs) => `<div class="cd" data-k="${k}"><h4>${h}</h4><div$
 const svg = (w, h, aria, inner, mw) => `<svg class="svgfig" style="width:100%;height:auto;max-height:none;display:block;margin:0 auto${mw ? ';max-width:' + mw + 'px' : ''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${inner}</svg>`;
 const tx = (x, y, t, o) => { o = o || {}; return `<text x="${x}" y="${y}" class="ct" text-anchor="${o.a || 'middle'}"${o.s ? ` style="font-size:${o.s}px${o.b ? ';font-weight:700' : ''}"` : ''}${o.f ? ` fill="${o.f}"` : ''}>${t}</text>`; };
 const ln = (x1, y1, x2, y2, c, w, d) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c || 'var(--ink)'}" stroke-width="${w || 2}"${d ? ` stroke-dasharray="${d}"` : ''} stroke-linecap="round"/>`;
-const axes = (L, T, Rr, B, xl, yl) => `<path d="M${L} ${T}V${B}H${Rr}" fill="none" stroke="var(--ink)" stroke-width="2"/>` + tx((L + Rr) / 2, B + 34, xl, { s: 15 }) + `<text transform="translate(${L - 30} ${(T + B) / 2}) rotate(-90)" text-anchor="middle" class="ct" style="font-size:15px">${yl}</text>`;
+const axes = (L, T, Rr, B, xl, yl) => `<path d="M${L} ${T}V${B}H${Rr}" fill="none" stroke="var(--ink)" stroke-width="2"/>` + tx((L + Rr) / 2, B + 44, xl, { s: 15 }) + `<text transform="translate(${L - 52} ${(T + B) / 2}) rotate(-90)" text-anchor="middle" class="ct" style="font-size:15px">${yl}</text>`;
 
 const S = [];
 const add = (sec, t, h, o) => S.push(Object.assign({ sec, t, h }, o || {}));
@@ -67,6 +67,21 @@ const betaFig = (pKas, C, o) => { o = o || {}; const W = 640, H = 340, L = 62, R
   let d = ''; for (let i = 0; i <= 280; i++) { const p = 14 * i / 280; d += (i ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(f(p)).toFixed(1); }
   s += `<path d="${d}" fill="none" stroke="var(--a3)" stroke-width="3.5"/>`;
   return svg(W, H, o.aria || 'Capacidad amortiguadora en función del pH', s, o.mw || 640); };
+/* Inserta una diapositiva después de otra (por título) */
+const addAfter = (anchor, sec, t, h, o) => { const i = S.findIndex(s => s.t === anchor); if (i < 0) throw new Error('ancla no encontrada: ' + anchor); S.splice(i + 1, 0, Object.assign({ sec, t, h }, o || {})); };
+/* Biblioteca de piezas para figuras */
+const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
+const arr = (x1, y1, x2, y2, c, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c || 'var(--ink)'}" stroke-width="${w || 2.5}" marker-end="url(#ah)"/>`;
+const box = (x, y, w, h, t, fill, o) => { o = o || {}; const L = Array.isArray(t) ? t : [t]; const fs = o.s || 17; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r == null ? 12 : o.r}" fill="${fill || 'var(--fb)'}" stroke="${o.st || 'var(--ink)'}" stroke-width="${o.sw || 2}"${o.d ? ` stroke-dasharray="${o.d}"` : ''}/>` + L.map((l, i) => tx(x + w / 2, y + h / 2 + (i - (L.length - 1) / 2) * (fs + 5) + fs * .35, l, { s: fs, b: o.b })).join(''); };
+const flask = (x, y, w, h, level, col, o) => { o = o || {}; const nw = w * .28, bx = x + (w - nw) / 2; const top = y + h * .42; const lv = level == null ? .6 : level;
+  const body = `M${bx} ${y}V${top}L${x} ${y + h}H${x + w}L${bx + nw} ${top}V${y}`; const liqY = y + h - (h * .58) * lv - 0;
+  return `<clipPath id="fc${x | 0}${y | 0}"><path d="${body}Z"/></clipPath><rect x="${x}" y="${liqY}" width="${w}" height="${y + h - liqY}" fill="${col || 'var(--fb)'}" clip-path="url(#fc${x | 0}${y | 0})"/><path d="${body}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const beaker = (x, y, w, h, level, col, o) => { o = o || {}; const liq = y + h * (1 - (level == null ? .6 : level)); return `<rect x="${x + 1.5}" y="${liq}" width="${w - 3}" height="${y + h - liq - 1.5}" fill="${col || 'var(--fb)'}"/><path d="M${x} ${y}V${y + h}H${x + w}V${y}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const vflask = (x, y, w, h, level, col, o) => { o = o || {}; const nw = w * .22, bx = x + (w - nw) / 2, nh = h * .38; const liqY = y + nh + (h - nh) * (1 - (level == null ? .5 : level));
+  return `<rect x="${x + 2}" y="${liqY}" width="${w - 4}" height="${y + h - liqY - 2}" rx="8" fill="${col || 'var(--fb)'}"/><path d="M${bx} ${y}V${y + nh}C${x} ${y + nh + 6} ${x} ${y + nh + 6} ${x} ${y + nh + 30}V${y + h - 10}Q${x} ${y + h} ${x + 10} ${y + h}H${x + w - 10}Q${x + w} ${y + h} ${x + w} ${y + h - 10}V${y + nh + 30}C${x + w} ${y + nh + 6} ${x + w} ${y + nh + 6} ${bx + nw} ${y + nh}V${y}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><line x1="${bx - 2}" y1="${y + nh * .45}" x2="${bx + nw + 2}" y2="${y + nh * .45}" stroke="var(--ink)" stroke-width="2"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const burette = (x, y, h, level, col, o) => { o = o || {}; const w = 22, liq = y + h * .08 + h * .75 * (1 - (level == null ? .7 : level)); return `<rect x="${x}" y="${liq}" width="${w}" height="${y + h * .83 - liq}" fill="${col || 'var(--fb)'}"/><path d="M${x} ${y}V${y + h * .83}L${x + w / 2 - 3} ${y + h * .9}V${y + h}M${x + w} ${y}V${y + h * .83}L${x + w / 2 + 3} ${y + h * .9}V${y + h}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><line x1="${x - 6}" y1="${y + h * .88}" x2="${x + w + 6}" y2="${y + h * .88}" stroke="var(--ink)" stroke-width="3"/>` + (o.t ? tx(x + w / 2, y - 8, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const pipette = (x, y, h, col, o) => { o = o || {}; const w = 16; return `<path d="M${x + w / 2} ${y}V${y + h * .3}M${x + w / 2 - 3} ${y + h * .3}C${x - 10} ${y + h * .38} ${x - 10} ${y + h * .62} ${x + w / 2 - 3} ${y + h * .7}H${x + w / 2 + 3}C${x + w + 10} ${y + h * .62} ${x + w + 10} ${y + h * .38} ${x + w / 2 + 3} ${y + h * .3}M${x + w / 2} ${y + h * .7}V${y + h}" fill="${col || 'var(--fb)'}" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y - 8, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const balance = (x, y, w, o) => { o = o || {}; return `<rect x="${x}" y="${y + 40}" width="${w}" height="30" rx="8" fill="var(--lab)" stroke="var(--ink)" stroke-width="2.5"/><rect x="${x + w * .1}" y="${y + 46}" width="${w * .3}" height="16" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>` + tx(x + w * .25, y + 59, o.r || '0,0000 g', { s: 12 }) + `<rect x="${x + w * .3}" y="${y + 28}" width="${w * .4}" height="8" fill="var(--ink)"/><rect x="${x + w * .15}" y="${y + 20}" width="${w * .7}" height="8" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>` + (o.t ? tx(x + w / 2, y + 96, o.t, { s: o.s || 15, b: 1 }) : ''); };
 
 const rxFig = (list, o) => { o = o || {}; const W = 640, H = o.H || 380, L = 66, Rr = W - 18, T = 16, B = H - 58, y0 = o.y0 == null ? .4 : o.y0, y1 = o.y1 == null ? 1.6 : o.y1, X = v => L + (Rr - L) * v / 200, Y = e => B - (B - T) * (e - y0) / (y1 - y0);
   let s = axes(L, T, Rr, B, 'Valorante agregado (% del PEq)', 'E del sistema (V)'); for (let e = y0; e <= y1 + 1e-9; e += .2) s += tx(L - 10, Y(e) + 5, e.toFixed(1).replace('.', ','), { a: 'end', s: 14 }) + ln(L, Y(e), Rr, Y(e), 'var(--line)', 1);
@@ -127,6 +142,36 @@ quiz(Q, [
   [R`En la DQO, el dicromato sobrante se determina con:`, ['Tiosulfato y almidón', 'Fe(II) y ferroína', 'Permanganato', 'Hidróxido de sodio'], 1, R`Se retrovalora el exceso con sal ferrosa y ferroína, comparando con un blanco.`]]);
 resumen(K, [['Resumen: curvas e indicadores', [['Factibilidad', 'n·ΔE⁰/0,0592 ≥ 7 (25 °C); mayor ΔE⁰, mayor salto.'], ['Curva', 'E vs. volumen de valorante; en el PEq E = (n₁E⁰₁ + n₂E⁰₂)/(n₁ + n₂).'], ['Indicadores', 'Autoindicador, redox (di o monocromático) y complejos; el viraje debe caer en el salto.']]], ['Resumen: yodo y aplicaciones', [['Yodo', 'Yodimetría: con I₃⁻. Yodometría: del I₃⁻ liberado con exceso de I⁻; almidón cerca del final.'], ['Dicromato', 'Patrón primario; etanol, DQO y Fe(II); desventaja: Cr(VI) tóxico.'], ['Auxiliares', 'Llevan el analito a un solo estado de oxidación; el exceso debe poder eliminarse.']]]]);
 refs(['Skoog, D. A.; West, D. M.; Holler, F. J.; Crouch, S. R. <i>Fundamentos de química analítica</i>, 9.ª ed., caps. 18, 19 y 20.', 'Harris, D. C. <i>Análisis químico cuantitativo</i>, 3.ª ed., cap. 16.', 'Christian, G. D.; Dasgupta, P. K.; Schug, K. A. <i>Analytical Chemistry</i>, 7th ed., cap. 14.', 'Curso de Análisis Químico, Fac. de Cs. Agrarias y Forestales, UNLP: «Volumetrías de oxidación-reducción».']);
+
+/* ===== Figuras (redox II) ===== */
+addAfter('Dos usos del yodo', D, 'Yodimetría y yodometría', R`${svg(780, 330, 'Yodimetría: el yodo titula directamente; yodometría: el analito libera yodo que se titula con tiosulfato', defs +
+  tx(195, 30, 'YODIMETRÍA (directa)', { s: 19, b: 1 }) + tx(585, 30, 'YODOMETRÍA (indirecta)', { s: 19, b: 1 }) +
+  box(40, 55, 310, 54, 'Analito reductor', '#f6c08c', { s: 18 }) + arr(195, 109, 195, 145, 'var(--ink)', 2.5) + tx(300, 133, 'I₂ (valorante)', { s: 16 }) +
+  box(40, 150, 310, 54, 'Se oxida; I₂ → 2 I⁻', 'var(--fb)', { s: 18 }) + arr(195, 204, 195, 240, 'var(--ink)', 2.5) + box(40, 245, 310, 54, 'PF: almidón, azul persistente', '#d9b3e6', { s: 17 }) +
+  box(430, 55, 310, 54, 'Analito oxidante + exceso de I⁻', '#f6c08c', { s: 17 }) + arr(585, 109, 585, 145, 'var(--ink)', 2.5) +
+  box(430, 150, 310, 54, 'Libera I₂ (equivalente)', 'var(--fb)', { s: 18 }) + arr(585, 204, 585, 240, 'var(--ink)', 2.5) + tx(690, 228, 'S₂O₃²⁻', { s: 16 }) +
+  box(430, 245, 310, 54, 'PF: se decolora el azul', '#d9b3e6', { s: 17 }), 780)}` + note('En ambas, el almidón forma un complejo azul con el I₂; en la yodometría se agrega cerca del final.'));
+addAfter('Yodometría: hipoclorito', D, 'Esquema de una yodometría', R`${svg(780, 360, 'Matraz con analito, yoduro y ácido; bureta con tiosulfato', defs +
+  burette(120, 40, 230, .75, '#cfe3f5', { t: 'S₂O₃²⁻' }) + flask(70, 235, 120, 105, .55, '#e9c9a0') +
+  tx(130, 355, 'analito + KI + H⁺', { s: 16, b: 1 }) +
+  box(280, 50, 220, 60, ['1. ClO⁻ + 2 I⁻ + 2 H⁺', '→ Cl⁻ + I₂ + H₂O'], '#f6e08a', { s: 16 }) +
+  box(280, 150, 220, 60, ['2. I₂ + 2 S₂O₃²⁻', '→ 2 I⁻ + S₄O₆²⁻'], '#cfe3f5', { s: 16 }) +
+  box(280, 250, 220, 60, ['3. Almidón al final:', 'azul → incoloro'], '#d9b3e6', { s: 16 }) +
+  arr(390, 110, 390, 150, 'var(--ink)', 2.5) + arr(390, 210, 390, 250, 'var(--ink)', 2.5) +
+  tx(640, 120, '1 mol ClO⁻', { s: 18, b: 1 }) + tx(640, 148, '= 1 mol I₂', { s: 18 }) + tx(640, 176, '= 2 mol S₂O₃²⁻', { s: 18 }) + tx(640, 220, 'n(ClO⁻) = ½ n(S₂O₃²⁻)', { s: 17, b: 1 }), 780)}`);
+addAfter('Demanda química de oxígeno (DQO)', D, 'Esquema de la DQO', R`${svg(780, 250, 'Digestión con dicromato en exceso y retrovaloración con Fe(II)', defs +
+  box(20, 70, 160, 80, ['Muestra', '+ K₂Cr₂O₇ exceso', '+ H₂SO₄, Ag⁺'], '#f6c08c', { s: 16 }) + arr(180, 110, 235, 110, 'var(--ink)', 2.5) +
+  box(240, 55, 150, 110, ['Reflujo', '2 h a 150 °C', 'oxida la materia', 'orgánica'], '#f5cfe0', { s: 16 }) + arr(390, 110, 445, 110, 'var(--ink)', 2.5) +
+  box(450, 70, 150, 80, ['Cr₂O₇²⁻ sobrante', '+ ferroína'], 'var(--fb)', { s: 16 }) + arr(600, 110, 655, 110, 'var(--ink)', 2.5) +
+  box(660, 70, 110, 80, ['Fe²⁺', 'hasta rojo', 'pardo'], '#d9b3e6', { s: 16 }) +
+  tx(390, 200, 'Cr₂O₇²⁻ consumido = Cr₂O₇²⁻ agregado − Cr₂O₇²⁻ sobrante', { s: 17 }) + tx(390, 230, 'DQO: mg de O₂ por litro que equivalen a ese consumo', { s: 17, b: 1 }), 780)}`);
+addAfter('Karl Fischer: agua en sólidos y líquidos', F, 'Esquema del equipo Karl Fischer', R`${svg(780, 330, 'Celda de titulación Karl Fischer con electrodo de platino doble y detector', defs +
+  beaker(250, 130, 190, 150, .45, '#cfe3f5') + `<rect x="270" y="100" width="150" height="32" rx="6" fill="var(--lab)" stroke="var(--ink)" stroke-width="2.5"/>` +
+  `<path d="M310 132V215M345 132V215M380 132V215" stroke="var(--ink)" stroke-width="3"/><circle cx="310" cy="215" r="4" fill="var(--ink)"/><circle cx="345" cy="215" r="4" fill="var(--ink)"/>` +
+  box(30, 40, 150, 56, ['Bureta:', 'reactivo KF'], '#f6e08a', { s: 16 }) + `<path d="M180 70H270V100" fill="none" stroke="var(--ink)" stroke-width="3"/>` +
+  box(520, 50, 210, 60, ['Detector de punto final', '(electrodo de Pt doble)'], '#d9b3e6', { s: 16 }) + `<path d="M420 116H520V100M345 100V70H520" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 5"/>` +
+  tx(345, 305, 'Solvente anhidro + muestra', { s: 17, b: 1 }) +
+  tx(620, 190, 'I₂ + SO₂ + 2 H₂O', { s: 17 }) + tx(620, 216, '→ 2 HI + H₂SO₄', { s: 17 }) + tx(620, 250, '1 mol I₂ ↔ 1 mol H₂O', { s: 17, b: 1 }), 780)}`);
 
 window.CLASES = window.CLASES || {};
 window.CLASES.t10 = { id: 't10', titulo: 'Teórico 7 · Valoraciones redox II: curvas, yodo y aplicaciones', slides: S };

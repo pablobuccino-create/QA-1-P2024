@@ -711,7 +711,7 @@ route();
 /* Protocolos de las prácticas: una página por práctica (#lab-1 … #lab-7, #lab-tablas) */
 {
 const pv=document.getElementById('pv'),ORD=['1','2','3','4','5','6','7','10','11','12','14','15','16','17','tablas'];
-const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',17:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',calibracion:'practicos/calibracion.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261215a';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',17:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',calibracion:'practicos/calibracion.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261215b';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const tex=el=>{let t=0;const go=()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});else if(t++<60)setTimeout(go,250)};go()};
 window.__openLab=async k=>{
   pv.hidden=false;pv.innerHTML='<div class="wrap lp"><p class="lpk">Cargando…</p></div>';
@@ -766,21 +766,26 @@ window.__openLibro=()=>{
     window.scrollTo(0,0)};
   if(window.LIBRO)return draw();
   pv.hidden=false;pv.innerHTML='<div class="wrap lp"><p class="lpk">Cargando…</p></div>';
-  const s=document.createElement('script');s.src='clases/libro.js?v=20261215a';s.onload=draw;s.onerror=()=>{pv.innerHTML='<div class="wrap lp"><a class="lpback" href="#menu-bibliografia">← Volver a Bibliografía</a><p>No se pudo cargar la página.</p></div>'};document.head.appendChild(s)};
+  const s=document.createElement('script');s.src='clases/libro.js?v=20261215b';s.onload=draw;s.onerror=()=>{pv.innerHTML='<div class="wrap lp"><a class="lpback" href="#menu-bibliografia">← Volver a Bibliografía</a><p>No se pudo cargar la página.</p></div>'};document.head.appendChild(s)};
 if(location.hash=='#libro-problemas')window.dispatchEvent(new Event('hashchange'));
 }
 /* Visor de clases */
 {
 const $=id=>document.getElementById(id),dk=$('dk'),sl=$('dksl'),ix=$('dki');
 let C=null,n=0,K='t1',lastHash='menu-teorico';const CL={t1:{f:'clases/teorico1.js',l:'Teórico 1'},t2:{f:'clases/teorico2.js',l:'Teórico 2'},t3:{f:'clases/teorico3.js',l:'Teórico 3'},t4:{f:'clases/teorico4.js',l:'Teórico 4'},t5:{f:'clases/teorico5.js',l:'Teórico 5 · parte 1 de 3'},t6:{f:'clases/teorico6.js',l:'Teórico 5 · parte 2 de 3'},t7:{f:'clases/teorico7.js',l:'Teórico 5 · parte 3 de 3'},t8:{f:'clases/teorico8.js',l:'Teórico 6'},t9:{f:'clases/teorico9.js',l:'Teórico 7 · parte 1 de 2'},t10:{f:'clases/teorico10.js',l:'Teórico 7 · parte 2 de 2'},t11:{f:'clases/teorico11.js',l:'Teórico 8'},t12:{f:'clases/teorico12.js',l:'Teórico 9'},t13:{f:'clases/teorico13.js',l:'Teórico 10'},t14:{f:'clases/teorico14.js',l:'Teórico 11'},t15:{f:'clases/teorico15.js',l:'Teórico 12 · parte 1 de 2'},t16:{f:'clases/teorico16.js',l:'Teórico 12 · parte 2 de 2'},t17:{f:'clases/teorico17.js',l:'Teórico 17'},t18:{f:'clases/teorico18.js',l:'Teórico 18'},t19:{f:'clases/teorico19.js',l:'Teórico 13'},g1:{f:'clases/guia.js',l:'Guía de repaso'},p1:{f:'clases/lab.js',l:'El Laboratorio'}};
-const loadJS=k=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES[k])return ok();const s=document.createElement('script');s.src=CL[k].f+'?v=20261215a';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-const tex=el=>{const go=()=>window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([el]).then(()=>fit()).catch(()=>{});if(window.MathJax&&MathJax.typesetPromise)go();else{let k=0;const t=setInterval(()=>{if(window.MathJax&&MathJax.typesetPromise){clearInterval(t);go()}else if(++k>60)clearInterval(t)},250)}};
+const loadJS=k=>new Promise((ok,no)=>{if(window.CLASES&&window.CLASES[k])return ok();const s=document.createElement('script');s.src=CL[k].f+'?v=20261215b';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const tex=el=>{const go=()=>window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([el]).then(()=>{fit();setTimeout(fit,350);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)}).catch(()=>{});if(window.MathJax&&MathJax.typesetPromise)go();else{let k=0;const t=setInterval(()=>{if(window.MathJax&&MathJax.typesetPromise){clearInterval(t);go()}else if(++k>60)clearInterval(t)},250)}};
 const fit=()=>{
   if(dk.hidden||!C)return;const s=C.slides[n],sb=sl.querySelector('.sb'),bi=sl.querySelector('.sbi');if(!sb||!bi)return;
-  bi.style.zoom='';bi.style.marginTop='';if(s.fit===0||s.cover)return;
+  bi.style.zoom='';bi.style.marginTop='';
+  const eqs=[...bi.querySelectorAll('.eq')];eqs.forEach(e=>{e.style.fontSize=''});
+  eqs.forEach(e=>{const m=e.querySelector('mjx-container')||e.querySelector('.katex-display')||e.querySelector('.katex');if(!m)return;const cs=getComputedStyle(e),av=e.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(av<=0)return;let w;const sv=m.querySelector('svg');if(sv)w=sv.getBoundingClientRect().width;else{const rg=document.createRange();rg.selectNodeContents(m.querySelector('.katex-html')||m);w=rg.getBoundingClientRect().width}
+    const r=Math.max(w/av,e.scrollWidth/e.clientWidth);if(r>.94)e.style.fontSize=(parseFloat(cs.fontSize)*.92/r)+'px'});
+  if(s.fit===0||s.cover)return;
   const ln=sb.querySelector('.lnks'),avail=sb.clientHeight-(ln?ln.offsetHeight+10:0),W=sb.clientWidth;
   const clip=()=>[...bi.querySelectorAll('h4,.cd,li,td,th,dt,dd,button,.lnk,.fb,.mz,b,span')].some(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth>0&&getComputedStyle(e).display!=='inline'&&!e.closest('.katex,mjx-container'));
-  const ok=z=>{bi.style.zoom=z;return bi.getBoundingClientRect().height<=avail&&bi.scrollWidth*z<=W+1&&!clip()};
+  const eqw=e=>{const m=e.querySelector('mjx-container')||e.querySelector('.katex-display')||e.querySelector('.katex');if(!m)return 0;const cs=getComputedStyle(e),z=+bi.style.zoom||1,av=(e.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*z;if(av<=0)return 0;let w;const sv=m.querySelector('svg');if(sv)w=sv.getBoundingClientRect().width;else{const rg=document.createRange();rg.selectNodeContents(m.querySelector('.katex-html')||m);w=rg.getBoundingClientRect().width}return Math.max(w/av,e.scrollWidth/e.clientWidth)};
+  const ok=z=>{bi.style.zoom=z;return bi.getBoundingClientRect().height<=avail&&bi.scrollWidth*z<=W+1&&!clip()&&!eqs.some(e=>eqw(e)>.94)};
   let lo=1,hi=s.zmax||1.55;if(!ok(1)){bi.style.zoom='';return}
   if(ok(hi))lo=hi;else for(let k=0;k<7;k++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}
   bi.style.zoom=lo;bi.style.marginTop=Math.max(0,(avail-bi.getBoundingClientRect().height)*.35)+'px';

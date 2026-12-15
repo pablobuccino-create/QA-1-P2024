@@ -8,7 +8,7 @@ const cd = (k, h, body, fs) => `<div class="cd" data-k="${k}"><h4>${h}</h4><div$
 const svg = (w, h, aria, inner, mw) => `<svg class="svgfig" style="width:100%;height:auto;max-height:none;display:block;margin:0 auto${mw ? ';max-width:' + mw + 'px' : ''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${inner}</svg>`;
 const tx = (x, y, t, o) => { o = o || {}; return `<text x="${x}" y="${y}" class="ct" text-anchor="${o.a || 'middle'}"${o.s ? ` style="font-size:${o.s}px${o.b ? ';font-weight:700' : ''}"` : ''}${o.f ? ` fill="${o.f}"` : ''}>${t}</text>`; };
 const ln = (x1, y1, x2, y2, c, w, d) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c || 'var(--ink)'}" stroke-width="${w || 2}"${d ? ` stroke-dasharray="${d}"` : ''} stroke-linecap="round"/>`;
-const axes = (L, T, Rr, B, xl, yl) => `<path d="M${L} ${T}V${B}H${Rr}" fill="none" stroke="var(--ink)" stroke-width="2"/>` + tx((L + Rr) / 2, B + 34, xl, { s: 15 }) + `<text transform="translate(${L - 30} ${(T + B) / 2}) rotate(-90)" text-anchor="middle" class="ct" style="font-size:15px">${yl}</text>`;
+const axes = (L, T, Rr, B, xl, yl) => `<path d="M${L} ${T}V${B}H${Rr}" fill="none" stroke="var(--ink)" stroke-width="2"/>` + tx((L + Rr) / 2, B + 44, xl, { s: 15 }) + `<text transform="translate(${L - 52} ${(T + B) / 2}) rotate(-90)" text-anchor="middle" class="ct" style="font-size:15px">${yl}</text>`;
 
 const S = [];
 const add = (sec, t, h, o) => S.push(Object.assign({ sec, t, h }, o || {}));
@@ -32,6 +32,8 @@ const phAcid = (c, vb) => { const vt = c.Va + vb + (c.Vw || 0), na = c.Cb * vb /
   return phSolve(h => { let t = [1], s = 1; K.forEach((k, i) => { t.push(t[i] * k / h); s += t[i + 1]; }); let q = 0; t.forEach((x, i) => q += i * x / s); return h + na - KW / h - ca * q; }); };
 const phBase = (c, va) => { const vt = c.Va + va + (c.Vw || 0), cl = c.Cb * va / vt, cbs = c.Ca * c.Va / vt, Ka = Math.pow(10, -c.pKa);
   return phSolve(h => h + cbs * h / (h + Ka) - KW / h - cl); };
+const phSalt = (c, va) => { const vt = c.Va + va + (c.Vw || 0), cl = c.Cb * va / vt, ca = c.Ca * c.Va / vt, K = c.pKas.map(p => Math.pow(10, -p)), nmax = K.length;
+  return phSolve(h => { let t = [1], s = 1; K.forEach((k, i) => { t.push(t[i] * k / h); s += t[i + 1]; }); let q = 0; t.forEach((x, i) => q += i * x / s); return c.na * ca + h - cl - KW / h - ca * q; }); };
 const tcurve = (list, o) => {
   o = o || {}; const W = 640, H = o.H || 400, L = 62, Rr = W - 18, T = 16, B = H - 58, xm = o.xmax;
   const X = v => L + (Rr - L) * v / xm, Y = p => B - (B - T) * p / 14;
@@ -39,13 +41,47 @@ const tcurve = (list, o) => {
   for (let p = 0; p <= 14; p += 2) s += tx(L - 10, Y(p) + 5, p, { a: 'end', s: 14 }) + ln(L, Y(p), Rr, Y(p), 'var(--line)', 1);
   for (let v = 0; v <= xm + 1e-9; v += o.xstep || xm / 4) s += tx(X(v), B + 20, +v.toFixed(2), { s: 14 });
   (o.bands || []).forEach(b => { s += `<rect x="${L}" y="${Y(b.hi)}" width="${Rr - L}" height="${Y(b.lo) - Y(b.hi)}" fill="${b.c || 'var(--fs)'}" fill-opacity=".5"/>` + tx(Rr - 6, Y(b.hi) + 16, b.t, { a: 'end', s: 13, b: 1 }); });
-  list.forEach(c => { let d = ''; const n = 160; for (let i = 0; i <= n; i++) { const v = xm * i / n, p = Math.max(0, Math.min(14, c.base ? phBase(c, v) : phAcid(c, v))); d += (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(p).toFixed(1); }
+  list.forEach(c => { let d = ''; const n = 160; for (let i = 0; i <= n; i++) { const v = xm * i / n, p = Math.max(0, Math.min(14, c.salt ? phSalt(c, v) : c.base ? phBase(c, v) : phAcid(c, v))); d += (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(p).toFixed(1); }
     s += `<path d="${d}" fill="none" stroke="${c.col || 'var(--a3)'}" stroke-width="3.5" stroke-linejoin="round"/>`; });
   (o.vlines || []).forEach(v => { s += ln(X(v), B, X(v), T, 'var(--ink)', 1.2, '5 5'); });
   (o.pts || []).forEach(p => { s += `<circle cx="${X(p.v)}" cy="${Y(p.ph)}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>` + tx(X(p.v) + (p.dx || 12), Y(p.ph) + (p.dy || 5), p.t, { a: p.a || 'start', s: 14, b: 1 }); });
   (o.labels || []).forEach(l => { s += tx(X(l.v), Y(l.ph), l.t, { a: l.a || 'start', s: 14, b: 1, f: l.col }); });
   return svg(W, H, o.aria || 'Curva de titulación: pH en función del volumen de valorante', s, o.mw || 640);
 };
+
+const speciesAt = (K, h) => { let t = [1], s = 1; K.forEach((k, i) => { t.push(t[i] * k / h); s += t[i + 1]; }); return t.map(x => x / s); };
+const alphaFig = (pKas, names, o) => { o = o || {}; const W = 640, H = 360, L = 62, Rr = W - 18, T = 16, B = H - 58, K = pKas.map(p => Math.pow(10, -p)), X = p => L + (Rr - L) * p / 14, Y = a => B - (B - T) * a;
+  let s = axes(L, T, Rr, B, 'pH', 'Fracción molar α');
+  for (let a = 0; a <= 1.001; a += .25) s += tx(L - 10, Y(a) + 5, a.toFixed(2).replace('.', ','), { a: 'end', s: 13 }) + ln(L, Y(a), Rr, Y(a), 'var(--line)', 1);
+  for (let p = 0; p <= 14; p += 2) s += tx(X(p), B + 20, p, { s: 14 });
+  let lastp = -9; pKas.forEach(p => { s += ln(X(p), B, X(p), T, 'var(--ink)', 1.2, '5 5'); if (p - lastp > 1.2) s += tx(X(p), T - 3, 'pKa ' + String(p).replace('.', ','), { s: 12 }); lastp = p; });
+  const cols = ['var(--a3)', 'var(--a2)', 'var(--a6)', 'var(--a10)', 'var(--a4)']; const n = K.length + 1;
+  for (let j = 0; j < n; j++) { let d = ''; for (let i = 0; i <= 140; i++) { const p = 14 * i / 140; d += (i ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(speciesAt(K, Math.pow(10, -p))[j]).toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="${cols[j % 5]}" stroke-width="3.5"/>`; const mid = j == 0 ? (pKas[0] - 1.8) : j == n - 1 ? (pKas[n - 2] + 1.8) : (pKas[j - 1] + pKas[j]) / 2; s += tx(X(Math.max(.8, Math.min(13.2, mid))), Y(.93) + (j % 2 ? 14 : 0), names[j], { s: 14, b: 1, f: cols[j % 5] }); }
+  return svg(W, H, o.aria || 'Diagrama de distribución de especies en función del pH', s, o.mw || 640); };
+const betaFig = (pKas, C, o) => { o = o || {}; const W = 640, H = 340, L = 62, Rr = W - 18, T = 16, B = H - 58, K = pKas.map(p => Math.pow(10, -p)), X = p => L + (Rr - L) * p / 14;
+  const f = p => { const h = Math.pow(10, -p), a = speciesAt(K, h); let m1 = 0, m2 = 0; a.forEach((x, i) => { m1 += i * x; m2 += i * i * x; }); return 2.303 * (h + KW / h + C * (m2 - m1 * m1)); };
+  let mx = 0; for (let i = 0; i <= 140; i++) { const p = 14 * i / 140; if (p > 1.5 && p < 12.5) mx = Math.max(mx, f(p)); } mx *= 1.15; const Y = b => B - (B - T) * Math.min(b, mx) / mx;
+  let s = axes(L, T, Rr, B, 'pH', 'Capacidad amortiguadora β'); for (let p = 0; p <= 14; p += 2) s += tx(X(p), B + 20, p, { s: 14 });
+  pKas.forEach(p => { s += ln(X(p), B, X(p), T, 'var(--ink)', 1.2, '5 5') + tx(X(p), T - 3, 'pKa ' + String(p).replace('.', ','), { s: 12 }); });
+  let d = ''; for (let i = 0; i <= 280; i++) { const p = 14 * i / 280; d += (i ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(f(p)).toFixed(1); }
+  s += `<path d="${d}" fill="none" stroke="var(--a3)" stroke-width="3.5"/>`;
+  return svg(W, H, o.aria || 'Capacidad amortiguadora en función del pH', s, o.mw || 640); };
+/* Inserta una diapositiva después de otra (por título) */
+const addAfter = (anchor, sec, t, h, o) => { const i = S.findIndex(s => s.t === anchor); if (i < 0) throw new Error('ancla no encontrada: ' + anchor); S.splice(i + 1, 0, Object.assign({ sec, t, h }, o || {})); };
+/* Biblioteca de piezas para figuras */
+const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
+const arr = (x1, y1, x2, y2, c, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c || 'var(--ink)'}" stroke-width="${w || 2.5}" marker-end="url(#ah)"/>`;
+const box = (x, y, w, h, t, fill, o) => { o = o || {}; const L = Array.isArray(t) ? t : [t]; const fs = o.s || 17; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r == null ? 12 : o.r}" fill="${fill || 'var(--fb)'}" stroke="${o.st || 'var(--ink)'}" stroke-width="${o.sw || 2}"${o.d ? ` stroke-dasharray="${o.d}"` : ''}/>` + L.map((l, i) => tx(x + w / 2, y + h / 2 + (i - (L.length - 1) / 2) * (fs + 5) + fs * .35, l, { s: fs, b: o.b })).join(''); };
+const flask = (x, y, w, h, level, col, o) => { o = o || {}; const nw = w * .28, bx = x + (w - nw) / 2; const top = y + h * .42; const lv = level == null ? .6 : level;
+  const body = `M${bx} ${y}V${top}L${x} ${y + h}H${x + w}L${bx + nw} ${top}V${y}`; const liqY = y + h - (h * .58) * lv - 0;
+  return `<clipPath id="fc${x | 0}${y | 0}"><path d="${body}Z"/></clipPath><rect x="${x}" y="${liqY}" width="${w}" height="${y + h - liqY}" fill="${col || 'var(--fb)'}" clip-path="url(#fc${x | 0}${y | 0})"/><path d="${body}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const beaker = (x, y, w, h, level, col, o) => { o = o || {}; const liq = y + h * (1 - (level == null ? .6 : level)); return `<rect x="${x + 1.5}" y="${liq}" width="${w - 3}" height="${y + h - liq - 1.5}" fill="${col || 'var(--fb)'}"/><path d="M${x} ${y}V${y + h}H${x + w}V${y}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const vflask = (x, y, w, h, level, col, o) => { o = o || {}; const nw = w * .22, bx = x + (w - nw) / 2, nh = h * .38; const liqY = y + nh + (h - nh) * (1 - (level == null ? .5 : level));
+  return `<rect x="${x + 2}" y="${liqY}" width="${w - 4}" height="${y + h - liqY - 2}" rx="8" fill="${col || 'var(--fb)'}"/><path d="M${bx} ${y}V${y + nh}C${x} ${y + nh + 6} ${x} ${y + nh + 6} ${x} ${y + nh + 30}V${y + h - 10}Q${x} ${y + h} ${x + 10} ${y + h}H${x + w - 10}Q${x + w} ${y + h} ${x + w} ${y + h - 10}V${y + nh + 30}C${x + w} ${y + nh + 6} ${x + w} ${y + nh + 6} ${bx + nw} ${y + nh}V${y}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><line x1="${bx - 2}" y1="${y + nh * .45}" x2="${bx + nw + 2}" y2="${y + nh * .45}" stroke="var(--ink)" stroke-width="2"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const burette = (x, y, h, level, col, o) => { o = o || {}; const w = 22, liq = y + h * .08 + h * .75 * (1 - (level == null ? .7 : level)); return `<rect x="${x}" y="${liq}" width="${w}" height="${y + h * .83 - liq}" fill="${col || 'var(--fb)'}"/><path d="M${x} ${y}V${y + h * .83}L${x + w / 2 - 3} ${y + h * .9}V${y + h}M${x + w} ${y}V${y + h * .83}L${x + w / 2 + 3} ${y + h * .9}V${y + h}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><line x1="${x - 6}" y1="${y + h * .88}" x2="${x + w + 6}" y2="${y + h * .88}" stroke="var(--ink)" stroke-width="3"/>` + (o.t ? tx(x + w / 2, y - 8, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const pipette = (x, y, h, col, o) => { o = o || {}; const w = 16; return `<path d="M${x + w / 2} ${y}V${y + h * .3}M${x + w / 2 - 3} ${y + h * .3}C${x - 10} ${y + h * .38} ${x - 10} ${y + h * .62} ${x + w / 2 - 3} ${y + h * .7}H${x + w / 2 + 3}C${x + w + 10} ${y + h * .62} ${x + w + 10} ${y + h * .38} ${x + w / 2 + 3} ${y + h * .3}M${x + w / 2} ${y + h * .7}V${y + h}" fill="${col || 'var(--fb)'}" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y - 8, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const balance = (x, y, w, o) => { o = o || {}; return `<rect x="${x}" y="${y + 40}" width="${w}" height="30" rx="8" fill="var(--lab)" stroke="var(--ink)" stroke-width="2.5"/><rect x="${x + w * .1}" y="${y + 46}" width="${w * .3}" height="16" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>` + tx(x + w * .25, y + 59, o.r || '0,0000 g', { s: 12 }) + `<rect x="${x + w * .3}" y="${y + 28}" width="${w * .4}" height="8" fill="var(--ink)"/><rect x="${x + w * .15}" y="${y + 20}" width="${w * .7}" height="8" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>` + (o.t ? tx(x + w / 2, y + 96, o.t, { s: o.s || 15, b: 1 }) : ''); };
 
 const A = 'Repaso', B = 'Ácidos y bases', C = 'Cálculo de pH', D = 'Sales', E = 'Valoraciones ácido-base', F = 'Indicadores y curvas', G = 'Práctico 3', Q = 'Autoevaluación', K = 'Resumen';
 cover(5, 'Valoraciones <em>ácido-base</em><br><span style="font-size:.6em">Parte I · Introducción</span>');
@@ -80,6 +116,52 @@ quiz(Q, [
   [R`En una valoración ácido-base, la especie que se coloca en la bureta es:`, ['La débil', 'La fuerte', 'La de mayor masa molar', 'Indistinto'], 1, R`El valorante es siempre una especie fuerte, para que la reacción sea cuantitativa.`]]);
 resumen(K, [['Resumen: ácidos, bases y pH', [['Brönsted-Lowry', 'Ácido cede H⁺, base lo acepta. Pares conjugados; polipróticos y anfipróticos.'], ['pH', 'Fuerte: [H₃O⁺] = C₀ (con cuadrática si es muy diluido). Débil: cuadrática, o √(K<sub>a</sub>·C₀) si C₀/K<sub>a</sub> ≥ 1000.'], ['Sales', 'Neutras, básicas, ácidas, mixtas y anfipróticas según el origen de sus iones; K<sub>H</sub> = K<sub>w</sub>/K.']]], ['Resumen: valoraciones', [['Condiciones', 'Valorante fuerte en la bureta; no se valoran débiles con débiles.'], ['Patrones', 'Primarios: Na₂CO₃, Tris, bórax, oxálico, biftalato. NaOH y ácidos fuertes: secundarios.'], ['Punto final', 'Potenciométrico o con indicador, elegido según la curva de titulación.']]]]);
 refs(['Chang, R. <i>Química</i>, 10.ª ed., cap. 15.', 'Brown, T.; LeMay, H.; Bursten, B.; Burdge, J. <i>Química, la ciencia central</i>, 9.ª ed., cap. 16.', 'Harris, D. C. <i>Análisis químico cuantitativo</i>, 3.ª ed., cap. 5.', 'Skoog, D. A.; West, D. M.; Holler, F. J.; Crouch, S. R. <i>Fundamentos de química analítica</i>, 9.ª ed., caps. 13 y 14.', 'Christian, G. <i>Química analítica</i>, 6.ª ed., caps. 7 y 8.']);
+
+/* ===== Figuras de la clase (ácido-base I) ===== */
+addAfter('Pares conjugados', B, 'Esquema de los pares conjugados', R`${svg(760, 250, 'Transferencia de un protón entre dos pares conjugados', defs +
+  box(30, 90, 110, 64, 'HA', 'var(--fb)', { s: 26, b: 1 }) + tx(165, 135, '+', { s: 32 }) + box(190, 90, 110, 64, 'B', 'var(--ft)', { s: 26, b: 1 }) +
+  `<path d="M345 108H420" stroke="var(--ink)" stroke-width="3" marker-end="url(#ah)"/><path d="M420 138H345" stroke="var(--ink)" stroke-width="3" marker-end="url(#ah)"/>` +
+  box(460, 90, 110, 64, 'A⁻', 'var(--fb)', { s: 26, b: 1 }) + tx(595, 135, '+', { s: 32 }) + box(620, 90, 110, 64, 'BH⁺', 'var(--ft)', { s: 26, b: 1 }) +
+  `<path d="M85 84C85 20 245 20 245 84" fill="none" stroke="var(--a3)" stroke-width="3" marker-end="url(#ah)"/>` + tx(165, 28, 'H⁺', { s: 20, b: 1 }) +
+  `<path d="M85 166V214H515V166" fill="none" stroke="var(--a2)" stroke-width="3"/>` + tx(300, 238, 'Par conjugado 1: HA / A⁻', { s: 18, b: 1 }) +
+  `<path d="M245 166V190H675V166" fill="none" stroke="var(--a6)" stroke-width="3"/>` + tx(630, 222, 'Par conjugado 2: B / BH⁺', { s: 18, b: 1 }), 780) + note('El ácido cede un protón y queda convertido en su base conjugada; la base lo acepta y pasa a ser su ácido conjugado. Siempre aparecen dos pares: HA/A⁻ y BH⁺/B.')}`);
+addAfter('Definición de pH', C, 'La escala de pH', R`${svg(760, 330, 'Escala de pH con ejemplos cotidianos', defs +
+  `<defs><linearGradient id="phg" x1="0" x2="1"><stop offset="0" stop-color="#f4a6a0"/><stop offset=".5" stop-color="#cfe8c9"/><stop offset="1" stop-color="#a9bff0"/></linearGradient></defs>` +
+  `<rect x="40" y="120" width="680" height="46" rx="10" fill="url(#phg)" stroke="var(--ink)" stroke-width="2"/>` +
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(p => ln(40 + p * 680 / 14, 166, 40 + p * 680 / 14, 176, 'var(--ink)', 2) + tx(40 + p * 680 / 14, 198, p, { s: 17, b: 1 }) + tx(40 + p * 680 / 14, 108, 14 - p, { s: 15 })).join('') +
+  tx(30, 96, 'pOH', { a: 'end', s: 15 }) + tx(30, 198, 'pH', { a: 'end', s: 17, b: 1 }) +
+  tx(150, 235, 'ÁCIDO', { s: 20, b: 1 }) + tx(380, 235, 'NEUTRO', { s: 20, b: 1 }) + tx(610, 235, 'BÁSICO', { s: 20, b: 1 }) +
+  [[1.5, 'jugo gástrico', 0], [3.2, 'limón', 1], [5, 'café', 0], [7, 'agua pura', 1], [8.3, 'bicarbonato', 0], [10.8, 'amoníaco', 1], [13, 'NaOH 0,1 M', 0]].map(a => tx(40 + a[0] * 680 / 14, 270 + a[2] * 34, a[1], { s: 16 }) + ln(40 + a[0] * 680 / 14, 176 + 0, 40 + a[0] * 680 / 14, 252 + a[2] * 34 - 6, 'var(--line)', 1.2, '3 4')).join(''), 780) + note('A 25 °C, pH + pOH = 14. Neutro: [H₃O⁺] = [OH⁻] = 1,0×10⁻⁷ M.')}`);
+addAfter('Ácidos y bases en agua', B, 'Ácidos y bases orgánicos: los grupos funcionales', R`${svg(760, 330, 'Ácido carboxílico y amina: grupos funcionales que ceden o aceptan protones', defs +
+  /* ácido carboxílico */
+  tx(190, 30, 'Ácido carboxílico (débil)', { s: 19, b: 1 }) + tx(40, 140, 'R', { s: 24, b: 1 }) + ln(58, 135, 100, 135, 'var(--ink)', 3) + tx(112, 142, 'C', { s: 24, b: 1 }) +
+  ln(122, 128, 150, 108, 'var(--ink)', 3) + ln(128, 132, 156, 112, 'var(--ink)', 3) + tx(168, 110, 'O', { s: 24, b: 1, f: 'var(--a3)' }) + ln(122, 148, 150, 168, 'var(--ink)', 3) + tx(170, 184, 'OH', { s: 24, b: 1 }) +
+  `<circle cx="172" cy="170" r="30" fill="none" stroke="var(--a3)" stroke-width="2.5" stroke-dasharray="5 4"/>` + tx(190, 232, 'cede H⁺', { s: 18 }) +
+  `<path d="M250 130H300" stroke="var(--ink)" stroke-width="3" marker-end="url(#ah)"/>` + tx(280, 118, '−H⁺', { s: 16 }) +
+  tx(385, 140, 'R–COO⁻', { s: 24, b: 1 }) + tx(385, 175, 'carboxilato', { s: 17 }) +
+  /* amina */
+  tx(570, 30, 'Amina (base débil)', { s: 19, b: 1 }) + tx(480, 140, 'R', { s: 24, b: 1 }) + ln(498, 135, 540, 135, 'var(--ink)', 3) + tx(560, 142, 'NH₂', { s: 24, b: 1 }) +
+  `<circle cx="560" cy="134" r="30" fill="none" stroke="var(--a2)" stroke-width="2.5" stroke-dasharray="5 4"/>` + tx(560, 100, '··', { s: 20, f: 'var(--a2)', b: 1 }) + tx(560, 232, 'acepta H⁺ en el par libre', { s: 18 }) +
+  `<path d="M610 130H660" stroke="var(--ink)" stroke-width="3" marker-end="url(#ah)"/>` + tx(636, 118, '+H⁺', { s: 16 }) + tx(715, 140, 'R–NH₃⁺', { s: 24, b: 1 }) + tx(715, 175, 'amonio', { s: 17 }) +
+  tx(380, 300, 'Ej.: ácido acético y benzoico (carboxílicos) · metilamina y anilina (aminas)', { s: 17 }), 780)}`);
+addAfter('Detección del punto final', F, 'Cómo cambian de color los indicadores', R`${svg(760, 300, 'Intervalos de viraje de la heliantina y de la fenolftaleína', defs +
+  `<rect x="60" y="50" width="640" height="14" rx="7" fill="var(--lab)" stroke="var(--ink)" stroke-width="1.5"/>` +
+  [0, 2, 4, 6, 8, 10, 12, 14].map(p => ln(60 + p * 640 / 14, 64, 60 + p * 640 / 14, 74, 'var(--ink)', 2) + tx(60 + p * 640 / 14, 96, p, { s: 17, b: 1 })).join('') + tx(30, 62, 'pH', { s: 17, b: 1 }) +
+  /* heliantina 3,1-4,4 */
+  tx(380, 134, 'Heliantina (naranja de metilo)', { a: 'middle', s: 18, b: 1 }) +
+  `<rect x="60" y="146" width="${3.1 * 640 / 14}" height="30" fill="#f4a6a0" stroke="var(--ink)" stroke-width="1.5"/><rect x="${60 + 3.1 * 640 / 14}" y="146" width="${1.3 * 640 / 14}" height="30" fill="#f6c08c" stroke="var(--ink)" stroke-width="1.5"/><rect x="${60 + 4.4 * 640 / 14}" y="146" width="${(14 - 4.4) * 640 / 14}" height="30" fill="#f7e48a" stroke="var(--ink)" stroke-width="1.5"/>` +
+  tx(60 + 1.5 * 640 / 14, 166, 'rojo', { s: 16 }) + tx(60 + 9 * 640 / 14, 166, 'amarillo', { s: 16 }) + tx(60 + 3.75 * 640 / 14, 196, '3,1 – 4,4', { s: 15, b: 1 }) +
+  /* fenolftaleína 8,3-10 */
+  tx(380, 232, 'Fenolftaleína', { s: 18, b: 1 }) +
+  `<rect x="60" y="244" width="${8.3 * 640 / 14}" height="30" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><rect x="${60 + 8.3 * 640 / 14}" y="244" width="${1.7 * 640 / 14}" height="30" fill="#f5cfe0" stroke="var(--ink)" stroke-width="1.5"/><rect x="${60 + 10 * 640 / 14}" y="244" width="${4 * 640 / 14}" height="30" fill="#ee9fc4" stroke="var(--ink)" stroke-width="1.5"/>` +
+  tx(60 + 4 * 640 / 14, 264, 'incoloro', { s: 16 }) + tx(60 + 12 * 640 / 14, 264, 'rosa-fucsia', { s: 16 }) + tx(60 + 9.2 * 640 / 14, 294, '8,3 – 10', { s: 15, b: 1 }), 780) + note('Un indicador es un ácido o una base débil cuya forma ácida y cuya forma básica tienen colores distintos. El color cambia en un intervalo de ≈ 2 unidades de pH.')}`);
+addAfter('Curvas de titulación y elección del indicador', F, 'Las dos curvas con las zonas de viraje', R`${tcurve([{ Ca: .1, Va: 25, Cb: .1, pKas: [-2], col: 'var(--a3)' }, { Ca: .1, Va: 25, Cb: .1, pKas: [4.76], col: 'var(--a2)' }], { xmax: 50, xstep: 10, bands: [{ lo: 3.1, hi: 4.4, c: '#f6c08c', t: 'heliantina' }, { lo: 8.3, hi: 10, c: '#f5cfe0', t: 'fenolftaleína' }], pts: [{ v: 25, ph: 7, t: 'ácido fuerte: PE pH 7', dx: 12, dy: 20 }], aria: 'HCl y ácido acético valorados con NaOH 0,1 M y zonas de viraje de dos indicadores', mw: 600, labels: [{ v: 33, ph: 2.2, t: 'HCl' }, { v: 4, ph: 6.3, t: 'ácido acético' }] })}${note('La heliantina sirve solo para el ácido fuerte; la fenolftaleína sirve para ambos, porque su viraje cae en el salto de cada curva.')}`);
+addAfter('Práctico 3: NaOH frente a ácido oxálico', G, 'Esquema del procedimiento', R`${svg(780, 350, 'Pesada, disolución, alícuota y titulación con NaOH', defs +
+  balance(10, 90, 130, { t: 'Pesar m₀ (≈ 0,1 g)', r: '0,1000' }) + `<rect x="60" y="82" width="30" height="8" rx="2" fill="var(--fb)" stroke="var(--ink)" stroke-width="1.5"/>` +
+  arr(150, 140, 200, 140) + vflask(205, 80, 90, 130, .75, 'var(--fb)', { t: 'Matraz V_M: disolver y enrasar' }) +
+  arr(310, 140, 360, 140) + pipette(380, 50, 160, 'var(--fb)', { t: 'alícuota V_T' }) + arr(405, 150, 440, 210, 'var(--ink)', 2) +
+  flask(425, 190, 100, 110, .25, 'var(--fb)', { t: 'Erlenmeyer + indicador' }) + burette(640, 40, 250, .7, 'var(--ft)', { t: 'NaOH 0,1 M' }) + `<path d="M651 290 L480 215" fill="none" stroke="var(--a3)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ah)"/>` +
+  tx(600, 336, 'Se titula hasta el viraje', { a: 'start', s: 16, b: 1 }), 800) + note('Se hacen 5 a 6 réplicas genuinas. La masa pesada debe permitir un gasto de bureta entre 8 y 25 mL.')}`);
 
 window.CLASES = window.CLASES || {};
 window.CLASES.t5 = { id: 't5', titulo: 'Teórico 5 · Valoraciones ácido-base I: introducción', slides: S };

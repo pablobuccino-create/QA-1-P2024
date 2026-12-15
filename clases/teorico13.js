@@ -8,7 +8,7 @@ const cd = (k, h, body, fs) => `<div class="cd" data-k="${k}"><h4>${h}</h4><div$
 const svg = (w, h, aria, inner, mw) => `<svg class="svgfig" style="width:100%;height:auto;max-height:none;display:block;margin:0 auto${mw ? ';max-width:' + mw + 'px' : ''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${inner}</svg>`;
 const tx = (x, y, t, o) => { o = o || {}; return `<text x="${x}" y="${y}" class="ct" text-anchor="${o.a || 'middle'}"${o.s ? ` style="font-size:${o.s}px${o.b ? ';font-weight:700' : ''}"` : ''}${o.f ? ` fill="${o.f}"` : ''}>${t}</text>`; };
 const ln = (x1, y1, x2, y2, c, w, d) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c || 'var(--ink)'}" stroke-width="${w || 2}"${d ? ` stroke-dasharray="${d}"` : ''} stroke-linecap="round"/>`;
-const axes = (L, T, Rr, B, xl, yl) => `<path d="M${L} ${T}V${B}H${Rr}" fill="none" stroke="var(--ink)" stroke-width="2"/>` + tx((L + Rr) / 2, B + 34, xl, { s: 15 }) + `<text transform="translate(${L - 30} ${(T + B) / 2}) rotate(-90)" text-anchor="middle" class="ct" style="font-size:15px">${yl}</text>`;
+const axes = (L, T, Rr, B, xl, yl) => `<path d="M${L} ${T}V${B}H${Rr}" fill="none" stroke="var(--ink)" stroke-width="2"/>` + tx((L + Rr) / 2, B + 44, xl, { s: 15 }) + `<text transform="translate(${L - 52} ${(T + B) / 2}) rotate(-90)" text-anchor="middle" class="ct" style="font-size:15px">${yl}</text>`;
 
 const S = [];
 const add = (sec, t, h, o) => S.push(Object.assign({ sec, t, h }, o || {}));
@@ -67,6 +67,21 @@ const betaFig = (pKas, C, o) => { o = o || {}; const W = 640, H = 340, L = 62, R
   let d = ''; for (let i = 0; i <= 280; i++) { const p = 14 * i / 280; d += (i ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(f(p)).toFixed(1); }
   s += `<path d="${d}" fill="none" stroke="var(--a3)" stroke-width="3.5"/>`;
   return svg(W, H, o.aria || 'Capacidad amortiguadora en función del pH', s, o.mw || 640); };
+/* Inserta una diapositiva después de otra (por título) */
+const addAfter = (anchor, sec, t, h, o) => { const i = S.findIndex(s => s.t === anchor); if (i < 0) throw new Error('ancla no encontrada: ' + anchor); S.splice(i + 1, 0, Object.assign({ sec, t, h }, o || {})); };
+/* Biblioteca de piezas para figuras */
+const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
+const arr = (x1, y1, x2, y2, c, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c || 'var(--ink)'}" stroke-width="${w || 2.5}" marker-end="url(#ah)"/>`;
+const box = (x, y, w, h, t, fill, o) => { o = o || {}; const L = Array.isArray(t) ? t : [t]; const fs = o.s || 17; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r == null ? 12 : o.r}" fill="${fill || 'var(--fb)'}" stroke="${o.st || 'var(--ink)'}" stroke-width="${o.sw || 2}"${o.d ? ` stroke-dasharray="${o.d}"` : ''}/>` + L.map((l, i) => tx(x + w / 2, y + h / 2 + (i - (L.length - 1) / 2) * (fs + 5) + fs * .35, l, { s: fs, b: o.b })).join(''); };
+const flask = (x, y, w, h, level, col, o) => { o = o || {}; const nw = w * .28, bx = x + (w - nw) / 2; const top = y + h * .42; const lv = level == null ? .6 : level;
+  const body = `M${bx} ${y}V${top}L${x} ${y + h}H${x + w}L${bx + nw} ${top}V${y}`; const liqY = y + h - (h * .58) * lv - 0;
+  return `<clipPath id="fc${x | 0}${y | 0}"><path d="${body}Z"/></clipPath><rect x="${x}" y="${liqY}" width="${w}" height="${y + h - liqY}" fill="${col || 'var(--fb)'}" clip-path="url(#fc${x | 0}${y | 0})"/><path d="${body}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const beaker = (x, y, w, h, level, col, o) => { o = o || {}; const liq = y + h * (1 - (level == null ? .6 : level)); return `<rect x="${x + 1.5}" y="${liq}" width="${w - 3}" height="${y + h - liq - 1.5}" fill="${col || 'var(--fb)'}"/><path d="M${x} ${y}V${y + h}H${x + w}V${y}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const vflask = (x, y, w, h, level, col, o) => { o = o || {}; const nw = w * .22, bx = x + (w - nw) / 2, nh = h * .38; const liqY = y + nh + (h - nh) * (1 - (level == null ? .5 : level));
+  return `<rect x="${x + 2}" y="${liqY}" width="${w - 4}" height="${y + h - liqY - 2}" rx="8" fill="${col || 'var(--fb)'}"/><path d="M${bx} ${y}V${y + nh}C${x} ${y + nh + 6} ${x} ${y + nh + 6} ${x} ${y + nh + 30}V${y + h - 10}Q${x} ${y + h} ${x + 10} ${y + h}H${x + w - 10}Q${x + w} ${y + h} ${x + w} ${y + h - 10}V${y + nh + 30}C${x + w} ${y + nh + 6} ${x + w} ${y + nh + 6} ${bx + nw} ${y + nh}V${y}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><line x1="${bx - 2}" y1="${y + nh * .45}" x2="${bx + nw + 2}" y2="${y + nh * .45}" stroke="var(--ink)" stroke-width="2"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const burette = (x, y, h, level, col, o) => { o = o || {}; const w = 22, liq = y + h * .08 + h * .75 * (1 - (level == null ? .7 : level)); return `<rect x="${x}" y="${liq}" width="${w}" height="${y + h * .83 - liq}" fill="${col || 'var(--fb)'}"/><path d="M${x} ${y}V${y + h * .83}L${x + w / 2 - 3} ${y + h * .9}V${y + h}M${x + w} ${y}V${y + h * .83}L${x + w / 2 + 3} ${y + h * .9}V${y + h}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><line x1="${x - 6}" y1="${y + h * .88}" x2="${x + w + 6}" y2="${y + h * .88}" stroke="var(--ink)" stroke-width="3"/>` + (o.t ? tx(x + w / 2, y - 8, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const pipette = (x, y, h, col, o) => { o = o || {}; const w = 16; return `<path d="M${x + w / 2} ${y}V${y + h * .3}M${x + w / 2 - 3} ${y + h * .3}C${x - 10} ${y + h * .38} ${x - 10} ${y + h * .62} ${x + w / 2 - 3} ${y + h * .7}H${x + w / 2 + 3}C${x + w + 10} ${y + h * .62} ${x + w + 10} ${y + h * .38} ${x + w / 2 + 3} ${y + h * .3}M${x + w / 2} ${y + h * .7}V${y + h}" fill="${col || 'var(--fb)'}" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y - 8, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const balance = (x, y, w, o) => { o = o || {}; return `<rect x="${x}" y="${y + 40}" width="${w}" height="30" rx="8" fill="var(--lab)" stroke="var(--ink)" stroke-width="2.5"/><rect x="${x + w * .1}" y="${y + 46}" width="${w * .3}" height="16" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>` + tx(x + w * .25, y + 59, o.r || '0,0000 g', { s: 12 }) + `<rect x="${x + w * .3}" y="${y + 28}" width="${w * .4}" height="8" fill="var(--ink)"/><rect x="${x + w * .15}" y="${y + 20}" width="${w * .7}" height="8" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>` + (o.t ? tx(x + w / 2, y + 96, o.t, { s: o.s || 15, b: 1 }) : ''); };
 
 const calFig = () => { const W = 640, H = 340, L = 124, Rr = W - 20, T = 16, B = H - 56, X = p => L + (Rr - L) * (p - 3) / 8, Y = e => B - (B - T) * (e + 250) / 600;
   let s = axes(L, T, Rr, B, 'pH', 'E medido (mV)'); for (let e = -200; e <= 300; e += 100) s += tx(L - 6, Y(e) + 5, e, { a: 'end', s: 17 }) + ln(L, Y(e), Rr, Y(e), 'var(--line)', 1);
@@ -134,6 +149,35 @@ quiz(Q, [
   [R`En una valoración potenciométrica, el punto de equivalencia corresponde a:`, ['Un máximo en la primera derivada y un cero en la segunda', 'Un mínimo en la primera derivada', 'Un máximo en la segunda derivada', 'El punto donde la curva es horizontal'], 0, R`El salto de la curva es un punto de inflexión, por eso \(d^2E/dV^2=0\).`]]);
 resumen(K, [['Resumen: celda y electrodos', [['Celda', 'E<sub>celda</sub> = E<sub>ind</sub> − E<sub>ref</sub> + E<sub>j</sub>; solo E<sub>ind</sub> varía con el analito.'], ['Referencia', 'Ag/AgCl y calomel: potencial conocido y constante; E<sub>j</sub> mínimo con KCl saturado.'], ['Indicadores', 'Primera y segunda especie, metal inerte, membranas (vidrio, cristal, líquido) y sondas de gas.']]], ['Resumen: pH y valoraciones', [['Electrodo de vidrio', 'E = K − 0,0592·pH; calibrar con buffers y exigir pendiente ≥ 95 %.'], ['Errores', 'Alcalino (pH leído menor) y ácido (pH leído mayor); mantener la membrana hidratada.'], ['Valoración', 'V<sub>eq</sub> en el máximo de ΔE/ΔV y en el cero de la segunda derivada.']]]]);
 refs(['Skoog, D. A.; West, D. M.; Holler, F. J.; Crouch, S. R. <i>Fundamentos de química analítica</i>, 9.ª ed., 2015, cap. 21.', 'Harris, D. C. <i>Análisis químico cuantitativo</i>, 1992, cap. 15.']);
+
+/* ===== Figuras (potenciometría) ===== */
+addAfter('La celda potenciométrica básica', B, 'Esquema de la celda', R`${svg(780, 330, 'Electrodo indicador y de referencia en la solución, conectados a un potenciómetro', defs +
+  beaker(230, 150, 320, 150, .65, '#cfe3f5') + tx(390, 325, 'solución de la muestra', { s: 16, b: 1 }) +
+  `<rect x="280" y="90" width="30" height="170" fill="#f6e08a" stroke="var(--ink)" stroke-width="2.5"/><rect x="470" y="90" width="30" height="170" fill="#f5cfe0" stroke="var(--ink)" stroke-width="2.5"/>` +
+  `<path d="M295 90V45H345M485 90V45H435" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="390" cy="45" r="30" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>` + tx(390, 53, 'mV', { s: 20, b: 1 }) +
+  tx(120, 120, 'Electrodo indicador', { s: 17, b: 1 }) + tx(120, 146, 'responde al analito', { s: 15 }) + arr(205, 125, 275, 160, 'var(--ink)', 2) +
+  tx(660, 120, 'Electrodo de referencia', { s: 17, b: 1 }) + tx(660, 146, 'potencial constante', { s: 15 }) + arr(580, 125, 505, 160, 'var(--ink)', 2) +
+  tx(390, 195, 'E', { s: 22, b: 1 }) + tx(390, 222, 'celda', { s: 15 }), 780)}` + note('E celda = E indicador − E referencia + E unión líquida: solo el primero cambia con la actividad del analito.'));
+addAfter('Electrodo de Ag/AgCl', C, 'Estructura del electrodo de Ag/AgCl', R`${svg(780, 360, 'Hilo de plata con AgCl dentro de un tubo con KCl y un diafragma poroso', defs +
+  `<rect x="300" y="30" width="110" height="290" rx="10" fill="#cfe3f5" stroke="var(--ink)" stroke-width="3"/><rect x="330" y="10" width="50" height="40" fill="var(--lab)" stroke="var(--ink)" stroke-width="2.5"/>` +
+  `<line x1="355" y1="20" x2="355" y2="270" stroke="var(--ink)" stroke-width="5"/><rect x="341" y="235" width="28" height="35" fill="#e9e9ee" stroke="var(--ink)" stroke-width="2"/>` +
+  `<rect x="340" y="313" width="30" height="12" fill="#d9b3e6" stroke="var(--ink)" stroke-width="2"/>` +
+  tx(150, 60, 'Cable', { s: 17, b: 1 }) + arr(205, 58, 325, 40, 'var(--ink)', 2) + tx(150, 140, 'Hilo de Ag', { s: 17, b: 1 }) + arr(215, 138, 350, 150, 'var(--ink)', 2) +
+  tx(150, 250, 'Capa de AgCl', { s: 17, b: 1 }) + arr(225, 248, 338, 252, 'var(--ink)', 2) +
+  tx(620, 120, 'KCl saturado', { s: 17, b: 1 }) + arr(550, 118, 415, 130, 'var(--ink)', 2) + tx(650, 345, 'Diafragma poroso', { s: 17, b: 1 }) + arr(570, 340, 375, 320, 'var(--ink)', 2) +
+  tx(620, 200, 'AgCl + e⁻ ⇌ Ag + Cl⁻', { s: 17, b: 1 }) + tx(620, 228, 'E fijo si [Cl⁻] es fija', { s: 15 }), 780)}`);
+addAfter('Electrodo de vidrio para pH', E, 'Estructura del electrodo de vidrio', R`${svg(780, 380, 'Electrodo de vidrio con membrana, solución interna y electrodo de referencia interno', defs +
+  `<path d="M330 20V240C330 280 345 330 390 330C435 330 450 280 450 240V20Z" fill="#e8f0fa" stroke="var(--ink)" stroke-width="3"/>` +
+  `<path d="M345 240C345 285 360 318 390 318C420 318 435 285 435 240Z" fill="#cfe3f5" stroke="#6b7bb0" stroke-width="3"/>` +
+  `<line x1="390" y1="20" x2="390" y2="270" stroke="var(--ink)" stroke-width="4"/>` +
+  tx(180, 70, 'Electrodo de referencia', { s: 16, b: 1 }) + tx(180, 92, 'interno (Ag/AgCl)', { s: 15 }) + arr(280, 80, 385, 110, 'var(--ink)', 2) +
+  tx(180, 180, 'Solución interna', { s: 16, b: 1 }) + tx(180, 202, 'HCl 0,1 M', { s: 15 }) + arr(260, 185, 340, 200, 'var(--ink)', 2) +
+  tx(610, 270, 'Membrana de vidrio', { s: 16, b: 1 }) + tx(610, 292, 'sensible a H⁺', { s: 15 }) + arr(530, 285, 445, 300, 'var(--ink)', 2) +
+  tx(610, 110, 'E = cte − 0,0592 pH', { s: 17, b: 1 }) + tx(610, 136, '(a 25 °C)', { s: 15 }), 780)}`);
+addAfter('Dónde nace el potencial', E, 'Capas de la membrana de vidrio', R`${svg(780, 260, 'Solución externa, capa hidratada, vidrio seco, capa hidratada, solución interna', defs +
+  [['Solución externa', 'pH variable', '#f6e08a', 40, 150], ['Capa de gel', 'H⁺ ↔ Na⁺', '#f5cfe0', 190, 120], ['Vidrio seco', 'conduce con Na⁺', '#e9e9ee', 310, 160], ['Capa de gel', 'H⁺ ↔ Na⁺', '#f5cfe0', 470, 120], ['Solución interna', 'pH fijo', '#cfe3f5', 590, 150]].map(b =>
+    `<rect x="${b[3]}" y="60" width="${b[4]}" height="110" fill="${b[2]}" stroke="var(--ink)" stroke-width="2.5"/>` + tx(b[3] + b[4] / 2, 105, b[0], { s: 16, b: 1 }) + tx(b[3] + b[4] / 2, 130, b[1], { s: 14 })).join('') +
+  tx(250, 210, 'E₁ (externa)', { s: 16 }) + tx(530, 210, 'E₂ (interna)', { s: 16 }) + tx(390, 245, 'El potencial de membrana es E₁ − E₂: solo E₁ depende de la muestra', { s: 16, b: 1 }), 780)}`);
 
 window.CLASES = window.CLASES || {};
 window.CLASES.t13 = { id: 't13', titulo: 'Teórico 10 · Técnicas potenciométricas', slides: S };

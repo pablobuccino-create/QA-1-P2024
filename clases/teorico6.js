@@ -32,6 +32,8 @@ const phAcid = (c, vb) => { const vt = c.Va + vb + (c.Vw || 0), na = c.Cb * vb /
   return phSolve(h => { let t = [1], s = 1; K.forEach((k, i) => { t.push(t[i] * k / h); s += t[i + 1]; }); let q = 0; t.forEach((x, i) => q += i * x / s); return h + na - KW / h - ca * q; }); };
 const phBase = (c, va) => { const vt = c.Va + va + (c.Vw || 0), cl = c.Cb * va / vt, cbs = c.Ca * c.Va / vt, Ka = Math.pow(10, -c.pKa);
   return phSolve(h => h + cbs * h / (h + Ka) - KW / h - cl); };
+const phSalt = (c, va) => { const vt = c.Va + va + (c.Vw || 0), cl = c.Cb * va / vt, ca = c.Ca * c.Va / vt, K = c.pKas.map(p => Math.pow(10, -p)), nmax = K.length;
+  return phSolve(h => { let t = [1], s = 1; K.forEach((k, i) => { t.push(t[i] * k / h); s += t[i + 1]; }); let q = 0; t.forEach((x, i) => q += i * x / s); return c.na * ca + h - cl - KW / h - ca * q; }); };
 const tcurve = (list, o) => {
   o = o || {}; const W = 640, H = o.H || 400, L = 62, Rr = W - 18, T = 16, B = H - 58, xm = o.xmax;
   const X = v => L + (Rr - L) * v / xm, Y = p => B - (B - T) * p / 14;
@@ -39,13 +41,47 @@ const tcurve = (list, o) => {
   for (let p = 0; p <= 14; p += 2) s += tx(L - 10, Y(p) + 5, p, { a: 'end', s: 14 }) + ln(L, Y(p), Rr, Y(p), 'var(--line)', 1);
   for (let v = 0; v <= xm + 1e-9; v += o.xstep || xm / 4) s += tx(X(v), B + 20, +v.toFixed(2), { s: 14 });
   (o.bands || []).forEach(b => { s += `<rect x="${L}" y="${Y(b.hi)}" width="${Rr - L}" height="${Y(b.lo) - Y(b.hi)}" fill="${b.c || 'var(--fs)'}" fill-opacity=".5"/>` + tx(Rr - 6, Y(b.hi) + 16, b.t, { a: 'end', s: 13, b: 1 }); });
-  list.forEach(c => { let d = ''; const n = 160; for (let i = 0; i <= n; i++) { const v = xm * i / n, p = Math.max(0, Math.min(14, c.base ? phBase(c, v) : phAcid(c, v))); d += (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(p).toFixed(1); }
+  list.forEach(c => { let d = ''; const n = 160; for (let i = 0; i <= n; i++) { const v = xm * i / n, p = Math.max(0, Math.min(14, c.salt ? phSalt(c, v) : c.base ? phBase(c, v) : phAcid(c, v))); d += (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(p).toFixed(1); }
     s += `<path d="${d}" fill="none" stroke="${c.col || 'var(--a3)'}" stroke-width="3.5" stroke-linejoin="round"/>`; });
   (o.vlines || []).forEach(v => { s += ln(X(v), B, X(v), T, 'var(--ink)', 1.2, '5 5'); });
   (o.pts || []).forEach(p => { s += `<circle cx="${X(p.v)}" cy="${Y(p.ph)}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>` + tx(X(p.v) + (p.dx || 12), Y(p.ph) + (p.dy || 5), p.t, { a: p.a || 'start', s: 14, b: 1 }); });
   (o.labels || []).forEach(l => { s += tx(X(l.v), Y(l.ph), l.t, { a: l.a || 'start', s: 14, b: 1, f: l.col }); });
   return svg(W, H, o.aria || 'Curva de titulación: pH en función del volumen de valorante', s, o.mw || 640);
 };
+
+const speciesAt = (K, h) => { let t = [1], s = 1; K.forEach((k, i) => { t.push(t[i] * k / h); s += t[i + 1]; }); return t.map(x => x / s); };
+const alphaFig = (pKas, names, o) => { o = o || {}; const W = 640, H = 360, L = 62, Rr = W - 18, T = 16, B = H - 58, K = pKas.map(p => Math.pow(10, -p)), X = p => L + (Rr - L) * p / 14, Y = a => B - (B - T) * a;
+  let s = axes(L, T, Rr, B, 'pH', 'Fracción molar α');
+  for (let a = 0; a <= 1.001; a += .25) s += tx(L - 10, Y(a) + 5, a.toFixed(2).replace('.', ','), { a: 'end', s: 13 }) + ln(L, Y(a), Rr, Y(a), 'var(--line)', 1);
+  for (let p = 0; p <= 14; p += 2) s += tx(X(p), B + 20, p, { s: 14 });
+  let lastp = -9; pKas.forEach(p => { s += ln(X(p), B, X(p), T, 'var(--ink)', 1.2, '5 5'); if (p - lastp > 1.2) s += tx(X(p), T - 3, 'pKa ' + String(p).replace('.', ','), { s: 12 }); lastp = p; });
+  const cols = ['var(--a3)', 'var(--a2)', 'var(--a6)', 'var(--a10)', 'var(--a4)']; const n = K.length + 1;
+  for (let j = 0; j < n; j++) { let d = ''; for (let i = 0; i <= 140; i++) { const p = 14 * i / 140; d += (i ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(speciesAt(K, Math.pow(10, -p))[j]).toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="${cols[j % 5]}" stroke-width="3.5"/>`; const mid = j == 0 ? (pKas[0] - 1.8) : j == n - 1 ? (pKas[n - 2] + 1.8) : (pKas[j - 1] + pKas[j]) / 2; s += tx(X(Math.max(.8, Math.min(13.2, mid))), Y(.93) + (j % 2 ? 14 : 0), names[j], { s: 14, b: 1, f: cols[j % 5] }); }
+  return svg(W, H, o.aria || 'Diagrama de distribución de especies en función del pH', s, o.mw || 640); };
+const betaFig = (pKas, C, o) => { o = o || {}; const W = 640, H = 340, L = 62, Rr = W - 18, T = 16, B = H - 58, K = pKas.map(p => Math.pow(10, -p)), X = p => L + (Rr - L) * p / 14;
+  const f = p => { const h = Math.pow(10, -p), a = speciesAt(K, h); let m1 = 0, m2 = 0; a.forEach((x, i) => { m1 += i * x; m2 += i * i * x; }); return 2.303 * (h + KW / h + C * (m2 - m1 * m1)); };
+  let mx = 0; for (let i = 0; i <= 140; i++) { const p = 14 * i / 140; if (p > 1.5 && p < 12.5) mx = Math.max(mx, f(p)); } mx *= 1.15; const Y = b => B - (B - T) * Math.min(b, mx) / mx;
+  let s = axes(L, T, Rr, B, 'pH', 'Capacidad amortiguadora β'); for (let p = 0; p <= 14; p += 2) s += tx(X(p), B + 20, p, { s: 14 });
+  pKas.forEach(p => { s += ln(X(p), B, X(p), T, 'var(--ink)', 1.2, '5 5') + tx(X(p), T - 3, 'pKa ' + String(p).replace('.', ','), { s: 12 }); });
+  let d = ''; for (let i = 0; i <= 280; i++) { const p = 14 * i / 280; d += (i ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(f(p)).toFixed(1); }
+  s += `<path d="${d}" fill="none" stroke="var(--a3)" stroke-width="3.5"/>`;
+  return svg(W, H, o.aria || 'Capacidad amortiguadora en función del pH', s, o.mw || 640); };
+/* Inserta una diapositiva después de otra (por título) */
+const addAfter = (anchor, sec, t, h, o) => { const i = S.findIndex(s => s.t === anchor); if (i < 0) throw new Error('ancla no encontrada: ' + anchor); S.splice(i + 1, 0, Object.assign({ sec, t, h }, o || {})); };
+/* Biblioteca de piezas para figuras */
+const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
+const arr = (x1, y1, x2, y2, c, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c || 'var(--ink)'}" stroke-width="${w || 2.5}" marker-end="url(#ah)"/>`;
+const box = (x, y, w, h, t, fill, o) => { o = o || {}; const L = Array.isArray(t) ? t : [t]; const fs = o.s || 17; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r == null ? 12 : o.r}" fill="${fill || 'var(--fb)'}" stroke="${o.st || 'var(--ink)'}" stroke-width="${o.sw || 2}"${o.d ? ` stroke-dasharray="${o.d}"` : ''}/>` + L.map((l, i) => tx(x + w / 2, y + h / 2 + (i - (L.length - 1) / 2) * (fs + 5) + fs * .35, l, { s: fs, b: o.b })).join(''); };
+const flask = (x, y, w, h, level, col, o) => { o = o || {}; const nw = w * .28, bx = x + (w - nw) / 2; const top = y + h * .42; const lv = level == null ? .6 : level;
+  const body = `M${bx} ${y}V${top}L${x} ${y + h}H${x + w}L${bx + nw} ${top}V${y}`; const liqY = y + h - (h * .58) * lv - 0;
+  return `<clipPath id="fc${x | 0}${y | 0}"><path d="${body}Z"/></clipPath><rect x="${x}" y="${liqY}" width="${w}" height="${y + h - liqY}" fill="${col || 'var(--fb)'}" clip-path="url(#fc${x | 0}${y | 0})"/><path d="${body}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const beaker = (x, y, w, h, level, col, o) => { o = o || {}; const liq = y + h * (1 - (level == null ? .6 : level)); return `<rect x="${x + 1.5}" y="${liq}" width="${w - 3}" height="${y + h - liq - 1.5}" fill="${col || 'var(--fb)'}"/><path d="M${x} ${y}V${y + h}H${x + w}V${y}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const vflask = (x, y, w, h, level, col, o) => { o = o || {}; const nw = w * .22, bx = x + (w - nw) / 2, nh = h * .38; const liqY = y + nh + (h - nh) * (1 - (level == null ? .5 : level));
+  return `<rect x="${x + 2}" y="${liqY}" width="${w - 4}" height="${y + h - liqY - 2}" rx="8" fill="${col || 'var(--fb)'}"/><path d="M${bx} ${y}V${y + nh}C${x} ${y + nh + 6} ${x} ${y + nh + 6} ${x} ${y + nh + 30}V${y + h - 10}Q${x} ${y + h} ${x + 10} ${y + h}H${x + w - 10}Q${x + w} ${y + h} ${x + w} ${y + h - 10}V${y + nh + 30}C${x + w} ${y + nh + 6} ${x + w} ${y + nh + 6} ${bx + nw} ${y + nh}V${y}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><line x1="${bx - 2}" y1="${y + nh * .45}" x2="${bx + nw + 2}" y2="${y + nh * .45}" stroke="var(--ink)" stroke-width="2"/>` + (o.t ? tx(x + w / 2, y + h + 20, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const burette = (x, y, h, level, col, o) => { o = o || {}; const w = 22, liq = y + h * .08 + h * .75 * (1 - (level == null ? .7 : level)); return `<rect x="${x}" y="${liq}" width="${w}" height="${y + h * .83 - liq}" fill="${col || 'var(--fb)'}"/><path d="M${x} ${y}V${y + h * .83}L${x + w / 2 - 3} ${y + h * .9}V${y + h}M${x + w} ${y}V${y + h * .83}L${x + w / 2 + 3} ${y + h * .9}V${y + h}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><line x1="${x - 6}" y1="${y + h * .88}" x2="${x + w + 6}" y2="${y + h * .88}" stroke="var(--ink)" stroke-width="3"/>` + (o.t ? tx(x + w / 2, y - 8, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const pipette = (x, y, h, col, o) => { o = o || {}; const w = 16; return `<path d="M${x + w / 2} ${y}V${y + h * .3}M${x + w / 2 - 3} ${y + h * .3}C${x - 10} ${y + h * .38} ${x - 10} ${y + h * .62} ${x + w / 2 - 3} ${y + h * .7}H${x + w / 2 + 3}C${x + w + 10} ${y + h * .62} ${x + w + 10} ${y + h * .38} ${x + w / 2 + 3} ${y + h * .3}M${x + w / 2} ${y + h * .7}V${y + h}" fill="${col || 'var(--fb)'}" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>` + (o.t ? tx(x + w / 2, y - 8, o.t, { s: o.s || 15, b: 1 }) : ''); };
+const balance = (x, y, w, o) => { o = o || {}; return `<rect x="${x}" y="${y + 40}" width="${w}" height="30" rx="8" fill="var(--lab)" stroke="var(--ink)" stroke-width="2.5"/><rect x="${x + w * .1}" y="${y + 46}" width="${w * .3}" height="16" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>` + tx(x + w * .25, y + 59, o.r || '0,0000 g', { s: 12 }) + `<rect x="${x + w * .3}" y="${y + 28}" width="${w * .4}" height="8" fill="var(--ink)"/><rect x="${x + w * .15}" y="${y + 20}" width="${w * .7}" height="8" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>` + (o.t ? tx(x + w / 2, y + 96, o.t, { s: o.s || 15, b: 1 }) : ''); };
 
 const A = 'Repaso', B = 'Ácido débil con base fuerte', C = 'Base débil y condiciones', D = 'Especies polipróticas', E = 'Indicadores', F = 'Error de titulación', Q = 'Autoevaluación', K = 'Resumen';
 const CA = 'var(--a3)', CB = 'var(--a2)', CC = 'var(--a6)', CD = 'var(--a10)';
@@ -84,6 +120,30 @@ quiz(Q, [
   [R`Un indicador es adecuado si su error de titulación no supera:`, ['10 %', '1 %', '0,1 %', '0,001 %'], 2, R`El criterio es ET ≤ 0,1 %, para lo cual su viraje debe superponerse con el salto de pH.`]]);
 resumen(K, [['Resumen: curvas de titulación', [['Ácido débil', 'Inicio con pH calculado desde K<sub>a</sub>; buffer antes del PEq; hidrólisis en el PEq; exceso después.'], ['Viabilidad', 'pK<sub>a</sub> ≤ 7; 4 &lt; pH(PEq) &lt; 10; la concentración influye en el salto.'], ['Polipróticos', 'Dos saltos si ΔpK<sub>a</sub> ≥ 4; el fosfórico llega al 2.º PEq; el cítrico solo se ve como triprótico.']]], ['Resumen: indicadores', [['Dicromáticos', 'Viraje en pK<sub>in</sub> ± 1, independiente de la cantidad de indicador.'], ['Monocromáticos', 'Su viraje depende de la concentración total agregada (fenolftaleína).'], ['Elección', 'ET ≤ 0,1 %; viraje dentro del intervalo «una gota antes – una gota después».']]]]);
 refs(['Chang, R. <i>Química</i>, 10.ª ed., cap. 16.', 'Harris, D. C. <i>Análisis químico cuantitativo</i>, 3.ª ed., cap. 10.', 'Skoog, D. A.; West, D. M.; Holler, F. J.; Crouch, S. R. <i>Fundamentos de química analítica</i>, 9.ª ed., cap. 14.', 'Christian, G. <i>Química analítica</i>, 6.ª ed., caps. 7 y 8.']);
+
+/* ===== Figuras de la clase (ácido-base II) ===== */
+const gradBar = (id, c1, c2, c3, y, x0, x1, h) => `<defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".5" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient></defs><rect x="${x0}" y="${y}" width="${x1 - x0}" height="${h}" rx="8" fill="url(#${id})" stroke="var(--ink)" stroke-width="2"/>`;
+addAfter('Indicadores dicromáticos', E, 'El viraje de un indicador dicromático', R`${svg(760, 300, 'Franja de color de un indicador dicromático alrededor de su pKin', defs +
+  gradBar('gdc', '#f4a6a0', '#f6c08c', '#f7e48a', 100, 60, 700, 70) +
+  tx(120, 90, 'color A', { s: 18, b: 1 }) + tx(640, 90, 'color B', { s: 18, b: 1 }) +
+  [[180, 'pKin − 1'], [380, 'pKin'], [580, 'pKin + 1']].map(a => ln(a[0], 100, a[0], 190, 'var(--ink)', 2, '5 4') + tx(a[0], 212, a[1], { s: 19, b: 1 })).join('') +
+  tx(180, 240, '[HIn] / [In⁻] = 10', { s: 17 }) + tx(380, 240, '[HIn] = [In⁻]', { s: 17 }) + tx(580, 240, '[HIn] / [In⁻] = 0,1', { s: 17 }) +
+  tx(380, 280, 'Intervalo de viraje: pH = pKin ± 1', { s: 19, b: 1 }) + tx(380, 30, 'pH creciente →', { s: 17 }) + arr(250, 44, 520, 44, 'var(--ink)', 2), 780) + note('Por debajo de pKin − 1 se ve solo el color de la forma ácida; por encima de pKin + 1, solo el de la forma básica. Entre ambos, un color mezcla.')}`);
+addAfter('Indicadores monocromáticos', E, 'El viraje de un indicador monocromático', R`${svg(760, 270, 'Indicador monocromático: incoloro a coloreado', defs +
+  gradBar('gmc', '#ffffff', '#f7d3e4', '#ee9fc4', 90, 60, 700, 70) +
+  tx(150, 80, 'incoloro', { s: 18, b: 1 }) + tx(630, 80, 'coloreado', { s: 18, b: 1 }) +
+  ln(400, 90, 400, 190, 'var(--a3)', 3, '5 4') + tx(400, 214, 'pH de viraje: se percibe el color', { s: 18, b: 1 }) +
+  tx(380, 250, 'Depende de la concentración total de indicador: más indicador, viraje a pH más bajo', { s: 16 }), 780)}`);
+addAfter('Indicadores mixtos', E, 'Indicadores mixtos y círculo cromático', R`${svg(760, 330, 'Círculo cromático y ejemplo de indicador mixto con paso por el gris', defs +
+  [['#f4a6a0', 0], ['#f6c08c', 1], ['#f7e48a', 2], ['#bfe3b0', 3], ['#a9d6e8', 4], ['#b8a9e8', 5]].map(c => { const a0 = (c[1] * 60 - 90) * Math.PI / 180, a1 = ((c[1] + 1) * 60 - 90) * Math.PI / 180, R0 = 110, cx = 160, cy = 160; return `<path d="M${cx} ${cy}L${cx + R0 * Math.cos(a0)} ${cy + R0 * Math.sin(a0)}A${R0} ${R0} 0 0 1 ${cx + R0 * Math.cos(a1)} ${cy + R0 * Math.sin(a1)}Z" fill="${c[0]}" stroke="var(--ink)" stroke-width="2"/>`; }).join('') +
+  tx(160, 300, 'Colores opuestos = complementarios', { s: 16, b: 1 }) +
+  tx(540, 40, 'Indicador mixto: rojo de metilo + azul de metileno', { s: 17, b: 1 }) +
+  `<rect x="400" y="70" width="110" height="60" fill="#e7a0a5" stroke="var(--ink)" stroke-width="2"/><rect x="510" y="70" width="60" height="60" fill="#b9b9c0" stroke="var(--ink)" stroke-width="2"/><rect x="570" y="70" width="140" height="60" fill="#a8d9a8" stroke="var(--ink)" stroke-width="2"/>` +
+  tx(455, 106, 'violeta', { s: 16 }) + tx(540, 106, 'gris', { s: 16, b: 1 }) + tx(640, 106, 'verde', { s: 16 }) + tx(540, 150, 'pH ≈ 5,4', { s: 16, b: 1 }) +
+  tx(540, 200, 'La mezcla se elige para que el color del', { s: 16 }) + tx(540, 224, 'colorante inerte sea el complementario del', { s: 16 }) + tx(540, 248, 'de una de las formas del indicador:', { s: 16 }) + tx(540, 272, 'en el pH de viraje la suma es gris.', { s: 16 }), 780)}`);
+addAfter('Disoluciones amortiguadoras en la titulación', B, 'Las cuatro zonas de la curva', R`${tcurve([{ Ca: .1, Va: 25, Cb: .1, pKas: [4.76], col: 'var(--a2)' }], { xmax: 50, xstep: 10, bands: [{ lo: 3.76, hi: 5.76, c: '#cfe8c9', t: 'zona amortiguadora: pH = pKa ± 1' }], vlines: [12.5, 25], pts: [{ v: 12.5, ph: 4.76, t: 'pH = pKa', dx: 10, dy: 24 }, { v: 25, ph: 8.73, t: 'PE', dx: 10, dy: 16 }], labels: [{ v: 0.6, ph: 1.8, t: 'solo HA' }, { v: 36, ph: 11.4, t: 'exceso de OH⁻' }], aria: 'Curva de ácido acético con NaOH y zona amortiguadora', mw: 620 })}${note('Antes del primer agregado: solo HA. Hasta el PE: mezcla HA/A⁻ (buffer). En el PE: solo A⁻, que se hidroliza. Pasado el PE: exceso de base fuerte.')}`);
+addAfter('¿En qué color detenerse?', F, 'Dónde cae el viraje respecto del punto equivalente', R`${tcurve([{ Ca: .1, Va: 25, Cb: .1, pKas: [4.76], col: 'var(--a2)' }], { xmax: 50, xstep: 10, bands: [{ lo: 8.3, hi: 10, c: '#f5cfe0', t: 'fenolftaleína (8,3 – 10)' }, { lo: 3.1, hi: 4.4, c: '#f6c08c', t: 'heliantina (3,1 – 4,4)' }], vlines: [25], pts: [{ v: 25, ph: 8.73, t: 'PE', dx: 12, dy: 20 }], aria: 'Un indicador adecuado vira cerca del punto equivalente', mw: 620 })}${note('La fenolftaleína vira donde está el PE de un ácido débil (pH > 7). La heliantina vira en la zona ácida, antes del PE: el error de titulación sería grande.')}`);
+addAfter('Una gota antes y una gota después', F, 'El salto de pH alrededor del segundo PE', R`${tcurve([{ Ca: .1, Va: 25, Cb: .1, pKas: [1.25, 4.14], col: 'var(--a2)' }], { xmax: 60, xstep: 10, bands: [{ lo: 6.1, hi: 10.2, c: '#cfe8c9', t: 'salto: ± 1 gota' }], vlines: [50], pts: [{ v: 50, ph: 8.2, t: '2.º PE: pH 8,2', dx: 12, dy: 28 }], aria: 'Curva de ácido oxálico con NaOH y la amplitud del salto', mw: 620 })}${note('Una gota (≈ 0,05 mL) antes del 2.º PE el pH es ≈ 6,1; una gota después es ≈ 10,2. Un indicador que vire dentro de ese intervalo tiene un error menor que 0,1 %.')}`);
 
 window.CLASES = window.CLASES || {};
 window.CLASES.t6 = { id: 't6', titulo: 'Teórico 5 · Valoraciones ácido-base II: curvas de titulación', slides: S };
