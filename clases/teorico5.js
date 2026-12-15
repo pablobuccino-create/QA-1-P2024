@@ -5,11 +5,10 @@ const R = String.raw;
 const tbl = (head, rows, cls) => `<table class="tbl ${cls || ''}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr${r.cls ? ` class="${r.cls}"` : ''}>${(r.c || r).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const eq = (tex, sz, cls) => `<div class="eq ${cls || ''}" style="font-size:${sz || 2.3}cqw">\\(\\displaystyle ${tex}\\)</div>`;
 const cd = (k, h, body, fs) => `<div class="cd" data-k="${k}"><h4>${h}</h4><div${fs ? ` style="font-size:${fs}cqw"` : ''}>${body}</div></div>`;
-
-/* ---------- Figuras (SVG) ---------- */
 const svg = (w, h, aria, inner, mw) => `<svg class="svgfig" style="width:100%;height:auto;max-height:none;display:block;margin:0 auto${mw ? ';max-width:' + mw + 'px' : ''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${inner}</svg>`;
 const tx = (x, y, t, o) => { o = o || {}; return `<text x="${x}" y="${y}" class="ct" text-anchor="${o.a || 'middle'}"${o.s ? ` style="font-size:${o.s}px${o.b ? ';font-weight:700' : ''}"` : ''}${o.f ? ` fill="${o.f}"` : ''}>${t}</text>`; };
 const ln = (x1, y1, x2, y2, c, w, d) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c || 'var(--ink)'}" stroke-width="${w || 2}"${d ? ` stroke-dasharray="${d}"` : ''} stroke-linecap="round"/>`;
+const axes = (L, T, Rr, B, xl, yl) => `<path d="M${L} ${T}V${B}H${Rr}" fill="none" stroke="var(--ink)" stroke-width="2"/>` + tx((L + Rr) / 2, B + 34, xl, { s: 15 }) + `<text transform="translate(${L - 30} ${(T + B) / 2}) rotate(-90)" text-anchor="middle" class="ct" style="font-size:15px">${yl}</text>`;
 
 const S = [];
 const add = (sec, t, h, o) => S.push(Object.assign({ sec, t, h }, o || {}));
@@ -26,6 +25,27 @@ const agenda = items => add('', 'Contenido de la clase', `<ol class="agenda">${i
 const quiz = (sec, qs) => qs.forEach((q, i) => add(sec, `Pregunta ${i + 1} de ${qs.length}`, mcq(i + 1, q[0], q[1], q[2], q[3])));
 const resumen = (sec, arr) => arr.forEach((r, i) => add(sec, r[0], `<div class="cols c3 top">${r[1].map((a, j) => cd(['c', 't', 'p'][j], a[0], a[1], 1.8)).join('')}</div>`));
 const refs = items => add('', 'Referencias bibliográficas', `<ul class="ul sm">${items.map(i => `<li>${i}</li>`).join('')}</ul>`);
+/* Curvas de titulación calculadas (balance de cargas) */
+const KW = 1e-14;
+const phSolve = g => { let lo = 0, hi = 14; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (g(Math.pow(10, -m)) > 0) lo = m; else hi = m; } return (lo + hi) / 2; };
+const phAcid = (c, vb) => { const vt = c.Va + vb + (c.Vw || 0), na = c.Cb * vb / vt, ca = c.Ca * c.Va / vt, K = (c.pKas || []).map(p => Math.pow(10, -p));
+  return phSolve(h => { let t = [1], s = 1; K.forEach((k, i) => { t.push(t[i] * k / h); s += t[i + 1]; }); let q = 0; t.forEach((x, i) => q += i * x / s); return h + na - KW / h - ca * q; }); };
+const phBase = (c, va) => { const vt = c.Va + va + (c.Vw || 0), cl = c.Cb * va / vt, cbs = c.Ca * c.Va / vt, Ka = Math.pow(10, -c.pKa);
+  return phSolve(h => h + cbs * h / (h + Ka) - KW / h - cl); };
+const tcurve = (list, o) => {
+  o = o || {}; const W = 640, H = o.H || 400, L = 62, Rr = W - 18, T = 16, B = H - 58, xm = o.xmax;
+  const X = v => L + (Rr - L) * v / xm, Y = p => B - (B - T) * p / 14;
+  let s = axes(L, T, Rr, B, o.xl || 'Volumen de valorante (mL)', 'pH');
+  for (let p = 0; p <= 14; p += 2) s += tx(L - 10, Y(p) + 5, p, { a: 'end', s: 14 }) + ln(L, Y(p), Rr, Y(p), 'var(--line)', 1);
+  for (let v = 0; v <= xm + 1e-9; v += o.xstep || xm / 4) s += tx(X(v), B + 20, +v.toFixed(2), { s: 14 });
+  (o.bands || []).forEach(b => { s += `<rect x="${L}" y="${Y(b.hi)}" width="${Rr - L}" height="${Y(b.lo) - Y(b.hi)}" fill="${b.c || 'var(--fs)'}" fill-opacity=".5"/>` + tx(Rr - 6, Y(b.hi) + 16, b.t, { a: 'end', s: 13, b: 1 }); });
+  list.forEach(c => { let d = ''; const n = 160; for (let i = 0; i <= n; i++) { const v = xm * i / n, p = Math.max(0, Math.min(14, c.base ? phBase(c, v) : phAcid(c, v))); d += (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(p).toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="${c.col || 'var(--a3)'}" stroke-width="3.5" stroke-linejoin="round"/>`; });
+  (o.vlines || []).forEach(v => { s += ln(X(v), B, X(v), T, 'var(--ink)', 1.2, '5 5'); });
+  (o.pts || []).forEach(p => { s += `<circle cx="${X(p.v)}" cy="${Y(p.ph)}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>` + tx(X(p.v) + (p.dx || 12), Y(p.ph) + (p.dy || 5), p.t, { a: p.a || 'start', s: 14, b: 1 }); });
+  (o.labels || []).forEach(l => { s += tx(X(l.v), Y(l.ph), l.t, { a: l.a || 'start', s: 14, b: 1, f: l.col }); });
+  return svg(W, H, o.aria || 'Curva de titulación: pH en función del volumen de valorante', s, o.mw || 640);
+};
 
 const A = 'Repaso', B = 'Ácidos y bases', C = 'Cálculo de pH', D = 'Sales', E = 'Valoraciones ácido-base', F = 'Indicadores y curvas', G = 'Práctico 3', Q = 'Autoevaluación', K = 'Resumen';
 cover(5, 'Valoraciones <em>ácido-base</em><br><span style="font-size:.6em">Parte I · Introducción</span>');
