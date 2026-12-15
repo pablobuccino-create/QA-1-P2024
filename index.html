@@ -524,7 +524,7 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
   <p class="lead">Libros de referencia del curso y sitios donde consultar métodos, constantes y guías de calidad analítica.</p>
   <div class="bg">
     <div class="bgc"><h3>Bibliografía básica</h3><ul>
-<li><b>Skoog, West, Holler y Crouch. Fundamentos de Química Analítica</b><span>Cengage Learning. Equilibrio químico, volumetrías, gravimetría y tratamiento estadístico de datos.</span></li><li><b>Harris, D. C. Análisis Químico Cuantitativo</b><span>Reverté. Texto de referencia para equilibrios, titulaciones, electroquímica y estadística.</span></li><li><b>Christian, G. D. Química Analítica</b><span>McGraw-Hill. Fundamentos de análisis cuantitativo y de instrumentación.</span></li><li><a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_2.1_(Harvey)" target="_blank" rel="noopener"><b>Harvey, D. Analytical Chemistry 2.1</b><span>LibreTexts, acceso libre en línea (en inglés). Equilibrios, volumetrías, métodos electroquímicos y espectroscópicos, y estadística.</span></a></li><li><b>Yáñez-Sedeño, P., Pingarrón, J. M. y de Villena, F. J. M. Problemas resueltos de Química analítica</b><span>Editorial Síntesis. Ejemplos y problemas resueltos de equilibrio ácido-base, formación de complejos y precipitación, entre otros temas.</span></li><li><b>Miller, J. N. y Miller, J. C. Estadística y Quimiometría para Química Analítica</b><span>Pearson. Errores, test de hipótesis, calibración y validación.</span></li></ul></div>
+<li><b>Skoog, West, Holler y Crouch. Fundamentos de Química Analítica</b><span>Cengage Learning. Equilibrio químico, volumetrías, gravimetría y tratamiento estadístico de datos.</span></li><li><b>Harris, D. C. Análisis Químico Cuantitativo</b><span>Reverté. Texto de referencia para equilibrios, titulaciones, electroquímica y estadística.</span></li><li><b>Christian, G. D. Química Analítica</b><span>McGraw-Hill. Fundamentos de análisis cuantitativo y de instrumentación.</span></li><li><a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_2.1_(Harvey)" target="_blank" rel="noopener"><b>Harvey, D. Analytical Chemistry 2.1</b><span>LibreTexts, acceso libre en línea (en inglés). Equilibrios, volumetrías, métodos electroquímicos y espectroscópicos, y estadística.</span></a></li><li><a href="#libro-problemas"><b>Yáñez-Sedeño, P., Pingarrón, J. M. y de Villena, F. J. M. Problemas resueltos de Química analítica</b><span>Editorial Síntesis. Resumen de cada capítulo y cinco ejercicios tipo resueltos (página del curso) →</span></a></li><li><b>Miller, J. N. y Miller, J. C. Estadística y Quimiometría para Química Analítica</b><span>Pearson. Errores, test de hipótesis, calibración y validación.</span></li></ul></div>
     <div class="bgc"><h3>Sitios de interés</h3><ul>
 <li><a href="https://www.eurachem.org/" target="_blank" rel="noopener"><b>Eurachem</b><span>Guías de validación de métodos, incertidumbre y trazabilidad en química analítica.</span></a></li><li><a href="https://goldbook.iupac.org/" target="_blank" rel="noopener"><b>IUPAC Gold Book</b><span>Compendio de terminología química de la IUPAC.</span></a></li><li><a href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener"><b>NIST Chemistry WebBook</b><span>Datos termoquímicos y espectroscópicos de compuestos químicos.</span></a></li><li><a href="https://www.bipm.org/en/committees/jc/jcgm" target="_blank" rel="noopener"><b>BIPM · Guías JCGM (GUM)</b><span>Guía para la expresión de la incertidumbre de medida y vocabulario de metrología.</span></a></li><li><a href="https://pablobuccino-create.github.io/EstadisticApp/index.html" target="_blank" rel="noopener"><b>EstadisticApp</b><span>Aplicaciones de estadística para el tratamiento de datos del laboratorio.</span></a></li></ul></div>
   </div>
@@ -675,6 +675,7 @@ const show=(m,id)=>{
 const route=()=>{
   const h=decodeURIComponent(location.hash.slice(1));
   if(window.__dkRoute&&window.__dkRoute()){show('teorico','menu-teorico');return}
+  if(h=='libro-problemas'){show('bibliografia','menu-bibliografia');document.getElementById('menu-bibliografia').hidden=true;window.__openLibro&&window.__openLibro();return}
   const lm=/^lab-(\d+|tablas|ejercicios|estadistica|calibracion|rev[12])$/.exec(h);
   if(lm){show('practico','menu-practico');document.getElementById('menu-practico').hidden=true;window.__openLab&&window.__openLab(lm[1]);return}
   document.getElementById('pv').hidden=true;
@@ -724,6 +725,31 @@ window.__geo=function(seed){
   for(let i=1;i<N;i++)g+='<polyline points="'+pts(edges[i])+'" fill="none" stroke="var(--bg)" stroke-width="'+(i%3==0?1.8:.9)+'" stroke-opacity="'+(i%3==0?.9:.55)+'"/>';
   return '<svg class="geo" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+g+'</svg>';
 };
+/* Página del libro: resumen de cada capítulo y cinco ejercicios tipo, cargados desde clases/libro.js */
+{
+const pv=document.getElementById('pv');
+const PAL=[['#2f7a52','#276544','#e3f3e8','#8fd4ac','#a9dfc0','#24382c'],['#2f6a9a','#25577f','#e1eefa','#8fbbe0','#a9cdea','#22364a'],['#b8693a','#8f4f2a','#fbe9dd','#e8a77c','#f0bf9c','#4a2f20'],['#6a4aa8','#5a3f95','#efe9fa','#c4aef0','#cdb8f0','#2d2748'],['#b0527a','#8e3a60','#fce6ef','#e08bb0','#f0b4cd','#3a1726']];
+const LD=(a,b)=>'light-dark('+a+','+b+')';
+const sty=i=>{const p=PAL[i%PAL.length];return '--kc:'+LD(p[0],p[3])+';--kt:'+LD(p[1],p[4])+';--kbg:'+LD(p[2],p[5])};
+const tex=el=>{let t=0;const go=()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});else if(t++<60)setTimeout(go,250)};go()};
+const det=(cls,style,sum,body,onopen)=>{const d=document.createElement('details');d.className=cls;if(style)d.setAttribute('style',style);d.innerHTML='<summary>'+sum+'</summary>';let done=false;d.addEventListener('toggle',()=>{if(d.open&&!done){done=true;const b=document.createElement('div');b.className=onopen;b.innerHTML=body();d.appendChild(b);tex(b)}});return d};
+window.__openLibro=()=>{
+  const draw=()=>{if(location.hash.slice(1)!=='libro-problemas')return;
+    pv.hidden=false;pv.innerHTML='<div class="wrap lp"><a class="lpback" href="#menu-bibliografia">← Volver a Bibliografía</a><p class="lpk">Bibliografía · Yáñez-Sedeño, Pingarrón y de Villena</p><h1>Problemas resueltos de Química analítica</h1><p class="exlead">Resumen de cada capítulo del libro y cinco ejercicios tipo con su resolución. Los ejercicios son de elaboración propia sobre los temas del libro; no son los del libro, que se consulta en la bibliografía.</p><div id="lbc"></div></div>';
+    const box=pv.querySelector('#lbc');
+    window.LIBRO.cap.forEach((c,i)=>{
+      const d=det('exc',sty(i),'<span class="exn">'+c.n+'</span><span class="ext">'+c.t+'</span><span class="exk">resumen y '+c.ej.length+' ejercicios</span>',()=>'',  'exb');
+      const b=document.createElement('div');b.className='exb';
+      b.innerHTML='<h4 class="exs"><span>Resumen</span></h4>'+c.res+'<h4 class="exs"><span>Ejercicios tipo</span></h4>'+c.ej.map((e,k)=>'<div class="ep"><div class="epn">'+(k+1)+')</div><div class="epb">'+e.h+'<details class="ans"><summary>Resolución</summary><div class="ansb">'+e.r+'</div></details></div></div>').join('');
+      d.appendChild(b);box.appendChild(d);
+      d.addEventListener('toggle',()=>{if(d.open)tex(b)});
+    });
+    window.scrollTo(0,0)};
+  if(window.LIBRO)return draw();
+  pv.hidden=false;pv.innerHTML='<div class="wrap lp"><p class="lpk">Cargando…</p></div>';
+  const s=document.createElement('script');s.src='clases/libro.js?v=20261215a';s.onload=draw;s.onerror=()=>{pv.innerHTML='<div class="wrap lp"><a class="lpback" href="#menu-bibliografia">← Volver a Bibliografía</a><p>No se pudo cargar la página.</p></div>'};document.head.appendChild(s)};
+if(location.hash=='#libro-problemas')window.dispatchEvent(new Event('hashchange'));
+}
 /* Visor de clases */
 {
 const $=id=>document.getElementById(id),dk=$('dk'),sl=$('dksl'),ix=$('dki');
