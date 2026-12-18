@@ -4,7 +4,7 @@ Página web del curso anual Química Analítica I, segundo año del Tecnólogo Q
 
 La página (`index.html`) incluye:
 
-- El año en una banda de 32 semanas, del 1 de marzo al 15 de octubre de 2027, sin clases en la Semana de Turismo y con los feriados marcados.
+- El año en una banda de 32 semanas, del 1 de marzo al 19 de noviembre de 2027, sin clases en la Semana de Turismo y con los feriados marcados.
 - El cronograma semana a semana, con el teórico y el práctico.
 - El régimen de evaluación y de aprobación del curso práctico.
 - Una calculadora de nota final.

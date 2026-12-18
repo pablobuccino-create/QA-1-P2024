@@ -322,11 +322,11 @@ nav.mm a[aria-selected=true]{background:var(--bs);border-color:var(--ink);box-sh
 @media(max-width:600px){.cr{border-width:1.5px}#tcron{font-size:14px}#tcron tr:not(.mes):not(.rc){border-left:6px solid var(--k);border-bottom:1px solid var(--lab2);padding:8px 10px}#tcron td,#tcron .sem,#tcron .fch{border:0;padding:3px 0;width:auto;text-align:right;white-space:normal;background:none!important}#tcron .sem{font-size:17px}#tcron .mes,#tcron .rc{display:block}#tcron .mes td,#tcron .rc td{display:block;padding:8px 10px;text-align:left}#tcron .mes td::before,#tcron .rc td::before{content:none}#tcron tbody tr.rc td{background:var(--c-rec)!important}#tcron tbody tr.mes td{background:var(--lab)!important}}
 </style>
 <section class="band" id="cronograma"><div class="wrap">
-  <h2>Cronograma: 32 semanas de clase en dos semestres, del 8 de marzo al 26 de noviembre</h2>
-  <p class="lead">El curso es anual: 16 semanas de clase por semestre, con parciales, exámenes y receso entre ellos. Las prácticas individuales van en las semanas 5 a 14 y las grupales en las 17 a 27. Las revisiones prácticas son en las semanas 16 y 24, después de cada semana de recuperación. El trabajo especial ocupa las semanas 28 a 32 y se defiende en la semana de recuperación y defensas de diciembre.</p>
+  <h2>Cronograma: 32 semanas de clase en dos semestres, del 1 de marzo al 19 de noviembre</h2>
+  <p class="lead">El curso es anual: 16 semanas de clase por semestre, con parciales, exámenes y receso entre ellos. Las prácticas individuales van en las semanas 5 a 14 y las grupales en las 17 a 27. Las revisiones prácticas son en las semanas 16 y 24, después de cada semana de recuperación. El trabajo especial ocupa las semanas 28 a 32 y se defiende en la semana de recuperación y defensas, a fines de noviembre.</p>
   <div class="scroll cr"><table class="stack" id="tcron"><thead><tr><th>Semana</th><th>Fechas</th><th>Teórico</th><th>Práctico</th><th>Modalidad</th></tr></thead><tbody></tbody></table></div>
-  <div class="des"><table><thead><tr><th colspan="2">Fechas para desistir de cursos</th></tr></thead><tbody><tr><td>Primer semestre</td><td>12/4 a 15/4</td></tr><tr><td>Segundo semestre</td><td>30/8 a 3/9</td></tr></tbody></table></div>
-  <p class="note">Calendario adaptado del Calendario Anual 2026 (Plan 2024, Tecnólogo Químico, Sede LATU), con todas las semanas desplazadas 52 semanas, y la Semana de Turismo en la fecha de 2027 (22 al 26 de marzo). Las fechas de parciales, exámenes, receso y desistimiento son supuestas hasta que se publique el calendario 2027. Feriados de 2027 marcados en rosado: los trasladados al lunes están indicados.</p>
+  <div class="des"><table><thead><tr><th colspan="2">Fechas para desistir de cursos</th></tr></thead><tbody><tr><td>Primer semestre</td><td>5/4 a 8/4</td></tr><tr><td>Segundo semestre</td><td>23/8 a 27/8</td></tr></tbody></table></div>
+  <p class="note">Calendario adaptado del Calendario Anual 2026 (Plan 2024, Tecnólogo Químico, Sede LATU), con inicio del curso en la primera semana de marzo (lunes 1 de marzo de 2027) y la Semana de Turismo en la fecha de 2027 (22 al 26 de marzo). Las fechas de parciales, exámenes, receso y desistimiento son supuestas hasta que se publique el calendario 2027. Feriados de 2027 marcados en rosado: los trasladados al lunes están indicados.</p>
 </div></section>
 
 <style>
@@ -638,8 +638,8 @@ const P=['Introducción al laboratorio de química analítica','Ejercicios de re
 const mod=i=>(i<3||i==15)?['e','Ejercicios']:(i<13?['i','Individual']:['g','Grupal']);
 const $=id=>document.getElementById(id);
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
-const D0=new Date(2027,2,8);
-const SEQ='w w T w w w w w w P w w w w w w w w P E R w w w w w w w w P w w w w w w w w P Q X L'.split(' ');
+const D0=new Date(2027,2,1);
+const SEQ='w w w T w w w w w P w w w w w w w w P E R w w w w w w w w P w w w w w w w w P Q X L'.split(' ');
 const HOL=[[2027,3,19,'Lunes 19/4: Desembarco de los 33 Orientales'],[2027,4,1,'Sábado 1/5: Día de los Trabajadores'],[2027,4,17,'Lunes 17/5: Batalla de Las Piedras (trasladado)'],[2027,5,19,'Sábado 19/6: Natalicio de Artigas'],[2027,7,25,'Miércoles 25/8: Declaración de la Independencia'],[2027,9,11,'Lunes 11/10: Día de la Diversidad Cultural (trasladado)'],[2027,10,2,'Martes 2/11: Día de los Difuntos']].map(h=>[new Date(h[0],h[1],h[2]),h[3]]);
 const SP={P:['Parciales','p'],E:['Exámenes','x'],R:['Receso','r'],Q:['Recuperación y defensas de trabajos finales','q'],X:['Exámenes','x'],L:['Estudiantes libres. Docentes: cierre de cursos','l']};
 const fd=d=>d.getDate()+' '+MES[d.getMonth()];
@@ -650,7 +650,7 @@ const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','S
 const TL={e:'Ejercicios',ind:'Práctica individual',gru:'Práctica grupal',rec:'Recuperación',rp:'Revisión práctica',te:'Trabajo especial'};
 let mm=-1,wn=0,sem=0;
 tb.innerHTML=SEQ.map((t,i)=>{const d=new Date(D0);d.setDate(D0.getDate()+7*i);let h='';const m=d.getMonth();
-if(t=='w'&&(sem==0||(SEQ[i-1]=='R'))){sem++;h+=`<tr class="mes sm"><td colspan="5">${sem==1?'Primer semestre · desde el 8 de marzo':'Segundo semestre · desde el 2 de agosto'}</td></tr>`;mm=-1}
+if(t=='w'&&(sem==0||(SEQ[i-1]=='R'))){sem++;h+=`<tr class="mes sm"><td colspan="5">${sem==1?'Primer semestre · desde el 1 de marzo':'Segundo semestre · desde el 26 de julio'}</td></tr>`;mm=-1}
 if(m!=mm){mm=m;h+=`<tr class="mes"><td colspan="5">${MESL[m]} 2027</td></tr>`}
 if(t=='T')return h+'<tr class="rc"><td colspan="5">22 al 26 de marzo · Semana de Turismo, sin clases</td></tr>';
 if(t!='w'){const x=SP[t];return h+`<tr class="sp sp-${x[1]}"><td class="sem">·</td><td class="fch">${rango(d)}</td><td colspan="3">${x[0]}</td></tr>`}
