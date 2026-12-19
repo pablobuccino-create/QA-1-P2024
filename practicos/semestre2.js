@@ -1,6 +1,6 @@
-/* Protocolos de las prácticas 11, 12, 14, 15 y 16 (segundo semestre).
+/* Protocolos de las prácticas 11, 12, 13, 14, 15 y 16 (segundo semestre).
    Basados en la «Cuadernilla de ejercicios de laboratorio, año 2026, v.1» de Química Analítica I (Tecnólogo Químico).
-   Rutas: #lab-11, #lab-12, #lab-14, #lab-15. Las ecuaciones van en LaTeX (MathJax). */
+   Rutas: #lab-11, #lab-12, #lab-13, #lab-14, #lab-15. Las ecuaciones van en LaTeX (MathJax). */
 (function () {
 const R = String.raw;
 const IMG = n => 'practicos/img/' + n;
@@ -128,6 +128,125 @@ P[12] = {
       '<b>Resultados:</b>' + ul(['Calibración del pH-metro: gráfica, tabla y ecuación experimental.', 'Valoración del NaOH: tablas de gastos, cálculos y concentración con su incertidumbre.', 'Valoración de la muestra: masa, curva, gastos en el primer punto equivalente por derivada primera y por método gráfico; cálculos con ambos gastos e incertidumbre.']),
       '<b>Resultado final y conclusiones.</b>',
       '<b>Bibliografía:</b> Reglamento Bromatológico Nacional, citado correctamente e indicando la sección.']))
+};
+
+/* ================= PRÁCTICA 13 · Fluoruro en enjuague bucal por potenciometría directa con ISE ================= */
+P[13] = {
+  titulo: 'Determinación de fluoruro en enjuague bucal por potenciometría directa con electrodo selectivo a iones',
+  html:
+    sec('1', 'Objetivos del práctico',
+      '<h4>Objetivo general</h4>' + ul(['Ejemplificar la potenciometría directa como técnica cuantitativa para su empleo en química analítica.', 'Comprender el funcionamiento de los electrodos selectivos a iones, ejemplificados mediante el electrodo selectivo a ion fluoruro.']) +
+      '<h4>Objetivos específicos</h4>' + ul(['Verificar el correcto funcionamiento del electrodo de trabajo (seleccionar el puesto de trabajo y registrar marca, modelo y número de serie del equipamiento).', 'Determinar la concentración de fluoruro en una muestra de enjuague bucal mediante potenciometría directa.'])) +
+    sec('2', 'Conocimientos teóricos requeridos', ul(['Teórico de Técnicas potenciométricas y bibliografía asociada.', 'Potenciometría directa: celda potenciométrica, electrodo de referencia, electrodo indicador y potencial de unión líquida.', 'Electrodos selectivos a iones. Actividad, coeficiente de actividad y fuerza iónica.', 'Calibración con patrones, función de calibración y respuesta nernstiana.'])) +
+    sec('3', 'Fundamento',
+      sub('3.1', 'Potenciometría directa', '<p>La potenciometría relaciona la diferencia de potencial de una celda con la concentración (actividad) del analito. Una celda potenciométrica consta de un electrodo de referencia, un electrodo indicador, un puente salino y un medidor de potencial.</p>' +
+        '<p>El electrodo de referencia tiene un potencial conocido \\(E_{ref}\\), constante a temperatura constante e independiente de la composición del analito (por convención, es el ánodo). Son ejemplos el electrodo normal de hidrógeno, el de calomelanos (Hg/Hg<sub>2</sub>Cl<sub>2</sub>, KCl) y el de plata/cloruro de plata (Ag/AgCl, KCl). El electrodo indicador desarrolla un potencial \\(E_{ind}\\) que depende de la actividad del analito (por convención, es el cátodo). El puente salino, generalmente de KCl y por lo común parte del electrodo de referencia, evita que se mezclen las soluciones y minimiza el potencial de unión líquida \\(E_j\\).</p>' +
+        '<p>El potencial medido es:</p>' + eq(R`E_{celda}=E_{ind}-E_{ref}+E_j`) +
+        '<p>Estrictamente, el potencial se relaciona con la actividad del analito: la concentración solo se obtiene mediante la calibración del sistema de electrodos con disoluciones de concentración conocida.</p>') +
+      sub('3.2', 'Electrodos selectivos a iones', '<p>Presentan una membrana selectiva como elemento de reconocimiento. La diferencia de potencial se debe a la diferencia de densidad de carga a ambos lados de la membrana, originada por la transferencia selectiva de masa (intercambio iónico, extracción con solvente, etc.); no hay transferencia de electrones. El electrodo indicador contiene un electrodo de referencia interno y la membrana, y se usa junto con un electrodo de referencia externo. Muchas veces ambos se encuentran en un solo cuerpo (sonda combinada). La respuesta cumple, según la IUPAC:</p>' +
+        eq(R`E=\mathrm{cte}+\frac{RT}{zF}\ln a_{i}`) +
+        R`<p>donde \(a_i\) es la actividad del ion. Actividad y concentración se relacionan por \(a=\gamma\,C\), siendo \(\gamma\) el coeficiente de actividad, que depende de la fuerza iónica \(I\):</p>` +
+        eq(R`I=\frac12\sum_i C_i\,z_i^{2}`) +
+        '<p>Para usar el potencial en la determinación de concentraciones, \\(\\gamma\\) debe ser constante e igual en patrones y muestras. Para ello se agrega a todas las disoluciones de medida un buffer de ajuste de la fuerza iónica (TISAB), que además puede fijar el pH y secuestrar interferentes.</p>') +
+      sub('3.3', 'Electrodo selectivo a ion fluoruro', '<p>El elemento activo es un monocristal de fluoruro de lantano (LaF<sub>3</sub>) dopado con fluoruro de europio (EuF<sub>2</sub>), que crea vacantes de fluoruro y permite la conducción iónica del F<sup>−</sup> a través del cristal. Está en el extremo de un tubo que contiene una disolución de NaF y NaCl de concentración conocida y un electrodo de referencia interno Ag/AgCl. En ambas superficies de la membrana se establece el equilibrio:</p>' +
+        eq(R`\mathrm{LaF_3(s)\rightleftharpoons LaF_2^{+}(s)+F^{-}(ac)}`) +
+        '<p>La cara en contacto con la concentración de fluoruro más baja se hace positiva respecto de la otra, y la diferencia de potencial depende de la diferencia de concentración de F<sup>−</sup> entre las dos disoluciones.</p>' +
+        fig('p13-celda.svg', 'Esquema de la celda potenciométrica con sonda combinada selectiva a fluoruro', 'Celda para potenciometría directa con una sonda combinada: electrodo selectivo a F<sup>−</sup> (membrana de LaF<sub>3</sub> y electrodo interno Ag/AgCl) y electrodo de referencia externo Ag/AgCl.', 'max-width:560px') +
+        R`<p>Con la actividad de F<sup>−</sup> en el interior del electrodo constante, \(n=-1\), \(T=298\ \mathrm K\) y logaritmos decimales, la ecuación global queda:</p>` + eq(R`E_{celda}\ (\mathrm V)=K-0{,}0592\cdot\log a_{\mathrm{F^-}}`) +
+        '<p>En la práctica se construye una curva de calibración con patrones de fluoruro. Como la fuerza iónica se fija con TISAB, la respuesta es lineal al graficar \\(E\\) frente a \\(\\log C_{\\mathrm{F^-}}\\):</p>' + eq(R`E_{celda}=A-S\cdot\log C_{\mathrm{F^-}}`) +
+        ul([R`<b>A</b>: ordenada en el origen; reúne todos los términos que permanecen constantes durante la calibración.`, R`<b>S</b>: pendiente; depende de la temperatura y vale cerca de 0,0592 V (59,2 mV) a 25 °C (Tabla 1). Si es similar a la teórica, el electrodo tiene respuesta «nernstiana». La pendiente es negativa si se grafica \(\log C_{\mathrm{F^-}}\) y positiva si se grafica \(-\log C_{\mathrm{F^-}}\) («pF»).`]) +
+        '<p>La pendiente experimental indica el estado de la membrana. Para los electrodos de esta práctica, el proveedor indica <b>57 mV ± 2 mV</b> entre 20 y 25 °C. Los electrodos de fluoruro miden entre 0 y 80 °C, con linealidad desde 10<sup>−6</sup> M (0,02 ppm) hasta soluciones saturadas de NaF.</p>' +
+        '<h4>Tabla 1. Pendiente teórica según la temperatura</h4>' + tbl(['Temperatura (°C)', 'Pendiente (mV)'], [['0', '54,20'], ['10', '56,18'], ['20', '58,18'], ['25', '59,16'], ['30', '60,15'], ['40', '62,13'], ['50', '64,11']])) +
+      sub('3.4', 'Interferencias', '<p>Interfieren los iones hidroxilo (OH<sup>−</sup>), cuyo efecto es serio a pH superior a 8, y los iones hidrógeno a pH inferior a 5, por formación de HF. Como el electrodo responde al fluoruro libre, también interfieren las sustancias que lo complejan: los cationes Al<sup>3+</sup>, Fe<sup>3+</sup> y La<sup>3+</sup>, y otros menos comunes como ZrO<sup>2+</sup> y Be<sup>2+</sup>.</p>' +
+        '<p>Es fundamental igualar la fuerza iónica de patrones y muestras. Para ello se agrega TISAB (<i>Total Ionic Strength Adjustment Buffer</i>), que según su composición también deja libres los iones fluoruro (secuestrando interferentes) y mantiene el pH en un rango sin problemas con OH<sup>−</sup> y H<sup>+</sup>.</p>') +
+      sub('3.5', 'Sistema de medición y muestra', '<p>Se utiliza un instrumento comercial para medir el potencial de electrodo selectivo, con una sonda combinada (electrodo de membrana sensible a fluoruro, electrodo de referencia interno y electrodo de referencia externo en el mismo cuerpo). Cada subgrupo cuenta con uno en su lugar de trabajo; toda duda de operación se consulta al docente.</p>' +
+        '<p>La muestra es un enjuague bucal comercial. El fabricante declara una concentración de <b>NaF de 0,04 %</b> en el producto. Contiene uno o varios tensoactivos no iónicos que favorecen la formación de espuma, lo que dificulta la toma en volumen; por eso se trabaja <b>por toma en masa</b>.</p>' +
+        '<p>El fluoruro tiene su principal efecto anticaries sobre el esmalte: inhibe la desmineralización (cuando está presente en la fase líquida), favorece la remineralización e inhibe a las bacterias de la placa dentobacteriana. Por eso se recomienda en el enjuague de personas con ortodoncia, donde el riesgo de descalcificación es mayor.</p>' +
+        '<p>Antes de determinar el fluoruro, dada la relevancia del pH, se verifica el pH de la disolución usada como buffer de ajuste iónico. Siempre que se prepara una disolución reguladora, es imprescindible corroborar su pH antes de usarla.</p>')) +
+    sec('4', 'Materiales y reactivos', mr([
+      'Balanza analítica (d = 0,0001 g).', 'Pipetas Pasteur de plástico.', 'Pisetas.', 'Probeta de polietileno de 100 mL.', 'Frasco de polietileno.', 'Vasos de polietileno.', 'Agitador magnético y barra magnética.', 'Electrodo selectivo a iones fluoruro (sonda combinada).', 'Instrumento de medida del potencial de electrodo.'],
+      ['NaF p.a., secado en estufa a 105 °C durante al menos 2 h. Registrar el valor de ensayo (<i>Assay</i>) del certificado de análisis y usarlo en los cálculos.', 'Disolución buffer de ajuste de fuerza iónica (TISAB). Si no se cuenta con uno comercial, ver el Anexo B.', 'Disolución de KCl 4 mol L<sup>−1</sup>.', 'Agua ISO grado 2.', 'Muestra: enjuague bucal.']) +
+      '<p class="lpsrc"><b>Material de polietileno.</b> En la determinación de fluoruro se recomienda material de polietileno y no de vidrio, por la posible formación de complejos entre el flúor y el silicio. Aquí no es demasiado crítico, porque las concentraciones de flúor son relativamente bajas y el tiempo de contacto es corto si se usa material de vidrio.</p>') +
+    sec('5', 'Diagramación',
+      '<p>Las concentraciones se expresan en mg de F<sup>−</sup> por kg de disolución (ppm). Como todas las tomas son en masa, el cálculo de las diluciones es particular (ver el Anexo A).</p>' +
+      ul([R`Calcular la concentración exacta de la disolución stock de fluoruro (≈ 1000 mg kg<sup>−1</sup>) a partir de la masa de NaF pesada, su valor de ensayo y la masa final.`, R`Calcular la masa de disolución stock que debe pesarse para cada patrón (2, 5, 10 y 20 mg kg<sup>−1</sup>) llevado a 50 g finales.`, R`A partir de la concentración declarada por el fabricante (atención a cómo la expresa), calcular la masa de enjuague bucal que debe pesarse para que la concentración de fluoruro quede dentro del rango de la curva de calibración, sabiendo que se llevará a una masa final de 50 g.`]) +
+      '<p>Discutir estos cálculos con el docente antes de comenzar a trabajar.</p>') +
+    sec('6', 'Procedimiento',
+      sub('6.1', 'Disoluciones patrón para la curva de calibración (preparación por pesada)', ol([
+        R`Preparar una disolución patrón stock de fluoruro de concentración aproximada <b>1000 mg kg<sup>−1</sup></b>. La concentración exacta se calcula teniendo en cuenta la masa de NaF exactamente pesada, su valor de ensayo (<i>Assay</i>) y la masa final a la que se llevó. Masas molares: F = 18,998 g mol<sup>−1</sup>; NaF = 41,988 g mol<sup>−1</sup>.`,
+        R`A partir del stock, preparar patrones de fluoruro de <b>2, 5, 10 y 20 mg kg<sup>−1</sup></b>. Discutir con el docente la preparación por pesada (ejemplo en el Anexo A).`,
+        'Pesar la alícuota correspondiente a cada patrón en un vaso de polietileno y registrar su masa.',
+        'Agregar aproximadamente 5 g de TISAB con una pipeta Pasteur (sin registrar esa masa).',
+        'Completar hasta 50 g con agua ISO grado 2 y registrar la masa final de la disolución.'])) +
+      sub('6.2', 'Muestra', ol([
+        'Calcular la masa de enjuague bucal que debe pesarse para que la concentración de fluoruro quede dentro del rango de la curva, con una masa final de 50 g. Discutir el cálculo con el docente.',
+        'Pesar de forma exacta la masa calculada de enjuague bucal en un vaso de polietileno y registrarla.',
+        'Agregar 5 g de TISAB con una pipeta Pasteur (sin registrar esa masa), completar hasta 50 g con agua ISO grado 2 y registrar la masa final.',
+        'Realizar el procedimiento por <b>triplicado</b>.'])) +
+      sub('6.3', 'Preparación del sistema de medición', ol([
+        R`Antes de comenzar, rellenar el electrodo de trabajo con KCl 4 mol L<sup>−1</sup>. Discutir esta operación con el docente.`,
+        'Enjuagar el electrodo con agua ISO grado 2 y secar la parte externa del cuerpo con papel absorbente, evitando tocar la membrana con papel: se puede generar estática en su superficie y afectar las medidas.',
+        'Discutir con el docente la información relevante del manual de uso del electrodo (especificaciones de uso, mantenimiento, etc.). Ver el Anexo C.'])) +
+      sub('6.4', 'Medidas', ol([
+        'Introducir la barra magnética y el electrodo en el vaso del patrón de menor concentración. Encender el agitador y verificar que la barra no golpee el electrodo.',
+        'Una vez estabilizada la lectura, registrar el valor medido.',
+        'Apagar el agitador, retirar el electrodo, enjuagarlo con agua ISO grado 2 y secarlo con papel absorbente.',
+        'Repetir para los patrones, de menor a mayor concentración. Hacer <b>duplicado</b> de estas medidas, en el mismo orden que la primera lectura.',
+        R`Antes de medir las muestras, graficar el potencial (mV) en función de \(-\log C\) para verificar que el desempeño del electrodo sea adecuado. Discutir el resultado con el docente y evaluar si se puede pasar a las muestras.`,
+        'Si el desempeño es correcto, medir las muestras del mismo modo que los patrones, también por <b>duplicado</b>.',
+        'Al finalizar cada medición, tener cuidado de no tirar la barra magnética al descartar el contenido.',
+        'Terminadas las medidas de patrones y muestras, apagar el módulo de conexión y el medidor.',
+        'Retirar el electrodo y la barra magnética del recipiente plástico y enjuagar todo con agua ISO grado 2.',
+        R`Dejar el electrodo sumergido en la disolución de almacenamiento: fluoruro 10 mg L<sup>−1</sup> con buffer de ajuste iónico.`])) +
+      sub('6.5', 'Finalización', '<p>Discutir con el docente la gestión de los residuos generados. Apagar el instrumento y dejar todo el material limpio y ordenado. Antes de retirarse, verificar que el equipo quede correctamente apagado.</p>')) +
+    sec('7', 'Cálculos y tratamiento de datos',
+      sub('7.1', 'Concentración de los patrones', '<p>Concentración exacta del stock (valor de ensayo \\(Ass\\) en %):</p>' +
+        eq(R`c_{stock}\ (\mathrm{mg\,kg^{-1}})=\frac{m_{\mathrm{NaF}}\cdot\dfrac{Ass}{100}\cdot\dfrac{M_{\mathrm F}}{M_{\mathrm{NaF}}}}{m_{stock}}\cdot 10^{6}`) +
+        '<p>Masa de stock que debe pesarse para un patrón de concentración \\(c_{pat}\\) y masa final \\(m_{fin}\\) (la masa de TISAB queda incluida en \\(m_{fin}\\)):</p>' +
+        eq(R`m_{alic}\cdot c_{stock}=c_{pat}\cdot m_{fin}\quad\Rightarrow\quad m_{alic}=\frac{c_{pat}\cdot m_{fin}}{c_{stock}}`)) +
+      sub('7.2', 'Curva de calibración y desempeño del electrodo', R`<p>Con los patrones, graficar el potencial \(E\) (mV) frente a \(-\log C\) (con \(C\) en mg kg<sup>−1</sup>), verificar visualmente la linealidad y calcular el coeficiente de determinación (\(R^2\)). Obtener la función de calibración \(E=a+b\,(-\log C)\).</p>` +
+        '<p>Verificar el desempeño del electrodo discutiendo con el docente el significado de la pendiente y la ordenada, según el manual del electrodo (pendiente de 57 ± 2 mV). Esto se hace en forma preliminar, antes de medir las muestras; en el informe se discute lo conversado en clase.</p>') +
+      sub('7.3', 'Concentración de fluoruro en la muestra', R`<p>A partir de la función de calibración se obtiene la concentración de fluoruro en cada réplica de la muestra medida (\(C_x\), en mg kg<sup>−1</sup>) y, con las masas de la toma y de la dilución, la del enjuague bucal:</p>` +
+        eq(R`-\log C_x=\frac{E_x-a}{b}\qquad c_{\mathrm F^-}\ (\mathrm{mg\,kg^{-1}})=C_x\cdot\frac{m_{fin}}{m_{enj}}`) +
+        eq(R`c_{\mathrm{NaF}}=c_{\mathrm F^-}\cdot\frac{M_{\mathrm{NaF}}}{M_{\mathrm F}}`) +
+        '<p>Informar el contenido final de fluoruro en el enjuague bucal tanto como F<sup>−</sup> como NaF, ambos en mg kg<sup>−1</sup> (ppm), con su incertidumbre. Según el valor de la incertidumbre, puede ser más apropiado para un cliente informar ambos resultados en g kg<sup>−1</sup>; discutir con el docente por qué podría ser conveniente.</p>') +
+      sub('7.4', 'Criterio de precisión e informe del resultado', R`<p>Si la desviación estándar relativa porcentual (\(RSD\,\%\), o coeficiente de variación) entre las concentraciones obtenidas es <b>menor que 10 %</b>, se considera que pueden promediarse. Se informa entonces el promedio con su incertidumbre. El resultado así informado incluye, en esa especificación, una incertidumbre asociada a la precisión del método (componente aleatoria).</p>` +
+        '<p>Si no se cumple la especificación, informar los valores obtenidos por separado y discutir las causas de la falta de precisión.</p>' +
+        '<p>Cuando solo se dispone de 2 valores no es adecuado informar la incertidumbre con estos criterios, ni promediarlos si no hay más repeticiones o un criterio para hacerlo. Si ocurre, discutirlo con el docente.</p>')) +
+    sec('8', 'Preguntas de autocontrol', abc([
+      '¿Qué tipo de interferencias pueden presentarse en la determinación de fluoruro en una muestra compleja, por ejemplo agua potable?',
+      '¿Cuál es la razón para utilizar una disolución buffer de ajuste de fuerza iónica?',
+      '¿Por qué deben efectuarse las mediciones de la muestra y de los patrones de fluoruro a la misma temperatura?',
+      R`¿Por qué se grafica \(E_{celda}\) frente a \(-\log C_{\mathrm{F^-}}\) y no frente a \(C_{\mathrm{F^-}}\)?`,
+      '¿Qué significado tiene la ordenada que se obtiene en la curva de calibración?',
+      '¿Cuáles son los parámetros que influyen en la pendiente de la curva de calibración cuando se emplean electrodos selectivos a iones? Explique.',
+      '¿Por qué la pendiente de la curva de calibración debe cumplir con determinadas especificaciones?'])) +
+    sec('9', 'Modelo de informe', ol([
+      '<b>Carátula.</b>',
+      '<b>Objetivos.</b>',
+      '<b>Materiales y sustancias:</b> equipos (marca, modelo y número de serie del instrumento y del electrodo), muestra y reactivos.',
+      '<b>Resultados:</b>' + ul(['Preparación de los patrones: masas, concentración exacta del stock y de cada patrón.', R`Curva de calibración: tabla de datos, gráfica de \(E\) frente a \(-\log C\), ecuación, \(R^2\), pendiente y ordenada; discusión del desempeño del electrodo respecto de 57 ± 2 mV.`, 'Muestra: masas de las réplicas, potenciales medidos y concentraciones de fluoruro, como F<sup>−</sup> y como NaF, en mg kg<sup>−1</sup>.', 'Promedio, desviación estándar y RSD %; si corresponde, resultado final con su incertidumbre.']),
+      '<b>Discusión y conclusiones:</b> comparación con el valor declarado por el fabricante y causas de las diferencias.',
+      '<b>Bibliografía.</b>']) + '<p class="lpsrc">El diseño de las planillas y los registros está a cargo de los analistas.</p>') +
+    sec('10', 'Anexos',
+      sub('A', 'Ejemplo de cálculo de diluciones por pesada', '<p>Se quieren preparar 50 g de una disolución de 2 mg kg<sup>−1</sup> de fluoruro a partir de un stock de 1000 mg kg<sup>−1</sup>, con tomas en masa. La masa de F<sup>−</sup> necesaria en los 50 g (0,05 kg) finales es:</p>' +
+        eq(R`m_{\mathrm F^-}=2\ \mathrm{mg\,kg^{-1}}\cdot 0{,}05\ \mathrm{kg}=0{,}1\ \mathrm{mg}`) +
+        '<p>La masa de stock que aporta 0,1 mg de F<sup>−</sup> es:</p>' + eq(R`m_{stock}=\frac{0{,}1\ \mathrm{mg}}{1000\ \mathrm{mg\,kg^{-1}}}=0{,}0001\ \mathrm{kg}=0{,}1\ \mathrm g`) +
+        '<p>Se pesan entonces aproximadamente 0,1 g del stock y se completa hasta 50 g con los reactivos y disolventes adecuados, también en balanza analítica. En general:</p>' +
+        eq(R`c_{stock}\cdot m_{stock}=c_{dil}\cdot m_{dil}`) + '<p>con las masas en la misma unidad. Cálculos similares se plantean para la muestra, prestando atención a cómo expresa el fabricante la concentración de fluoruro.</p>') +
+      sub('B', 'Preparación del buffer de ajuste de fuerza iónica (TISAB)', '<p>Disolver 58 g de cloruro de sodio y 0,3 g de citrato de sodio dihidratado en 500 g de agua desionizada, en un recipiente adecuado, y agregar 57 g de ácido acético glacial. Ajustar el pH a un valor entre 5,0 y 5,5 con NaOH 5 M y completar a 1000 g con agua desionizada.</p>') +
+      sub('C', 'Mantenimiento del electrodo de fluoruro (manual Cole-Parmer)', ol([
+        '<b>Almacenaje:</b> en una disolución estándar de fluoruro (1,0 × 10<sup>−2</sup> M) con TISAB. Para períodos largos (más de dos semanas), enjuagar y secar el electrodo y cubrir la punta con el tapón protector; si es recargable, vaciar la solución de referencia y tapar el orificio de llenado. <b>Nunca</b> almacenarlo en agua destilada, porque puede dañar el sensor.',
+        '<b>Limpieza:</b> enjuagar con agua de calidad adecuada antes de cada medición; la suciedad o los residuos de muestra afectan la medida. Si la membrana muestra acumulación o deterioro, pulir suavemente la punta sobre papel de pulido suave y enjuagar bien con agua destilada.',
+        '<b>Verificación diaria:</b> antes de medir, comprobar la pendiente midiendo patrones de concentración conocida: el cambio debe ser de 57 ± 2 mV por cada cambio de concentración en un factor de 10.',
+        '<b>Reemplazo:</b> los electrodos duran entre 6 y 12 meses con uso adecuado. Si aumenta el tiempo de respuesta o la calibración deja de ser precisa, puede ser necesario reemplazarlo.',
+        '<b>Preparación inicial:</b> antes del primer uso, o tras un largo período sin uso, sumergir la punta en una solución estándar de fluoruro (por ejemplo 1,0 × 10<sup>−2</sup> M) durante unos 5 min para que se estabilice.',
+        '<b>Uso de TISAB:</b> agregarlo siempre a muestras y estándares antes de medir, para mantener constante la fuerza iónica, estabilizar el pH y evitar la formación de complejos interferentes.']))) +
+    sec('11', 'Bibliografía', ul([
+      'Skoog, D. A.; Holler, F. J.; Crouch, S. R. <i>Principios de análisis instrumental</i>, 6.ª ed. McGraw-Hill, 2011. Capítulos 22 y 23.',
+      'Skoog, D. A.; Holler, F. J.; Nieman, T. A. <i>Principios de análisis instrumental</i>, 5.ª ed. McGraw-Hill, 2001. Capítulos 22 y 23.',
+      'Skoog, D. A.; West, D. M.; Holler, F. J.; Crouch, S. R. <i>Fundamentos de química analítica</i>, 8.ª ed. Thomson, 2005. Capítulo 21, pp. 598-638.',
+      'Manual de uso de los electrodos selectivos a iones para fluoruro. Cole-Parmer Instrument Company.']))
 };
 
 /* ================= PRÁCTICA 14 · Paracetamol ================= */

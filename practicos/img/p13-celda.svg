@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="430" viewBox="0 0 700 430" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="700" height="430" rx="12" fill="#ffffff"/>
+  <!-- voltímetro -->
+  <rect x="265" y="14" width="170" height="56" rx="8" fill="#37474f"/>
+  <rect x="277" y="24" width="100" height="36" rx="4" fill="#b7e4c7"/>
+  <text x="327" y="49" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700" fill="#1b4332">84,2 mV</text>
+  <circle cx="404" cy="42" r="7" fill="#90a4ae"/>
+  <!-- cable -->
+  <path d="M350 70 V92" stroke="#37474f" stroke-width="3" fill="none"/>
+  <!-- vaso con disolución -->
+  <path d="M205 205 V372 H495 V205" fill="none" stroke="#546e7a" stroke-width="3"/>
+  <rect x="207" y="238" width="286" height="132" fill="#bfe3f5" opacity=".85"/>
+  <line x1="207" y1="238" x2="493" y2="238" stroke="#5aa7cf" stroke-width="2"/>
+  <!-- agitador -->
+  <rect x="185" y="374" width="330" height="30" rx="6" fill="#90a4ae"/>
+  <text x="350" y="394" text-anchor="middle" fill="#263238" font-size="12">agitador magnético</text>
+  <rect x="328" y="354" width="44" height="12" rx="6" fill="#455a64"/>
+  <!-- sonda combinada -->
+  <rect x="318" y="92" width="64" height="216" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2.5"/>
+  <rect x="318" y="92" width="64" height="16" rx="6" fill="#455a64"/>
+  <!-- referencia externa: hilo Ag/AgCl y unión líquida -->
+  <line x1="329" y1="112" x2="329" y2="276" stroke="#8d6e63" stroke-width="3"/>
+  <circle cx="318" cy="280" r="5" fill="#ffffff" stroke="#455a64" stroke-width="2"/>
+  <!-- electrodo selectivo (tubo interno) -->
+  <rect x="341" y="112" width="26" height="184" fill="#90caf9" stroke="#455a64" stroke-width="2"/>
+  <line x1="354" y1="112" x2="354" y2="286" stroke="#6d4c41" stroke-width="3"/>
+  <rect x="339" y="296" width="30" height="12" rx="2" fill="#ff9800" stroke="#e65100" stroke-width="1.5"/>
+  <!-- etiquetas izquierda -->
+  <g fill="#263238">
+    <text x="20" y="46">Medidor de potencial</text>
+    <text x="20" y="62" fill="#546e7a">(voltímetro)</text>
+    <path d="M150 52 H262" stroke="#90a4ae" stroke-width="1.2" fill="none"/>
+    <text x="20" y="152">Electrodo de referencia</text>
+    <text x="20" y="168">externo Ag/AgCl (KCl 4 M)</text>
+    <path d="M190 160 H326" stroke="#90a4ae" stroke-width="1.2" fill="none"/>
+    <circle cx="326" cy="160" r="2.6" fill="#90a4ae"/>
+    <text x="20" y="262">Unión líquida</text>
+    <path d="M100 258 H190 L312 280" stroke="#90a4ae" stroke-width="1.2" fill="none"/>
+    <text x="20" y="342">Disolución de medida</text>
+    <text x="20" y="358" fill="#546e7a">(patrón o muestra + TISAB)</text>
+    <path d="M190 336 H300" stroke="#90a4ae" stroke-width="1.2" fill="none"/>
+  </g>
+  <!-- etiquetas derecha -->
+  <g fill="#263238">
+    <text x="512" y="132">Sonda combinada</text>
+    <path d="M510 128 H386" stroke="#90a4ae" stroke-width="1.2" fill="none"/>
+    <text x="512" y="196">Solución interna (NaF, NaCl)</text>
+    <text x="512" y="212">y electrodo interno Ag/AgCl</text>
+    <path d="M510 192 H400 L368 200" stroke="#90a4ae" stroke-width="1.2" fill="none"/>
+    <text x="512" y="296">Membrana de LaF₃</text>
+    <text x="512" y="312" fill="#546e7a">(dopada con EuF₂)</text>
+    <path d="M510 300 H372" stroke="#90a4ae" stroke-width="1.2" fill="none"/>
+    <text x="512" y="352">Barra magnética</text>
+    <path d="M510 348 H376" stroke="#90a4ae" stroke-width="1.2" fill="none"/>
+  </g>
+</svg>
