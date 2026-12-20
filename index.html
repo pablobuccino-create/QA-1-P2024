@@ -468,7 +468,7 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
   <div id="ejercicios-teoricos" hidden>
   <div class="dkcard kq"><div><h3>Antes de las clases · Cuestionario de autoevaluación</h3><p>Veinte preguntas de opción múltiple y nivel básico sobre disoluciones acuosas y expresiones de concentración, ácidos y bases, equilibrio químico, complejos, diluciones y estequiometría básica. Al terminar se obtiene una calificación sobre 100 % y una devolución conceptual por tema. Se abre en una pestaña aparte.</p></div><a class="dkbtn" href="cuestionario.html" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;text-align:center">Hacer el cuestionario</a></div>
   <h3 class="exh">Ejercicios de apoyo al curso teórico</h3>
-  <p class="exlead">Ocho capítulos de ejercicios para practicar los temas del curso, desde las valoraciones hasta las operaciones preliminares. Cada capítulo se despliega al tocarlo y cada ejercicio tiene su respuesta, también desplegable.</p>
+  <p class="exlead">Nueve capítulos de ejercicios para practicar los temas del curso, desde las valoraciones hasta las operaciones preliminares. Cada capítulo se despliega al tocarlo y cada ejercicio tiene su respuesta, también desplegable.</p>
   <div id="ejc"><p class="exlead">Cargando ejercicios…</p></div>
   </div>
 </div></section>
@@ -535,7 +535,7 @@ button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:
       <span class="go">Abrir EstadisticApp →</span>
     </div>
     <ul class="tl">
-      <li><b>Estadística descriptiva</b>Media, desviación, RSD, intervalos de confianza y atípicos</li>
+      <li><b>Estadística descriptiva</b>Promedio, desviación, RSD, intervalos de confianza y atípicos</li>
       <li><b>Test t</b>Contra un valor de referencia o entre dos grupos</li>
       <li><b>ANOVA con Tukey</b>Comparación de hasta 10 grupos</li>
       <li><b>Regresión lineal</b>Curvas de calibración, LOD y LOQ</li>
@@ -730,7 +730,7 @@ const route=()=>{
   const h=decodeURIComponent(location.hash.slice(1));
   if(window.__dkRoute&&window.__dkRoute()){show('teorico','menu-teorico');return}
   if(h=='libro-problemas'){show('bibliografia','menu-bibliografia');document.getElementById('menu-bibliografia').hidden=true;window.__openLibro&&window.__openLibro();return}
-  const lm=/^lab-(\d+|tablas|ejercicios|estadistica|calibracion|rev[12])$/.exec(h);
+  const lm=/^lab-(\d+|tablas|ejercicios|estadistica|rev[12])$/.exec(h);
   if(lm){show('practico','menu-practico');document.getElementById('menu-practico').hidden=true;window.__openLab&&window.__openLab(lm[1]);return}
   document.getElementById('pv').hidden=true;
   if(h.startsWith('menu-')&&MS.includes(h.slice(5)))return show(h.slice(5),h);
@@ -746,7 +746,7 @@ route();
 /* Protocolos de las prácticas: una página por práctica (#lab-1 … #lab-7, #lab-tablas) */
 {
 const pv=document.getElementById('pv'),ORD=['1','2','3','4','5','6','7','10','11','12','13','14','15','16','17','tablas'];
-const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',13:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',17:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',calibracion:'practicos/calibracion.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261218a';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const FILE={11:'practicos/semestre2.js',12:'practicos/semestre2.js',13:'practicos/semestre2.js',14:'practicos/semestre2.js',15:'practicos/semestre2.js',16:'practicos/semestre2.js',17:'practicos/semestre2.js',tablas:'practicos/tablas-datos.js',ejercicios:'practicos/ejercicios.js',estadistica:'practicos/estadistica.js',rev1:'practicos/revisiones.js',rev2:'practicos/revisiones.js'};const load=k=>new Promise((ok,no)=>{const f=FILE[k]||'practicos/semestre1.js';if(window.LAB_PRACT&&window.LAB_PRACT[k])return ok();const s=document.createElement('script');s.src=f+'?v=20261218a';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const tex=el=>{let t=0;const go=()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});else if(t++<60)setTimeout(go,250)};go()};
 window.__openLab=async k=>{
   pv.hidden=false;pv.innerHTML='<div class="wrap lp"><p class="lpk">Cargando…</p></div>';
@@ -856,7 +856,7 @@ const ans=(c,l,n)=>{const a=window.SOL&&window.SOL[c+'|'+l+'|'+n];return a?'<det
 const render=()=>{const E=window.EJER,box=document.getElementById('ejc');box.textContent='';
   E.cap.forEach((c,i)=>{const n=c.s.reduce((a,s)=>a+s.p.length,0);box.appendChild(card(i,c.n,c.t,n+(n==1?' ejercicio':' ejercicios'),()=>c.s.map(s=>(s.t?'<h4 class="exs"><span>'+s.l+'</span>'+s.t+'</h4>':'')+s.p.map(p=>'<div class="ep"><div class="epn">'+p.n+')</div><div class="epb">'+p.h+ans(c.n,s.l,p.n)+'</div></div>').join('')).join('')))});
 };
-window.__ejInit=()=>{if(loaded||loading)return;loading=true;const sc=document.createElement('script');sc.src='clases/ejercicios.js?v=20261215e';sc.onload=()=>{const s2=document.createElement('script');s2.src='clases/soluciones.js?v=20261215e';s2.onload=s2.onerror=()=>{loaded=true;render()};document.head.appendChild(s2)};sc.onerror=()=>{loading=false;document.getElementById('ejc').innerHTML='<p class="exlead">No se pudieron cargar los ejercicios. Recargue la página.</p>'};document.head.appendChild(sc)};
+window.__ejInit=()=>{if(loaded||loading)return;loading=true;const sc=document.createElement('script');sc.src='clases/ejercicios.js?v=20261220a';sc.onload=()=>{const s2=document.createElement('script');s2.src='clases/soluciones.js?v=20261220a';s2.onload=s2.onerror=()=>{loaded=true;render()};document.head.appendChild(s2)};sc.onerror=()=>{loading=false;document.getElementById('ejc').innerHTML='<p class="exlead">No se pudieron cargar los ejercicios. Recargue la página.</p>'};document.head.appendChild(sc)};
 if(!document.getElementById('ejercicios-teoricos').hidden)window.__ejInit();
 }
 $('dk-open-t1').addEventListener('click',()=>{location.hash='clase-t1-1'});$('dk-open-t2').addEventListener('click',()=>{location.hash='clase-t2-1'});$('dk-open-t3').addEventListener('click',()=>{location.hash='clase-t3-1'});$('dk-open-t4').addEventListener('click',()=>{location.hash='clase-t4-1'});$('dk-open-t5').addEventListener('click',()=>{location.hash='clase-t5-1'});$('dk-open-t6').addEventListener('click',()=>{location.hash='clase-t6-1'});$('dk-open-t7').addEventListener('click',()=>{location.hash='clase-t7-1'});$('dk-open-t8').addEventListener('click',()=>{location.hash='clase-t8-1'});$('dk-open-t9').addEventListener('click',()=>{location.hash='clase-t9-1'});$('dk-open-t10').addEventListener('click',()=>{location.hash='clase-t10-1'});$('dk-open-t11').addEventListener('click',()=>{location.hash='clase-t11-1'});$('dk-open-t12').addEventListener('click',()=>{location.hash='clase-t12-1'});$('dk-open-t13').addEventListener('click',()=>{location.hash='clase-t13-1'});$('dk-open-t14').addEventListener('click',()=>{location.hash='clase-t14-1'});$('dk-open-t15').addEventListener('click',()=>{location.hash='clase-t15-1'});$('dk-open-t16').addEventListener('click',()=>{location.hash='clase-t16-1'});$('dk-open-t17').addEventListener('click',()=>{location.hash='clase-t17-1'});$('dk-open-t18').addEventListener('click',()=>{location.hash='clase-t18-1'});$('dk-open-t19').addEventListener('click',()=>{location.hash='clase-t19-1'});$('dk-open-t20').addEventListener('click',()=>{location.hash='clase-t20-1'});$('dk-open-g1').addEventListener('click',()=>{location.hash='clase-g1-1'});

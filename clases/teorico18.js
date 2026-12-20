@@ -108,7 +108,7 @@ function ldFig() {
   s += `<rect x="${L}" y="${Y(sm)}" width="${Rr - L}" height="${Y(yb) - Y(sm)}" fill="var(--fp)" fill-opacity=".4"/>`;
   s += ln(X(0), Y(yb), X(10), Y(yb + m * 10), 'var(--a3)', 4);
   s += ln(L, Y(yb), Rr, Y(yb), 'var(--ink)', 1.5, '5 5') + ln(L, Y(sm), X(cm), Y(sm), 'var(--a2)', 2.5, '6 5') + ln(X(cm), Y(sm), X(cm), B, 'var(--a2)', 2.5, '6 5');
-  s += tx(L + 8, Y(yb) + 20, 'Señal media del blanco', { a: 'start', s: 14 }) + tx(L + 8, Y(sm) - 8, 'S<tspan baseline-shift="sub" font-size="11">m</tspan> = señal del blanco + 3·s<tspan baseline-shift="sub" font-size="11">B</tspan>', { a: 'start', s: 15, b: 1, f: 'var(--a2)' });
+  s += tx(L + 8, Y(yb) + 20, 'Señal promedio del blanco', { a: 'start', s: 14 }) + tx(L + 8, Y(sm) - 8, 'S<tspan baseline-shift="sub" font-size="11">m</tspan> = señal del blanco + 3·s<tspan baseline-shift="sub" font-size="11">B</tspan>', { a: 'start', s: 15, b: 1, f: 'var(--a2)' });
   s += tx(X(cm), B + 22, 'LD', { s: 17, b: 1, f: 'var(--a2)' });
   return svg(W, H, 'Curva de calibración con la mínima señal detectable sobre el blanco y su proyección a la concentración, el límite de detección', s, 640);
 }

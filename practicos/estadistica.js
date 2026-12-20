@@ -76,7 +76,7 @@ s(3, 'Valores anómalos en el laboratorio D',
 s(4, 'Mg<sup>2+</sup> en muestra biológica',
   eq(R`\bar{x}=0{,}0153\ \mathrm{M}\qquad s=0{,}0039\ \mathrm{M}\qquad t_{5;\,95\%}=2{,}57`) +
   eq(R`\mathrm{CAI}=\dfrac{2{,}57\times0{,}00388}{\sqrt{6}}=0{,}0041\ \mathrm{M}`) +
-  ab([R`\(\mathrm{IC}_{95\%}:\ [\mathrm{Mg^{2+}}]=(0{,}0153\pm0{,}0041)\ \mathrm{M}\)`, 'Con un 95 % de confianza, el valor verdadero de la concentración media de Mg<sup>2+</sup> en la muestra se encuentra entre 0,0112 M y 0,0194 M. Es decir, si se repitiera el procedimiento muchas veces, en el 95 % de los casos el intervalo calculado contendría la media poblacional. No quiere decir que el 95 % de las determinaciones individuales caiga dentro del intervalo.']) +
+  ab([R`\(\mathrm{IC}_{95\%}:\ [\mathrm{Mg^{2+}}]=(0{,}0153\pm0{,}0041)\ \mathrm{M}\)`, 'Con un 95 % de confianza, el valor verdadero de la concentración promedio de Mg<sup>2+</sup> en la muestra se encuentra entre 0,0112 M y 0,0194 M. Es decir, si se repitiera el procedimiento muchas veces, en el 95 % de los casos el intervalo calculado contendría el promedio poblacional. No quiere decir que el 95 % de las determinaciones individuales caiga dentro del intervalo.']) +
   xl('<code>=CONFIANZA.T(0,05; DESVEST.M(rango); CONTAR(rango))</code> da directamente el CAI.')) +
 
 s(5, 'Nitrato en agua (<i>n</i> = 50)',
