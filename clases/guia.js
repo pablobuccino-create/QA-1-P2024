@@ -65,14 +65,18 @@ const A = 'Disoluciones y concentración', B = 'Pureza y valor de ensayo', C = '
 
 /* 3 */ add(A, 'Disoluciones: términos clave', R`<div class="cols c2 top"><div class="cd" data-k="c"><h4>Disolución</h4><div>Mezcla <b>homogénea</b> de dos o más sustancias. La que se encuentra en mayor proporción es el <b>disolvente</b> y las demás son los <b>solutos</b>.</div></div><div class="cd" data-k="t"><h4>Disolución acuosa</h4><div>Disolución cuyo disolvente es <b>agua</b>.</div></div><div class="cd" data-k="p"><h4>Concentración de un soluto</h4><div><b>Magnitud</b> que expresa la proporción de soluto y de disolvente, en función de su cantidad química, su masa o su volumen.</div></div><div class="cd" data-k="c"><h4>Dilución de una disolución</h4><div>Proceso de <b>disminuir</b> la concentración de una disolución por medio del agregado de disolvente adicional.</div></div></div>`);
 
-/* 4 */ add(A, 'Formas de expresar la concentración de un soluto', tbl(['Expresión', 'Definición', 'Unidad'], [
+/* 4 */ add(A, 'Formas de expresar la concentración (1): molaridad y normalidad', tbl(['Expresión', 'Definición', 'Unidad'], [
   ['<b>Concentración molar</b>', R`\(c=\frac{n_{\text{soluto}}\ (\mathrm{mol})}{V_{\text{disolución}}\ (\mathrm{L})}\)`, 'M, o mol/L'],
+  ['<b>Normalidad</b>', R`\(N=\frac{\text{equivalentes de soluto (eq)}}{V_{\text{disolución}}\ (\mathrm{L})}\)`, 'N, o eq/L']], 'big'));
+
+/* 4b */ add(A, 'Formas de expresar la concentración (2): porcentajes', tbl(['Expresión', 'Definición', 'Unidad'], [
   ['<b>% m/m</b>', R`\(\frac{m_{\text{soluto}}\ (\mathrm{g})}{m_{\text{disolución}}\ (\mathrm{g})}\cdot 100\)`, '%'],
   ['<b>% m/v</b>', R`\(\frac{m_{\text{soluto}}\ (\mathrm{g})}{V_{\text{disolución}}\ (\mathrm{mL})}\cdot 100\)`, '%'],
-  ['<b>% v/v</b>', R`\(\frac{V_{\text{soluto}}\ (\mathrm{mL})}{V_{\text{disolución}}\ (\mathrm{mL})}\cdot 100\)`, '%'],
+  ['<b>% v/v</b>', R`\(\frac{V_{\text{soluto}}\ (\mathrm{mL})}{V_{\text{disolución}}\ (\mathrm{mL})}\cdot 100\)`, '%']], 'big'));
+
+/* 4c */ add(A, 'Formas de expresar la concentración (3): ppm y ppb', tbl(['Expresión', 'Definición', 'Unidad'], [
   ['<b>ppm</b>', R`\(\frac{m_{\text{soluto}}\ (\mathrm{g})}{m_{\text{disolución}}\ (\mathrm{g})}\cdot 10^{6}\)`, 'ppm'],
-  ['<b>ppb</b>', R`\(\frac{m_{\text{soluto}}\ (\mathrm{g})}{m_{\text{disolución}}\ (\mathrm{g})}\cdot 10^{9}\)`, 'ppb'],
-  ['<b>Normalidad</b>', R`\(N=\frac{\text{equivalentes de soluto (eq)}}{V_{\text{disolución}}\ (\mathrm{L})}\)`, 'N, o eq/L']], 'xs2') +
+  ['<b>ppb</b>', R`\(\frac{m_{\text{soluto}}\ (\mathrm{g})}{m_{\text{disolución}}\ (\mathrm{g})}\cdot 10^{9}\)`, 'ppb']], 'big') +
   R`<p class="note">En la diapositiva original el ppb figura con \(10^{12}\) (el «billón» español); en los textos internacionales y en este curso se usa \(10^{9}\), es decir, 1 ppb = 1 µg/kg.</p>`);
 
 /* 5 */ add(A, 'Disoluciones acuosas diluidas', R`<div class="eq t" style="font-size:3cqw">\(1\ \mathrm{ppm}=1\ \mathrm{mg/L}=1\ \mu\mathrm{g/mL}\)</div><div class="cols c2 top"><div class="cd" data-k="c"><h4>¿Por qué vale la equivalencia?</h4><div>Por definición, 1 ppm es <b>1 mg de soluto por kg de disolución</b>. Si la disolución es acuosa y diluida, su densidad es \(\approx 1{,}00\ \mathrm{g/mL}\): 1 kg de disolución ocupa \(\approx 1\ \mathrm{L}\).</div></div><div class="cd" data-k="p"><h4>¿Cuándo no vale?</h4><div>Si la disolución es <b>concentrada</b> o el disolvente <b>no es agua</b>, la densidad se aparta de 1 g/mL y 1 ppm ya no equivale a 1 mg/L.</div></div></div>`);
