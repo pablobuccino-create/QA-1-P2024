@@ -123,7 +123,7 @@ const A = 'Disoluciones y concentración', B = 'Pureza y valor de ensayo', C = '
   ['3 mol de Ca(OH)₂ reaccionan', R`\(3/3=1\)`, R`\(2/2=1\)`, R`\(1/1=1\)`, R`\(6/6=1\)`],
   ['6 mol de Ca(OH)₂ reaccionan', R`\(6/3=2\)`, R`\(4/2=2\)`, R`\(2/1=2\)`, R`\(12/6=2\)`],
   ['1,5 mol de Ca(OH)₂ reaccionan', R`\(1{,}5/3=0{,}5\)`, R`\(1/2=0{,}5\)`, R`\(0{,}5/1=0{,}5\)`, R`\(3/6=0{,}5\)`],
-  ['0,75 mol de Ca(OH)₂ reaccionan', R`\(0{,}75/3=0{,}25\)`, R`\(0{,}5/2=0{,}25\)`, R`\(0{,}25/1=0{,}25\)`, R`\(1{,}5/6=0{,}25\)`]], 'xs2') + R`<p class="note">Comprobación del balance: Ca 3 = 3; P 2 = 2; O \(6+8=14=8+6\); H \(6+6=12=12\).</p>`);
+  ['0,75 mol de Ca(OH)₂ reaccionan', R`\(0{,}75/3=0{,}25\)`, R`\(0{,}5/2=0{,}25\)`, R`\(0{,}25/1=0{,}25\)`, R`\(1{,}5/6=0{,}25\)`]], 'xs2'));
 
 /* 20 */ (() => {
   const nc = 0.30, np = 0.25, rc = nc / 3, rp = np / 2, ext = Math.min(rc, rp), prod = ext * 1, hp = np - 2 * ext, ag = 6 * ext;
