@@ -9,7 +9,7 @@ const ol = a => `<ol>${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
 const abc = a => `<ol class="abc">${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
 const eq = t => `<div class="lpeq">\\[${t}\\]</div>`;
 const fig = (n, alt, cap, st) => `<figure class="lpf"><img src="${IMG(n)}" alt="${alt}" loading="lazy"${st ? ` style="${st}"` : ''}><figcaption>${cap}</figcaption></figure>`;
-const sec = (n, t, h) => t === 'Preguntas de autocontrol' ? `<section class="lps"><details class="lpd"><summary><h2><span>${n}</span>${t}</h2></summary>${h}</details></section>` : `<section class="lps"><h2><span>${n}</span>${t}</h2>${h}</section>`;
+const sec = (n, t, h) => `<section class="lps"><h2><span>${n}</span>${t}</h2>${h}</section>`;
 const sub = (n, t, h) => `<h3><span>${n}</span>${t}</h3>${h}`;
 const mr = (mat, rea) => `<div class="lpcols"><div><h4>Materiales</h4>${ul(mat)}</div><div><h4>Reactivos</h4>${ul(rea)}</div></div>`;
 const tbl = (head, rows) => `<div class="lpt"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
